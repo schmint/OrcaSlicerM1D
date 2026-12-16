@@ -178,6 +178,8 @@ TEST_CASE("A tool coming from standby is heated up before it extrudes", "[MixedN
     }
     CHECK(tool_changes > 2);
     CHECK(cold_starts == 0);
+    // The speed set on the printer survives the tool changes.
+    CHECK(gcode.find("M220") == std::string::npos);
 }
 
 TEST_CASE("Objects of different nozzles share a prime tower when their layers line up", "[MixedNozzles][WipeTower]")

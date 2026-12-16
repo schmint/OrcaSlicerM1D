@@ -1383,7 +1383,10 @@ WipeTower::ToolChangeResult WipeTower2::tool_change(size_t tool)
     }
 
     writer.speed_override_backup();
-	writer.speed_override(100);
+    // Klipper has no way to restore the speed the user has set. Only the filament tips shaped in a single extruder
+    // depend on the exact speed, so leave it alone for tools of their own.
+    if (m_gcode_flavor != gcfKlipper || m_semm)
+        writer.speed_override(100);
 
     // On a boundary wipe start this enters at the wall gap on the first wipe row;
     // toolchange_Unload() then climbs back up to the ram band along the box interior.
