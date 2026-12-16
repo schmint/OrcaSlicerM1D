@@ -4979,13 +4979,20 @@ void PrintObject::combine_infill()
     // Work on each region separately.
     for (size_t region_id = 0; region_id < this->num_printing_regions(); ++ region_id) {
         const PrintRegion &region = this->printing_region(region_id);
-        //BBS
-        const bool enable_combine_infill = region.config().infill_combination.value;
-        if (enable_combine_infill == false || region.config().sparse_infill_density == 0.)
+        if (region.config().sparse_infill_density == 0.)
             continue;
 
         // Support internal solid infill when sparse_infill_density is 100%
         const bool          use_solid_infill = fabs(region.config().sparse_infill_density.value - 100.) < EPSILON;
+        if (! region.config().infill_combination.value) {
+            // Orca: sparse infill printed by a coarser nozzle than the visible walls is thicker without being asked for.
+            const auto nozzle_diameter = [this](int filament_id) {
+                return nozzle_diameter_for_filament(this->print()->config(), filament_id, this->print()->is_BBL_printer());
+            };
+            if (! m_config.layer_height_by_nozzle.value || use_solid_infill ||
+                nozzle_diameter(region.config().sparse_infill_filament_id.value) < nozzle_diameter(region.config().outer_wall_filament_id.value) + EPSILON)
+                continue;
+        }
         const SurfaceType   surface_type     = use_solid_infill ? stInternalSolid : stInternal;
         const InfillPattern infill_pattern   = use_solid_infill ? region.config().internal_solid_infill_pattern :
                                                                   region.config().sparse_infill_pattern;

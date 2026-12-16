@@ -116,6 +116,28 @@ TEST_CASE("Combined infill is limited by the nozzle printing it", "[MixedNozzles
     CHECK(max_height == Catch::Approx(0.4).margin(1e-4));
 }
 
+TEST_CASE("Infill of a coarser nozzle is combined without asking when layers follow the nozzle", "[MixedNozzles][Infill]")
+{
+    // Infill printed by the coarse nozzle, by the fine one, and walls printed by the coarse nozzle as well.
+    const auto [wall_filament, infill_filament, by_nozzle, expected] = GENERATE(table<std::string, std::string, std::string, double>({
+        { "1", "2", "1", 0.4 }, { "1", "2", "0", 0.2 }, { "1", "1", "1", 0.2 }, { "2", "2", "1", 0.2 } }));
+    CAPTURE(wall_filament, infill_filament, by_nozzle);
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "infill_combination", "0" },
+                                    { "layer_height_by_nozzle", by_nozzle },
+                                    { "outer_wall_filament_id", wall_filament },
+                                    { "sparse_infill_filament_id", infill_filament } });
+    Print print;
+    init_and_process_print({ cube(20) }, print, config);
+
+    float max_height = 0.f;
+    for_each_fill_path(print, [&](const ExtrusionPath &path) {
+        if (path.role() == erInternalInfill)
+            max_height = std::max(max_height, path.height);
+    });
+    CHECK(max_height == Catch::Approx(expected).margin(1e-4));
+}
+
 TEST_CASE("A tool coming from standby is heated up before it extrudes", "[MixedNozzles][WipeTower]")
 {
     const std::string interface_features = GENERATE("0", "1");
