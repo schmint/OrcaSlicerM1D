@@ -5,6 +5,7 @@
 #include <string>
 
 #include "libslic3r/ExtrusionEntityCollection.hpp"
+#include "libslic3r/GCode/ToolOrdering.hpp"
 #include "libslic3r/Layer.hpp"
 #include "libslic3r/Model.hpp"
 #include "libslic3r/Print.hpp"
@@ -155,4 +156,63 @@ TEST_CASE("A tool coming from standby is heated up before it extrudes", "[MixedN
     }
     CHECK(tool_changes > 2);
     CHECK(cold_starts == 0);
+}
+
+TEST_CASE("Objects of different nozzles share a prime tower when their layers line up", "[MixedNozzles][WipeTower]")
+{
+    // The first cube is printed by the 0.4 mm nozzle, the second one by the 0.8 mm nozzle.
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "enable_prime_tower", "1" },
+                                    { "wipe_tower_x", "50" },
+                                    { "wipe_tower_y", "50" },
+                                    { "wipe_tower_type", "type2" },
+                                    { "outer_wall_filament_id", "0" },
+                                    { "inner_wall_filament_id", "0" },
+                                    { "internal_solid_filament_id", "0" },
+                                    { "top_surface_filament_id", "0" },
+                                    { "bottom_surface_filament_id", "0" },
+                                    { "sparse_infill_filament_id", "0" },
+                                    { "layer_change_gcode", "G92 E0" } });
+    Print print;
+    Model model;
+    init_print({ cube(20), cube(20) }, print, model, config);
+    model.objects.front()->config.set("extruder", 1);
+    model.objects.back()->config.set("extruder", 2);
+
+    SECTION("Every layer of the coarse nozzle ends with a layer of the fine one")
+    {
+        // 0.56 mm exceeds the diameter of the fine nozzle, which does not print this object.
+        const double layer_height = GENERATE(0.4, 0.56);
+        CAPTURE(layer_height);
+        if (layer_height == 0.56)
+            config.set_deserialize_strict("layer_height", "0.28");
+        model.objects.back()->config.set("layer_height", layer_height);
+        print.apply(model, config);
+        print.apply(model, config);
+        CHECK(print.validate().string == "");
+        print.process();
+
+        const PrintObject &fine = *print.objects().front(), &coarse = *print.objects().back();
+        CHECK(fine.layers()[1]->height == Catch::Approx(layer_height / 2));
+        CHECK(coarse.layers()[1]->height == Catch::Approx(layer_height));
+        REQUIRE(print.has_wipe_tower());
+        // The tower grows by the thin layers as long as both objects print.
+        for (const LayerTools &layer_tools : print.wipe_tower_data().tool_ordering.layer_tools())
+            if (layer_tools.has_wipe_tower && layer_tools.print_z > 0.3 && layer_tools.print_z < 19.)
+                CHECK(layer_tools.wipe_tower_layer_height == Catch::Approx(layer_height / 2).margin(1e-4));
+    }
+    SECTION("Layers that do not line up are rejected")
+    {
+        model.objects.back()->config.set("layer_height", 0.3);
+        print.apply(model, config);
+        print.apply(model, config);
+        CHECK(print.validate().string != "");
+    }
+    SECTION("Layers thicker than the nozzle printing them are rejected")
+    {
+        model.objects.front()->config.set("layer_height", 0.6);
+        print.apply(model, config);
+        print.apply(model, config);
+        CHECK(print.validate().string != "");
+    }
 }

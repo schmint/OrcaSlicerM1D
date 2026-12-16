@@ -1979,6 +1979,17 @@ std::string Print::slicing_errors_message(const SlicingErrors &errors) const
     return message;
 }
 
+// Orca: an object printed by a coarser nozzle may use thicker layers. The tower still grows evenly when each of them
+// ends together with a layer of the object with the thinnest layers.
+static bool is_multiple_layering(const SlicingParameters &fine, const SlicingParameters &coarse)
+{
+    const double ratio = coarse.layer_height / fine.layer_height;
+    return fine.raft_layers() == 0 && coarse.raft_layers() == 0 &&
+           std::abs(coarse.first_print_layer_height - fine.first_print_layer_height) < EPSILON &&
+           std::abs(coarse.object_print_z_min - fine.object_print_z_min) < EPSILON &&
+           std::abs(ratio - std::round(ratio)) < EPSILON;
+}
+
 // Orca: the layering a prime tower needs, all objects sharing their layers over the height they have in common.
 StringObjectException Print::validate_wipe_tower_layering() const
 {
@@ -1993,6 +2004,16 @@ StringObjectException Print::validate_wipe_tower_layering() const
             PrintObject::update_layer_height_profile(*m_objects[print_object_idx]->model_object(), m_objects[print_object_idx]->slicing_parameters(), profile);
         return profile;
     };
+
+    if (! has_custom_layering && ! m_config.belt_printer.value) {
+        const SlicingParameters &finest = (*std::min_element(m_objects.begin(), m_objects.end(), [](const PrintObject *l, const PrintObject *r) {
+            return l->slicing_parameters().layer_height < r->slicing_parameters().layer_height;
+        }))->slicing_parameters();
+        if (std::all_of(m_objects.begin(), m_objects.end(), [&finest](const PrintObject *object) {
+                return is_multiple_layering(finest, object->slicing_parameters());
+            }))
+            return {};
+    }
 
     const SlicingParameters &slicing_params0 = m_objects.front()->slicing_parameters();
     size_t                  tallest_object_idx = 0;
@@ -2636,7 +2657,7 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
                 return {L("One or more object were assigned an extruder that the printer does not have.")};
 #endif
 
-        auto validate_extrusion_width = [min_nozzle_diameter, max_nozzle_diameter](const ConfigBase &config, const char *opt_key, double layer_height, std::string &err_msg) -> bool {
+        auto validate_extrusion_width = [](const ConfigBase &config, const char *opt_key, double layer_height, double min_nozzle_diameter, double max_nozzle_diameter, std::string &err_msg) -> bool {
             double extrusion_width_min = config.get_abs_value(opt_key, min_nozzle_diameter);
             double extrusion_width_max = config.get_abs_value(opt_key, max_nozzle_diameter);
             if (extrusion_width_min == 0) {
@@ -2737,28 +2758,37 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
             if (initial_layer_print_height > first_layer_min_nozzle_diameter)
                 return {L("Layer height cannot exceed nozzle diameter."), object, "initial_layer_print_height"};
 
+            // Orca: an object's layers and lines are only bound by the nozzles printing that object.
+            double object_min_nozzle_diameter = std::numeric_limits<double>::max();
+            double object_max_nozzle_diameter = 0;
+            for (unsigned int extruder_id : object->printing_extruders()) {
+                const double dmr = m_config.nozzle_diameter.get_at(extruder_id);
+                object_min_nozzle_diameter = std::min(object_min_nozzle_diameter, dmr);
+                object_max_nozzle_diameter = std::max(object_max_nozzle_diameter, dmr);
+            }
+
             // validate layer_height
             double layer_height = object->config().layer_height.value;
-            if (layer_height > min_nozzle_diameter)
+            if (layer_height > object_min_nozzle_diameter)
                 return {L("Layer height cannot exceed nozzle diameter."), object, "layer_height"};
 
             // Validate extrusion widths.
             std::string err_msg;
-            if (!validate_extrusion_width(object->config(), "line_width", layer_height, err_msg))
+            if (!validate_extrusion_width(object->config(), "line_width", layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
             	return {err_msg, object, "line_width"};
             if (object->has_support() || object->has_raft()) {
-                if (!validate_extrusion_width(object->config(), "support_line_width", layer_height, err_msg))
+                if (!validate_extrusion_width(object->config(), "support_line_width", layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
                     return {err_msg, object, "support_line_width"};
             }
             for (const char *opt_key : { "inner_wall_line_width", "outer_wall_line_width", "sparse_infill_line_width", "internal_solid_infill_line_width", "top_surface_line_width"})
 				for (const PrintRegion &region : object->all_regions())
-                    if (!validate_extrusion_width(region.config(), opt_key, layer_height, err_msg))
+                    if (!validate_extrusion_width(region.config(), opt_key, layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
 		            	return  {err_msg, object, opt_key};
             // Only the Locked Zag sparse infill prints skin and skeleton lines.
             for (const PrintRegion &region : object->all_regions())
                 if (region.config().sparse_infill_pattern == ipLockedZag)
                     for (const char *opt_key : { "skin_infill_line_width", "skeleton_infill_line_width" })
-                        if (!validate_extrusion_width(region.config(), opt_key, layer_height, err_msg))
+                        if (!validate_extrusion_width(region.config(), opt_key, layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
                             return {err_msg, object, opt_key};
 
             const bool allow_thin_bridge_width = object->config().thick_bridges && object->config().thick_internal_bridges;
