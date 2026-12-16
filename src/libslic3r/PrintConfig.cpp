@@ -4434,6 +4434,16 @@ void PrintConfigDef::init_fff_params()
     def->set_default_value(new ConfigOptionFloatsNullable{30});
 
     // BBS
+    def          = this->add("layer_height_by_nozzle", coBool);
+    def->label   = L("Match layer height to nozzle");
+    def->category = L("Quality");
+    def->tooltip = L("Prints an object with thicker layers when all nozzles printing it are larger than the smallest nozzle of the print. "
+                     "The layer height then applies to the smallest nozzle, and the other objects use the largest multiple of it that "
+                     "suits their nozzles, so that all objects can share a prime tower. "
+                     "Objects with a layer height of their own are left unchanged.");
+    def->mode    = comSimple;
+    def->set_default_value(new ConfigOptionBool(false));
+
     def          = this->add("precise_z_height", coBool);
     def->label   = L("Precise Z height");
     def->category = L("Quality");

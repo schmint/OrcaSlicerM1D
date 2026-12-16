@@ -216,3 +216,63 @@ TEST_CASE("Objects of different nozzles share a prime tower when their layers li
         CHECK(print.validate().string != "");
     }
 }
+
+TEST_CASE("The layer height follows the nozzles printing an object", "[MixedNozzles][LayerHeight]")
+{
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "layer_height_by_nozzle", "1" },
+                                    { "outer_wall_filament_id", "0" },
+                                    { "inner_wall_filament_id", "0" },
+                                    { "internal_solid_filament_id", "0" },
+                                    { "top_surface_filament_id", "0" },
+                                    { "bottom_surface_filament_id", "0" },
+                                    { "sparse_infill_filament_id", "0" } });
+    Print print;
+    Model model;
+    init_print({ cube(20), cube(20) }, print, model, config);
+    ModelObject &fine = *model.objects.front(), &coarse = *model.objects.back();
+    fine.config.set("extruder", 1);
+    coarse.config.set("extruder", 2);
+    const auto layer_height = [&](size_t idx_object) {
+        print.apply(model, config);
+        return print.objects()[idx_object]->config().layer_height.value;
+    };
+
+    SECTION("A coarse nozzle takes as many layers as it can print")
+    {
+        CHECK(layer_height(0) == Catch::Approx(0.2));
+        CHECK(layer_height(1) == Catch::Approx(0.4));
+        // Twice 0.32 mm would exceed the limit of 0.56 mm.
+        config.set_deserialize_strict("layer_height", "0.32");
+        CHECK(layer_height(1) == Catch::Approx(0.32));
+    }
+    SECTION("An object also printed by the fine nozzle keeps the thin layers")
+    {
+        coarse.config.set("outer_wall_filament_id", 1);
+        CHECK(layer_height(1) == Catch::Approx(0.2));
+    }
+    SECTION("Without a finer nozzle in the print there is nothing to adapt to")
+    {
+        fine.config.set("extruder", 2);
+        CHECK(layer_height(0) == Catch::Approx(0.2));
+        CHECK(layer_height(1) == Catch::Approx(0.2));
+        // A change to one object updates the other one.
+        fine.config.set("extruder", 1);
+        CHECK(layer_height(1) == Catch::Approx(0.4));
+    }
+    SECTION("A layer height of the object takes precedence")
+    {
+        coarse.config.set("layer_height", 0.2);
+        CHECK(layer_height(1) == Catch::Approx(0.2));
+    }
+    SECTION("Switched off, all objects use the layer height of the process")
+    {
+        config.set_deserialize_strict("layer_height_by_nozzle", "0");
+        CHECK(layer_height(1) == Catch::Approx(0.2));
+    }
+    SECTION("Applying the same model again changes nothing")
+    {
+        print.apply(model, config);
+        CHECK(print.apply(model, config) == PrintBase::APPLY_STATUS_UNCHANGED);
+    }
+}

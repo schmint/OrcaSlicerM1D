@@ -2032,6 +2032,11 @@ void Sidebar::priv::set_tool_nozzle_diameter(size_t tool, double diameter)
             plater->sidebar().update_dynamic_filament_list();
         }
     }
+    // Some process settings are only shown while the nozzles differ.
+    if (Tab *print_tab = wxGetApp().get_tab(Preset::TYPE_PRINT)) {
+        print_tab->update();
+        print_tab->update_visibility();
+    }
     plater->update_project_dirty_from_presets();
     bundle.export_selections(*wxGetApp().app_config);
     plater->on_config_change(bundle.full_config());

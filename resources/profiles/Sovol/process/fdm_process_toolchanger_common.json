@@ -4,6 +4,7 @@
     "inherits": "fdm_process_klipper_common",
     "from": "system",
     "instantiation": "false",
+    "layer_height_by_nozzle": "1",
     "default_acceleration": "5000",
     "top_surface_acceleration": "3000",
     "travel_acceleration": "7000",

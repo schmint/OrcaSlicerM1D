@@ -1509,6 +1509,8 @@ private:
     static bool append_support_extruders(const PrintObjectConfig &config, unsigned int num_extruders, std::vector<unsigned int> &extruders);
     void        append_tool_change_extruders(std::vector<unsigned int> &extruders) const;
     void        append_wipe_tower_extruder(std::vector<unsigned int> &extruders) const;
+    void        append_configured_extruders(const ModelObject &model_object, size_t num_extruders, std::vector<int> &variant_index, std::vector<unsigned int> &extruders) const;
+    std::map<ObjectID, double> layer_heights_by_nozzle(const Model &model, size_t num_extruders, std::vector<int> &variant_index) const;
     void        update_shrinkage_compensation(size_t num_extruders, std::vector<int> &variant_index);
 
     PrintConfig                             m_config;
@@ -1521,6 +1523,8 @@ private:
     
     //SoftFever
     bool m_isBBLPrinter = false;
+    // Orca: the layer heights layer_heights_by_nozzle() returned for the last apply().
+    std::map<ObjectID, double> m_layer_heights_by_nozzle;
 
     // Ordered collections of extrusion paths to build skirt loops and brim.
     ExtrusionEntityCollection               m_skirt;

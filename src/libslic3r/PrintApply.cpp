@@ -1272,6 +1272,82 @@ static PrintObjectRegions* generate_print_object_regions(
     return out.release();
 }
 
+// Orca: The 0-based extruders a printable object is configured for, known before its PrintObjects and their regions
+// exist. Every feature filament of every part, height range and modifier counts, whether the feature ends up printing or not.
+void Print::append_configured_extruders(const ModelObject &model_object, size_t num_extruders, std::vector<int> &variant_index, std::vector<unsigned int> &extruders) const
+{
+    if (std::none_of(model_object.instances.begin(), model_object.instances.end(), [](const ModelInstance *mi) { return mi->is_printable(); }))
+        return;
+    const auto append_feature_extruders = [num_extruders, &extruders](const PrintRegionConfig &config) {
+        for (int id : { config.outer_wall_filament_id.value, config.inner_wall_filament_id.value, config.sparse_infill_filament_id.value,
+                        config.internal_solid_filament_id.value, config.top_surface_filament_id.value, config.bottom_surface_filament_id.value }) {
+            const unsigned int i = (unsigned int)std::max(0, id - 1);
+            extruders.emplace_back(i >= num_extruders ? 0 : i);
+        }
+    };
+    const PrintObjectConfig object_config = PrintObject::object_config_from_model_object(m_default_object_config, model_object, num_extruders, variant_index);
+    if (PrintObject::has_support_material(object_config))
+        append_support_extruders(object_config, (unsigned int)num_extruders, extruders);
+    if (append_painted_everywhere_extruders(object_config, model_object, extruders))
+        return;
+    std::vector<const ModelVolume*> modifiers;
+    std::copy_if(model_object.volumes.begin(), model_object.volumes.end(), std::back_inserter(modifiers), [](const ModelVolume *mv) { return mv->is_modifier(); });
+    for (const ModelVolume *part : model_object.volumes) {
+        if (! part->is_model_part())
+            continue;
+        std::vector<PrintRegionConfig> parents { region_config_from_model_volume(m_default_region_config, nullptr, *part, num_extruders, variant_index) };
+        for (const auto &[range, range_config] : model_object.layer_config_ranges)
+            parents.emplace_back(region_config_from_model_volume(m_default_region_config, &range_config.get(), *part, num_extruders, variant_index));
+        for (const PrintRegionConfig &parent : parents) {
+            append_feature_extruders(parent);
+            for (const ModelVolume *modifier : modifiers)
+                append_feature_extruders(region_config_from_model_volume(parent, nullptr, *modifier, num_extruders, variant_index));
+        }
+    }
+    append_model_object_extruders(model_object, extruders);
+}
+
+// Orca: layer_height_by_nozzle gives the process layer height to the smallest nozzle of the print. An object printed by
+// larger nozzles only takes the largest multiple of it these nozzles can print, which keeps the layers of all objects
+// lined up for the prime tower. Returns the layer height of each object that differs from the process.
+std::map<ObjectID, double> Print::layer_heights_by_nozzle(const Model &model, size_t num_extruders, std::vector<int> &variant_index) const
+{
+    std::map<ObjectID, double> layer_heights;
+    if (this->is_BBL_printer() || m_config.belt_printer.value || m_config.spiral_mode.value)
+        return layer_heights;
+    const auto [min_nozzle, max_nozzle] = std::minmax_element(m_config.nozzle_diameter.values.begin(), m_config.nozzle_diameter.values.end());
+    if (*max_nozzle - *min_nozzle < EPSILON)
+        return layer_heights;
+
+    double                                                                  smallest_nozzle = *max_nozzle;
+    std::vector<std::pair<const ModelObject*, std::vector<unsigned int>>> object_extruders;
+    for (const ModelObject *model_object : model.objects) {
+        std::vector<unsigned int> extruders;
+        this->append_configured_extruders(*model_object, num_extruders, variant_index, extruders);
+        extruders = expand_mixed_filaments(extruders, m_config.filament_is_mixed.values, m_config.filament_mixed_components.values);
+        for (unsigned int extruder : extruders)
+            smallest_nozzle = std::min(smallest_nozzle, m_config.nozzle_diameter.get_at(extruder));
+        if (! extruders.empty())
+            object_extruders.emplace_back(model_object, std::move(extruders));
+    }
+    for (const auto &[model_object, extruders] : object_extruders) {
+        const PrintObjectConfig object_config = PrintObject::object_config_from_model_object(m_default_object_config, *model_object, num_extruders, variant_index);
+        if (! object_config.layer_height_by_nozzle || model_object->config.has("layer_height") || model_object->has_custom_layering() ||
+            object_config.raft_layers.value > 0 || object_config.layer_height.value < EPSILON)
+            continue;
+        int multiple = std::numeric_limits<int>::max();
+        for (unsigned int extruder : extruders) {
+            const double nozzle     = m_config.nozzle_diameter.get_at(extruder);
+            const double limit      = m_config.max_layer_height.get_at(extruder);
+            const double max_height = limit > 0. ? limit : 0.75 * nozzle;
+            multiple = std::min({ multiple, int(nozzle / smallest_nozzle + EPSILON), int(max_height / object_config.layer_height.value + EPSILON) });
+        }
+        if (multiple > 1)
+            layer_heights[model_object->id()] = multiple * object_config.layer_height.value;
+    }
+    return layer_heights;
+}
+
 // Orca: The shrinkage compensation is baked into the PrintObject transformations, so it has to be known before apply()
 // creates them. Derive it from the filaments the new model prints with instead of from the existing PrintObjects and
 // their regions, which do not exist yet on the first apply(). Every feature filament of every part, height range and
@@ -1300,37 +1376,8 @@ void Print::update_shrinkage_compensation(size_t num_extruders, std::vector<int>
     }
 
     std::vector<unsigned int> extruders;
-    const auto append_feature_extruders = [num_extruders, &extruders](const PrintRegionConfig &config) {
-        for (int id : { config.outer_wall_filament_id.value, config.inner_wall_filament_id.value, config.sparse_infill_filament_id.value,
-                        config.internal_solid_filament_id.value, config.top_surface_filament_id.value, config.bottom_surface_filament_id.value }) {
-            const unsigned int i = (unsigned int)std::max(0, id - 1);
-            extruders.emplace_back(i >= num_extruders ? 0 : i);
-        }
-    };
-    for (const ModelObject *model_object : m_model.objects) {
-        if (std::none_of(model_object->instances.begin(), model_object->instances.end(), [](const ModelInstance *mi) { return mi->is_printable(); }))
-            continue;
-        const PrintObjectConfig object_config = PrintObject::object_config_from_model_object(m_default_object_config, *model_object, num_extruders, variant_index);
-        if (PrintObject::has_support_material(object_config))
-            append_support_extruders(object_config, (unsigned int)num_extruders, extruders);
-        if (append_painted_everywhere_extruders(object_config, *model_object, extruders))
-            continue;
-        std::vector<const ModelVolume*> modifiers;
-        std::copy_if(model_object->volumes.begin(), model_object->volumes.end(), std::back_inserter(modifiers), [](const ModelVolume *mv) { return mv->is_modifier(); });
-        for (const ModelVolume *part : model_object->volumes) {
-            if (! part->is_model_part())
-                continue;
-            std::vector<PrintRegionConfig> parents { region_config_from_model_volume(m_default_region_config, nullptr, *part, num_extruders, variant_index) };
-            for (const auto &[range, range_config] : model_object->layer_config_ranges)
-                parents.emplace_back(region_config_from_model_volume(m_default_region_config, &range_config.get(), *part, num_extruders, variant_index));
-            for (const PrintRegionConfig &parent : parents) {
-                append_feature_extruders(parent);
-                for (const ModelVolume *modifier : modifiers)
-                    append_feature_extruders(region_config_from_model_volume(parent, nullptr, *modifier, num_extruders, variant_index));
-            }
-        }
-        append_model_object_extruders(*model_object, extruders);
-    }
+    for (const ModelObject *model_object : m_model.objects)
+        this->append_configured_extruders(*model_object, num_extruders, variant_index, extruders);
     this->append_tool_change_extruders(extruders);
     // A mixed slot prints with its physical components.
     const auto expand_and_sort = [this, &extruders]() {
@@ -1742,6 +1789,18 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
         m_config.apply(filament_overrides);
     }
 
+    // Orca: the layer heights following the nozzles depend on the tools of all objects, so a change to one object may
+    // change the layers of another one.
+    std::map<ObjectID, double> layer_heights = this->layer_heights_by_nozzle(model, num_extruders, print_variant_index);
+    const bool layer_heights_changed = layer_heights != m_layer_heights_by_nozzle;
+    m_layer_heights_by_nozzle = std::move(layer_heights);
+    const auto object_config_by_nozzle = [this, num_extruders, &print_variant_index](const ModelObject &model_object) {
+        PrintObjectConfig config = PrintObject::object_config_from_model_object(m_default_object_config, model_object, num_extruders, print_variant_index);
+        if (const auto it = m_layer_heights_by_nozzle.find(model_object.id()); it != m_layer_heights_by_nozzle.end())
+            config.layer_height.value = it->second;
+        return config;
+    };
+
     ModelObjectStatusDB model_object_status_db;
 
     // 1) Synchronize model objects.
@@ -1941,8 +2000,8 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
             bool object_config_changed = ! model_object.config.timestamp_matches(model_object_new.config);
 			if (object_config_changed)
 				model_object.config.assign_config(model_object_new.config);
-            if (! object_diff.empty() || object_config_changed || num_extruders_changed ) {
-                PrintObjectConfig new_config = PrintObject::object_config_from_model_object(m_default_object_config, model_object, num_extruders, print_variant_index);
+            if (! object_diff.empty() || object_config_changed || num_extruders_changed || layer_heights_changed) {
+                PrintObjectConfig new_config = object_config_by_nozzle(model_object);
                 for (const PrintObjectStatus &print_object_status : print_object_status_db.get_range(model_object)) {
                     t_config_option_keys diff = print_object_status.print_object->config().diff(new_config);
                     if (! diff.empty()) {
@@ -2015,10 +2074,10 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
             // Generate a list of trafos and XY offsets for instances of a ModelObject
             // Producing the config for PrintObject on demand, caching it at print_object_last.
             const PrintObject *print_object_last = nullptr;
-            auto print_object_apply_config = [this, &print_object_last, model_object, num_extruders, &print_variant_index](PrintObject *print_object) {
+            auto print_object_apply_config = [&print_object_last, model_object, &object_config_by_nozzle](PrintObject *print_object) {
                 print_object->config_apply(print_object_last ?
                     print_object_last->config() :
-                    PrintObject::object_config_from_model_object(m_default_object_config, *model_object, num_extruders, print_variant_index));
+                    object_config_by_nozzle(*model_object));
                 print_object_last = print_object;
             };
             if (old.empty()) {

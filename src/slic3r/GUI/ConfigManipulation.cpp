@@ -784,6 +784,9 @@ void ConfigManipulation::toggle_print_fff_options(DynamicPrintConfig *config, in
     bool is_belt_tilted  = false;
     {
         const auto &printer_cfg = preset_bundle->printers.get_edited_preset().config;
+        const auto &nozzles     = printer_cfg.option<ConfigOptionFloats>("nozzle_diameter")->values;
+        const auto [min_nozzle, max_nozzle] = std::minmax_element(nozzles.begin(), nozzles.end());
+        toggle_line("layer_height_by_nozzle", *max_nozzle - *min_nozzle > EPSILON);
         const auto *belt_opt = printer_cfg.option<ConfigOptionBool>("belt_printer");
         if (belt_opt)
             is_belt_printer = belt_opt->value;
