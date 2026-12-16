@@ -1,0 +1,14 @@
+{
+    "type": "process",
+    "name": "0.20mm Mixed Infill T2 @Sovol M1D 0.4 nozzle",
+    "inherits": "0.20mm Standard @Sovol M1D 0.4 nozzle",
+    "from": "system",
+    "setting_id": "PtE9cqgMRvBUeNL0",
+    "instantiation": "true",
+    "sparse_infill_filament_id": "2",
+    "sparse_infill_line_width": "110%",
+    "infill_combination": "1",
+    "compatible_printers": [
+        "Sovol M1D 0.4 nozzle"
+    ]
+}

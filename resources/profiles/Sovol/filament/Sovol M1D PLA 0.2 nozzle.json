@@ -1,0 +1,41 @@
+{
+	"type": "filament",
+	"name": "M1D PLA 0.2 nozzle",
+	"renamed_from": "M1D PLA @0.2 nozzle",
+	"inherits": "M1D PLA",
+	"from": "system",
+	"setting_id": "g3dHF2Kf5m7i6H1A",
+	"filament_id": "OFo7XOaT",
+	"instantiation": "true",
+	"filament_flow_ratio": [
+		"0.98",
+		"0.98",
+		"0.98",
+		"0.98",
+		"0.98",
+		"0.98"
+	],
+	"filament_max_volumetric_speed": [
+		"2",
+		"2",
+		"2",
+		"2",
+		"2",
+		"2"
+	],
+	"compatible_printers": [
+		"Sovol M1D 0.2 nozzle",
+		"Sovol M1D 0.4 nozzle",
+		"Sovol M1D 0.6 nozzle",
+		"Sovol M1D 0.8 nozzle"
+	],
+	"filament_multitool_ramming_flow": [
+		"2",
+		"2",
+		"2",
+		"2",
+		"2",
+		"2"
+	],
+	"compatible_prints": []
+}

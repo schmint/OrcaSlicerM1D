@@ -32,6 +32,11 @@ unsigned int PrintRegion::extruder(FlowRole role) const
 
 Flow PrintRegion::flow(const PrintObject &object, FlowRole role, double layer_height, bool first_layer) const
 {
+    return this->flow_for_filament(object, role, layer_height, first_layer, this->extruder(role));
+}
+
+Flow PrintRegion::flow_for_filament(const PrintObject &object, FlowRole role, double layer_height, bool first_layer, unsigned int filament_id) const
+{
     const PrintConfig          &print_config = object.print()->config();
     ConfigOptionFloatOrPercent config_width;
     // Get extrusion width from configuration.
@@ -56,8 +61,8 @@ Flow PrintRegion::flow(const PrintObject &object, FlowRole role, double layer_he
         config_width = object.config().line_width;
     
     // Get the configured nozzle_diameter for the extruder associated to the flow role requested.
-    // Here this->extruder(role) - 1 may underflow to MAX_INT, but then the get_at() will follback to zero'th element, so everything is all right.
-    auto nozzle_diameter = float(nozzle_diameter_for_filament(print_config, this->extruder(role), object.print()->is_BBL_printer()));
+    // Here filament_id - 1 may underflow to MAX_INT, but then the get_at() will follback to zero'th element, so everything is all right.
+    auto nozzle_diameter = float(nozzle_diameter_for_filament(print_config, filament_id, object.print()->is_BBL_printer()));
     return Flow::new_from_config_width(role, config_width, nozzle_diameter, float(layer_height));
 }
 

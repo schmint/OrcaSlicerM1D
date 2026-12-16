@@ -1074,7 +1074,10 @@ std::vector<SurfaceFill> group_fills(const Layer &layer, LockRegionParam &lock_p
 				params.flow   = params.bridge ?
 					//Orca: enable thick bridge based on config
 					layerm.bridging_flow(extrusion_role, is_thick_bridge) :
-					layerm.flow(extrusion_role, (surface.thickness == -1) ? layer.height : surface.thickness);
+					// Bottom surfaces share the internal solid infill's flow role, but may be printed by a
+					// filament with another nozzle diameter.
+					layerm.region().flow_for_filament(*layer.object(), extrusion_role, (surface.thickness == -1) ? layer.height : surface.thickness,
+					    layer.id() == 0, params.extruder);
 
 				params.role_speed = 0;
 				params.role_flow_ratio = 1.;

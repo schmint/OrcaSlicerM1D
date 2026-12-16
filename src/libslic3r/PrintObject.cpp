@@ -4990,11 +4990,24 @@ void PrintObject::combine_infill()
                                                                   region.config().sparse_infill_pattern;
 
         // Limit the number of combined layers to the maximum height allowed by this regions' nozzle.
-        //FIXME limit the layer height to max_layer_height
+        const PrintConfig &print_config = this->print()->config();
+        const bool         is_bbl       = this->print()->is_BBL_printer();
         double nozzle_diameter = std::min(
-            nozzle_diameter_for_filament(this->print()->config(), region.config().sparse_infill_filament_id.value, this->print()->is_BBL_printer()),
-            nozzle_diameter_for_filament(this->print()->config(), region.config().internal_solid_filament_id.value, this->print()->is_BBL_printer()));
-        
+            nozzle_diameter_for_filament(print_config, region.config().sparse_infill_filament_id.value, is_bbl),
+            nozzle_diameter_for_filament(print_config, region.config().internal_solid_filament_id.value, is_bbl));
+        // With nozzles of different diameters only the one printing the combined surfaces counts, up to its own
+        // layer height limit: a coarse nozzle's diameter is no usable layer height, and neither is the other's.
+        const std::vector<double> &nozzles = print_config.nozzle_diameter.values;
+        if (std::any_of(nozzles.begin(), nozzles.end(), [&nozzles](double d) { return std::abs(d - nozzles.front()) > EPSILON; })) {
+            const int filament_id = use_solid_infill ? region.config().internal_solid_filament_id.value : region.config().sparse_infill_filament_id.value;
+            nozzle_diameter = nozzle_diameter_for_filament(print_config, filament_id, is_bbl);
+            // Same filament to nozzle mapping as nozzle_diameter_for_filament().
+            const size_t filament_idx     = size_t(std::max(filament_id - 1, 0));
+            const double max_layer_height = print_config.max_layer_height.get_at(is_bbl ? get_extruder_index(print_config, filament_idx) : filament_idx);
+            if (max_layer_height > 0.)
+                nozzle_diameter = std::min(nozzle_diameter, max_layer_height);
+        }
+
         //Orca: Limit combination of infill to up to infill_combination_max_layer_height
         const double infill_combination_max_layer_height = region.config().infill_combination_max_layer_height.get_abs_value(nozzle_diameter);
         nozzle_diameter = infill_combination_max_layer_height > 0 ? std::min(infill_combination_max_layer_height, nozzle_diameter) : nozzle_diameter;

@@ -1843,11 +1843,13 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
                                                       : gcodegen.config().nozzle_temperature.get_at(new_fi);
             if (std::abs(tcr.print_z) < EPSILON)
                 base_temp = gcodegen.config().nozzle_temperature_initial_layer.get_at(new_fi);
-            // This pass strips the M109 that OozePrevention::post_toolchange just emitted into
-            // toolchange_gcode_str, so it must look for the tool index that emission actually
+            // This pass raises the M109 that OozePrevention::post_toolchange just emitted into
+            // toolchange_gcode_str to the interface temperature. The wait has to stay right behind the
+            // tool change: the tool arrives at its standby temperature and is deretracted next, before the
+            // wipe tower G-code gets to its own wait. Look for the tool index that emission actually
             // wrote -- physical, translated by GCodeWriter::set_temperature -- not the logical
             // id the temperature lookups above use. Matching on the logical id would leave the
-            // blocking M109 in place and silently defeat the tower interface temperature.
+            // base temperature in place and silently defeat the tower interface temperature.
             // (The sibling scan further down reads WipeTower2 output, whose set_extruder_temp
             // emits no T at all, so it is deliberately left alone.)
             const int heater_id = imex_physical_heater_for(
@@ -1863,7 +1865,6 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
                 std::string line = toolchange_gcode_str.substr(pos, line_end - pos);
                 std::string trimmed = line;
                 trimmed.erase(0, trimmed.find_first_not_of(" \t"));
-                bool skip_line = false;
                 if (boost::starts_with(trimmed, "M109")) {
                     bool matches_extruder = trimmed.find(t_token) != std::string::npos;
                     if (!matches_extruder) {
@@ -1887,19 +1888,17 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
                             const std::string s_val = trimmed.substr(s_pos + 1, s_end == std::string::npos ? std::string::npos : s_end - (s_pos + 1));
                             if (!s_val.empty()) {
                                 try {
-                                    skip_line = std::stoi(s_val) == base_temp;
+                                    if (std::stoi(s_val) == base_temp)
+                                        line.replace(line.size() - trimmed.size() + s_pos + 1, s_val.size(), std::to_string(toolchange_temp_override));
                                 } catch (...) {
-                                    skip_line = false;
                                 }
                             }
                         }
                     }
                 }
-                if (!skip_line) {
-                    out.append(line);
-                    if (line_end < toolchange_gcode_str.size())
-                        out.push_back('\n');
-                }
+                out.append(line);
+                if (line_end < toolchange_gcode_str.size())
+                    out.push_back('\n');
                 pos = line_end + 1;
             }
             toolchange_gcode_str.swap(out);

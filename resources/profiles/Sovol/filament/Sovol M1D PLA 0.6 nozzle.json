@@ -1,0 +1,25 @@
+{
+	"type": "filament",
+	"name": "M1D PLA 0.6 nozzle",
+	"renamed_from": "M1D PLA @0.6 nozzle",
+	"inherits": "M1D PLA",
+	"from": "system",
+	"setting_id": "iKeur48Fi4GfQfaS",
+	"filament_id": "OFd6TPlj",
+	"instantiation": "true",
+	"filament_flow_ratio": [
+		"0.931",
+		"0.931",
+		"0.931",
+		"0.931",
+		"0.931",
+		"0.931"
+	],
+	"compatible_printers": [
+		"Sovol M1D 0.2 nozzle",
+		"Sovol M1D 0.4 nozzle",
+		"Sovol M1D 0.6 nozzle",
+		"Sovol M1D 0.8 nozzle"
+	],
+	"compatible_prints": []
+}

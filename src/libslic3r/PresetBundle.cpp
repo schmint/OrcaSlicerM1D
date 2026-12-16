@@ -30,6 +30,7 @@
 #include <iterator>
 #include <functional>
 #include <limits>
+#include <regex>
 #include <sstream>
 
 #include "PresetBundle.hpp"
@@ -5527,6 +5528,35 @@ bool PresetBundle::check_filament_temp_equation_by_printer_type_and_nozzle_for_m
         }
     }
     return is_equation;
+}
+
+std::string PresetBundle::filament_preset_for_nozzle(const std::string &name, double nozzle_diameter) const
+{
+    // Splits "M1D PLA @0.8 nozzle" into the material name and the diameter (0 if the name carries none).
+    auto split = [](const std::string &preset_name) -> std::pair<std::string, double> {
+        static const std::regex nozzle_suffix(R"(\s*@?\s*(\d+(?:\.\d+)?)\s*(?:mm\s*)?nozzle\s*$)", std::regex::icase);
+        std::smatch match;
+        if (!std::regex_search(preset_name, match, nozzle_suffix))
+            return {preset_name, 0.};
+        return {match.prefix().str(), string_to_double_decimal_point(match[1].str())};
+    };
+
+    const auto [material, current_diameter] = split(name);
+    std::string generic;
+    for (const Preset &preset : filaments) {
+        if (preset.is_default || !preset.is_compatible)
+            continue;
+        const auto [preset_material, preset_diameter] = split(preset.name);
+        if (preset_material != material)
+            continue;
+        if (preset_diameter > 0. && std::abs(preset_diameter - nozzle_diameter) < EPSILON)
+            return preset.name;
+        if (preset_diameter == 0.)
+            generic = preset.name;
+    }
+    // Without a preset of its own the diameter is served by the material's generic preset. A name without a
+    // diameter is that generic preset already.
+    return current_diameter > 0. && !generic.empty() ? generic : name;
 }
 
 Preset *PresetBundle::get_similar_printer_preset(std::string printer_model, std::string printer_variant)
