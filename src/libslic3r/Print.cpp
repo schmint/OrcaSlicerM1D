@@ -1979,15 +1979,34 @@ std::string Print::slicing_errors_message(const SlicingErrors &errors) const
     return message;
 }
 
-// Orca: an object printed by a coarser nozzle may use thicker layers. The tower still grows evenly when each of them
-// ends together with a layer of the object with the thinnest layers.
-static bool is_multiple_layering(const SlicingParameters &fine, const SlicingParameters &coarse)
+// Orca: objects printed by coarser nozzles, and height ranges, may use thicker layers. The tower still grows evenly when
+// every layer ends on a common grid, spaced by the thinnest layers of the print.
+static bool layers_on_common_grid(const ConstPrintObjectPtrsAdaptor &objects)
 {
-    const double ratio = coarse.layer_height / fine.layer_height;
-    return fine.raft_layers() == 0 && coarse.raft_layers() == 0 &&
-           std::abs(coarse.first_print_layer_height - fine.first_print_layer_height) < EPSILON &&
-           std::abs(coarse.object_print_z_min - fine.object_print_z_min) < EPSILON &&
-           std::abs(ratio - std::round(ratio)) < EPSILON;
+    std::vector<std::vector<coordf_t>> object_layers;
+    coordf_t                           grid = std::numeric_limits<coordf_t>::max();
+    const SlicingParameters           &first = (*objects.begin())->slicing_parameters();
+    for (const PrintObject *object : objects) {
+        const SlicingParameters &params = object->slicing_parameters();
+        // Painted layer heights change continuously.
+        if (params.raft_layers() > 0 || ! object->model_object()->layer_height_profile.empty() ||
+            std::abs(params.first_print_layer_height - first.first_print_layer_height) > EPSILON ||
+            std::abs(params.object_print_z_min - first.object_print_z_min) > EPSILON)
+            return false;
+        std::vector<coordf_t> profile;
+        PrintObject::update_layer_height_profile(*object->model_object(), params, profile);
+        object_layers.emplace_back(generate_object_layers(params, profile, false));
+        const std::vector<coordf_t> &layers = object_layers.back();
+        for (size_t i = 2; i + 1 < layers.size(); i += 2)
+            grid = std::min(grid, layers[i + 1] - layers[i]);
+    }
+    for (const std::vector<coordf_t> &layers : object_layers)
+        for (size_t i = 2; i + 1 < layers.size(); i += 2) {
+            const coordf_t lines = (layers[i + 1] - layers[1]) / grid;
+            if (std::abs(lines - std::round(lines)) * grid > 0.5 * EPSILON)
+                return false;
+        }
+    return true;
 }
 
 // Orca: the layering a prime tower needs, all objects sharing their layers over the height they have in common.
@@ -2005,15 +2024,11 @@ StringObjectException Print::validate_wipe_tower_layering() const
         return profile;
     };
 
-    if (! has_custom_layering && ! m_config.belt_printer.value) {
-        const SlicingParameters &finest = (*std::min_element(m_objects.begin(), m_objects.end(), [](const PrintObject *l, const PrintObject *r) {
-            return l->slicing_parameters().layer_height < r->slicing_parameters().layer_height;
-        }))->slicing_parameters();
-        if (std::all_of(m_objects.begin(), m_objects.end(), [&finest](const PrintObject *object) {
-                return is_multiple_layering(finest, object->slicing_parameters());
-            }))
-            return {};
-    }
+    // Height ranges of different objects only need to line up when the layers follow the nozzles.
+    const bool layers_by_nozzle = std::all_of(m_objects.begin(), m_objects.end(),
+        [](const PrintObject *object) { return object->config().layer_height_by_nozzle.value; });
+    if (! m_config.belt_printer.value && (! has_custom_layering || layers_by_nozzle) && layers_on_common_grid(this->objects()))
+        return {};
 
     const SlicingParameters &slicing_params0 = m_objects.front()->slicing_parameters();
     size_t                  tallest_object_idx = 0;
@@ -2758,44 +2773,79 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
             if (initial_layer_print_height > first_layer_min_nozzle_diameter)
                 return {L("Layer height cannot exceed nozzle diameter."), object, "initial_layer_print_height"};
 
-            // Orca: an object's layers and lines are only bound by the nozzles printing that object.
-            double object_min_nozzle_diameter = std::numeric_limits<double>::max();
-            double object_max_nozzle_diameter = 0;
-            for (unsigned int extruder_id : object->printing_extruders()) {
-                const double dmr = m_config.nozzle_diameter.get_at(extruder_id);
-                object_min_nozzle_diameter = std::min(object_min_nozzle_diameter, dmr);
-                object_max_nozzle_diameter = std::max(object_max_nozzle_diameter, dmr);
+            // Orca: layers and lines are only bound by the nozzles printing them, which may differ between the objects and
+            // between the height ranges of an object.
+            struct LayeredRegions
+            {
+                double                           layer_height;
+                std::vector<unsigned int>        extruders;
+                std::vector<const PrintRegion *> regions;
+            };
+            std::vector<LayeredRegions> layered_regions;
+            const auto                 &layer_ranges = object->shared_regions()->layer_ranges;
+            if (layer_ranges.size() > 1 && object->model_object()->layer_height_profile.empty()) {
+                for (const PrintObjectRegions::LayerRangeRegions &layer_range : layer_ranges) {
+                    LayeredRegions layered { object->config().layer_height.value, {}, {} };
+                    if (layer_range.config != nullptr && layer_range.config->has("layer_height"))
+                        layered.layer_height = layer_range.config->opt_float("layer_height");
+                    for (const PrintObjectRegions::VolumeRegion &volume_region : layer_range.volume_regions)
+                        if (volume_region.region != nullptr)
+                            layered.regions.emplace_back(volume_region.region);
+                    for (const PrintObjectRegions::PaintedRegion &painted_region : layer_range.painted_regions)
+                        if (painted_region.region != nullptr)
+                            layered.regions.emplace_back(painted_region.region);
+                    for (const PrintRegion *region : layered.regions)
+                        region->collect_object_printing_extruders(*this, layered.extruders);
+                    if (! layered.extruders.empty())
+                        layered_regions.emplace_back(std::move(layered));
+                }
+            } else {
+                LayeredRegions layered { object->config().layer_height.value, object->printing_extruders(), {} };
+                for (const PrintRegion &region : object->all_regions())
+                    layered.regions.emplace_back(&region);
+                layered_regions.emplace_back(std::move(layered));
             }
 
-            // validate layer_height
-            double layer_height = object->config().layer_height.value;
-            if (layer_height > object_min_nozzle_diameter)
-                return {L("Layer height cannot exceed nozzle diameter."), object, "layer_height"};
-
-            // Validate extrusion widths.
             std::string err_msg;
-            if (!validate_extrusion_width(object->config(), "line_width", layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
-            	return {err_msg, object, "line_width"};
-            if (object->has_support() || object->has_raft()) {
-                if (!validate_extrusion_width(object->config(), "support_line_width", layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
-                    return {err_msg, object, "support_line_width"};
-            }
-            for (const char *opt_key : { "inner_wall_line_width", "outer_wall_line_width", "sparse_infill_line_width", "internal_solid_infill_line_width", "top_surface_line_width"})
-				for (const PrintRegion &region : object->all_regions())
-                    if (!validate_extrusion_width(region.config(), opt_key, layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
-		            	return  {err_msg, object, opt_key};
-            // Only the Locked Zag sparse infill prints skin and skeleton lines.
-            for (const PrintRegion &region : object->all_regions())
-                if (region.config().sparse_infill_pattern == ipLockedZag)
-                    for (const char *opt_key : { "skin_infill_line_width", "skeleton_infill_line_width" })
-                        if (!validate_extrusion_width(region.config(), opt_key, layer_height, object_min_nozzle_diameter, object_max_nozzle_diameter, err_msg))
+            for (const LayeredRegions &layered : layered_regions) {
+                const double layer_height               = layered.layer_height;
+                double       regions_min_nozzle_diameter = std::numeric_limits<double>::max();
+                double       regions_max_nozzle_diameter = 0;
+                for (unsigned int extruder_id : layered.extruders) {
+                    const double dmr = m_config.nozzle_diameter.get_at(extruder_id);
+                    regions_min_nozzle_diameter = std::min(regions_min_nozzle_diameter, dmr);
+                    regions_max_nozzle_diameter = std::max(regions_max_nozzle_diameter, dmr);
+                }
+
+                // validate layer_height
+                if (layer_height > regions_min_nozzle_diameter)
+                    return {L("Layer height cannot exceed nozzle diameter."), object, "layer_height"};
+
+                // Validate extrusion widths.
+                if (!validate_extrusion_width(object->config(), "line_width", layer_height, regions_min_nozzle_diameter, regions_max_nozzle_diameter, err_msg))
+                    return {err_msg, object, "line_width"};
+                if (object->has_support() || object->has_raft()) {
+                    if (!validate_extrusion_width(object->config(), "support_line_width", layer_height, regions_min_nozzle_diameter, regions_max_nozzle_diameter, err_msg))
+                        return {err_msg, object, "support_line_width"};
+                }
+                for (const char *opt_key : { "inner_wall_line_width", "outer_wall_line_width", "sparse_infill_line_width", "internal_solid_infill_line_width", "top_surface_line_width"})
+                    for (const PrintRegion *region : layered.regions)
+                        if (!validate_extrusion_width(region->config(), opt_key, layer_height, regions_min_nozzle_diameter, regions_max_nozzle_diameter, err_msg))
                             return {err_msg, object, opt_key};
+                // Only the Locked Zag sparse infill prints skin and skeleton lines.
+                for (const PrintRegion *region : layered.regions)
+                    if (region->config().sparse_infill_pattern == ipLockedZag)
+                        for (const char *opt_key : { "skin_infill_line_width", "skeleton_infill_line_width" })
+                            if (!validate_extrusion_width(region->config(), opt_key, layer_height, regions_min_nozzle_diameter, regions_max_nozzle_diameter, err_msg))
+                                return {err_msg, object, opt_key};
+            }
 
             const bool allow_thin_bridge_width = object->config().thick_bridges && object->config().thick_internal_bridges;
-            for (const PrintRegion &region : object->all_regions()) {
-                const auto &bridge_width_opt = region.config().bridge_line_width;
+            for (const LayeredRegions &layered : layered_regions)
+            for (const PrintRegion *region : layered.regions) {
+                const auto &bridge_width_opt = region->config().bridge_line_width;
                 for (FlowRole bridge_role : { frPerimeter, frInfill, frSolidInfill, frTopSolidInfill }) {
-                    const double nozzle_diameter = nozzle_diameter_for_filament(m_config, region.extruder(bridge_role), this->is_BBL_printer());
+                    const double nozzle_diameter = nozzle_diameter_for_filament(m_config, region->extruder(bridge_role), this->is_BBL_printer());
                     const double bridge_width    = bridge_width_opt.get_abs_value(nozzle_diameter);
                     if (bridge_width <= 0.)
                         continue;
@@ -2804,7 +2854,7 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
                         return { err_msg, object, "bridge_line_width" };
                     }
                     // A bridge as wide as the layer is tall is a round strand, the same as a thick bridge.
-                    if (!allow_thin_bridge_width && bridge_width < layer_height) {
+                    if (!allow_thin_bridge_width && bridge_width < layered.layer_height) {
                         err_msg = L("Line width too small");
                         return { err_msg, object, "bridge_line_width" };
                     }

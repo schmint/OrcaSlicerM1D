@@ -33,8 +33,10 @@
 #include "libslic3r/CommonDefs.hpp"
 #include "libslic3r/TriangleSelector.hpp"
 #include <cstdio>
+#include "libslic3r/Flow.hpp"
 #include "libslic3r/LocalesUtils.hpp"
 #include "libslic3r/FlushVolCalc.hpp"
+#include "libslic3r/Slicing.hpp"
 #include "libslic3r/Point.hpp"
 #include "libslic3r/GCode/GCodeProcessor.hpp"
 #include "libslic3r/Technologies.hpp"
@@ -147,6 +149,7 @@
 #include <wx/tglbtn.h>
 #include <wx/wupdlock.h>
 #include <wx/numdlg.h>
+#include <wx/numformatter.h>
 #include <wx/debug.h>
 #include <wx/busyinfo.h>
 #include <wx/event.h>
@@ -388,33 +391,6 @@ static bool has_tool_nozzles(PresetBundle &bundle)
     const DynamicPrintConfig &config   = bundle.printers.get_edited_preset().config;
     const auto               *diameter = config.option<ConfigOptionFloats>("nozzle_diameter");
     return diameter != nullptr && diameter->size() > 1 && !bundle.is_bbl_vendor() && !config.opt_bool("single_extruder_multi_material");
-}
-
-// The diameters offered for a tool: the variants of the printer model plus whatever is mounted already.
-static std::vector<std::string> tool_nozzle_choices(const std::vector<std::string> &variants, const std::vector<double> &mounted)
-{
-    std::map<double, std::string> choices;
-    auto add = [&choices](double diameter) {
-        const std::string text  = get_diameter_string(float(diameter));
-        double            value = 0.;
-        if (diameter > 0. && from_u8(text).ToCDouble(&value))
-            choices.emplace(value, text);
-    };
-    for (const std::string &variant : variants) {
-        double value = 0.;
-        if (from_u8(variant.substr(0, variant.find_first_not_of("0123456789."))).ToCDouble(&value))
-            add(value);
-    }
-    if (choices.size() < 2)
-        for (double diameter : {0.2, 0.4, 0.6, 0.8})
-            add(diameter);
-    for (double diameter : mounted)
-        add(diameter);
-
-    std::vector<std::string> out;
-    for (const auto &choice : choices)
-        out.push_back(choice.second);
-    return out;
 }
 
 template <typename T, typename OptionType>
@@ -814,7 +790,6 @@ struct ExtruderGroup : StaticBox
 
         Label *    prefix         = nullptr;
         Label *    diameter_label = nullptr; // read-only nozzle diameter of this extruder
-        ComboBox * diameter       = nullptr; // the same as a choice, for tools that take nozzles of their own
         ComboBox * flow           = nullptr;
     };
 
@@ -839,18 +814,21 @@ struct ExtruderGroup : StaticBox
 
     std::vector<NozzleRow> rows;                  // rows[0] always exists, one row per extruder when multi
     size_t                 nozzle_row_count = 0;  // rows currently shown
+    Label *                summary          = nullptr; // how each nozzle diameter prints, see SetSummary()
     wxBoxSizer *           row_columns[2]   = {}; // row i is dealt into column i % 2
     int                    group_index      = -1; // ctor index, the extruder a single-row group edits
 
     // Show `count` nozzle rows, one per extruder, each prefixed with T<index> when count > 1.
     void   SetNozzleRowCount(size_t count);
     size_t NozzleRowCount() const { return nozzle_row_count; }
-    // Nozzle diameters of the shown rows, one value per extruder. With `choices` each row offers them in a
-    // combo, as on a tool changer, where every tool carries a nozzle of its own. Without, the card only reads
-    // the diameters out: they belong to the machine variant the printer preset selects, not to the extruder.
-    void   SetRowDiameters(const std::vector<double> &diameters, const std::vector<std::string> &choices = {});
-    // Called with the row and the new diameter after the user picked a nozzle for a tool.
-    std::function<void(size_t, double)> on_row_diameter;
+    // Nozzle diameter readout of the shown rows, one value per extruder. A listing card cannot edit
+    // it: the diameter belongs to the machine variant the printer preset selects, not to the extruder.
+    // Clicking a row of a tool changer opens the settings of its nozzle, which are per tool.
+    void   SetRowDiameters(const std::vector<double> &diameters, bool clickable = false);
+    // Tells below the rows how the nozzles print, hidden when empty.
+    void   SetSummary(const wxString &text);
+    std::function<void(size_t)> on_row_clicked;
+    bool                        rows_clickable = false;
 
     NozzleRow create_nozzle_row();
     // Widths the prefix and diameter labels of the visible rows so that the flow combos of a column
@@ -890,9 +868,9 @@ struct ExtruderGroup : StaticBox
         for (const NozzleRow &row : rows) {
             row.prefix->SetFont(NozzleRow::prefix_font());
             row.diameter_label->SetFont(NozzleRow::diameter_font());
-            row.diameter->Rescale();
             row.flow->Rescale();
         }
+        summary->SetFont(Label::Body_11);
         update_row_widths();
         for (int i = 0; i < 4; ++i)
             ams[i]->msw_rescale();
@@ -1053,9 +1031,10 @@ struct Sidebar::priv
     bool switch_diameter(bool single);
     // Switch to the printer preset offering `diameter`.
     bool switch_diameter_to(const wxString &diameter);
-    // Mounts a nozzle of `diameter` on one tool of a multi-tool printer: sets the tool's nozzle diameter and
-    // layer height limits and moves its filament slot to the matching preset of the same material.
-    void set_tool_nozzle_diameter(size_t tool, double diameter);
+    // Adapts the settings of a tool to its nozzle: the layer height limits and the filament preset of its slot.
+    void apply_tool_nozzle(size_t tool);
+    // Shows which layers and lines each nozzle of a tool changer prints.
+    void update_nozzle_summary();
     void update_sync_status(const MachineObject* obj);
 
     // Filament Track Switch (H2-family accessory): true only when the connected printer is the
@@ -1707,6 +1686,10 @@ ExtruderGroup::ExtruderGroup(wxWindow * parent, int index, wxString const &title
         rows_sizer->Add(column, 1, wxEXPAND | wxLEFT , FromDIP(5));
     }
     vsizer->Add(rows_sizer, 0, wxEXPAND | wxRIGHT, FromDIP(5));
+    summary = new Label(this, Label::Body_11);
+    summary->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#6B6B6B")));
+    summary->Hide();
+    vsizer->Add(summary, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(5));
     sizer = vsizer; // the floating filament-switch icon positions itself against this card
     SetSizer(vsizer);
     SetNozzleRowCount(1);
@@ -1730,20 +1713,12 @@ ExtruderGroup::NozzleRow ExtruderGroup::create_nozzle_row()
     row.diameter_label->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#363636")));
     row.diameter_label->Hide();
 
-    row.diameter = new ComboBox(this, wxID_ANY, wxString(""), wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
-    row.diameter->SetToolTip(_L("Nozzle diameter"));
-    row.diameter->Bind(wxEVT_COMBOBOX, [this, row_index, combo = row.diameter](wxCommandEvent &evt) {
-        double diameter = 0.;
-        if (!combo->GetString(evt.GetInt()).BeforeFirst(' ').ToCDouble(&diameter))
-            return;
-        // Applying the diameter refills this very combo, so let its event finish first.
-        CallAfter([this, row_index, diameter]() {
-            if (on_row_diameter)
-                on_row_diameter(row_index, diameter);
+    for (Label *label : {row.prefix, row.diameter_label})
+        label->Bind(wxEVT_LEFT_UP, [this, row_index](wxMouseEvent &evt) {
+            evt.Skip();
+            if (rows_clickable && on_row_clicked)
+                CallAfter([this, row_index]() { on_row_clicked(row_index); });
         });
-    });
-    use_nozzle_row_font(row.diameter);
-    row.diameter->Hide();
 
     auto combo_flow = new ComboBox(this, wxID_ANY, wxString(""), wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
     combo_flow->GetDropDown().SetUseContentWidth(true);
@@ -1771,7 +1746,6 @@ ExtruderGroup::NozzleRow ExtruderGroup::create_nozzle_row()
     if (row_index == 0)
         row_sizer->Add(combo_diameter, 1, wxRIGHT, FromDIP(5));
     row_sizer->Add(row.diameter_label, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(5));
-    row_sizer->Add(row.diameter, 1, wxRIGHT, FromDIP(5));
     row_sizer->Add(row.flow, 1);
     // Row-major: T1 T2 on the first line, T3 T4 on the second, and so on.
     row_columns[row_index % 2]->Add(row_sizer, 0, wxEXPAND | wxBOTTOM, FromDIP(5));
@@ -1797,26 +1771,31 @@ void ExtruderGroup::update_row_widths()
     }
 }
 
-void ExtruderGroup::SetRowDiameters(const std::vector<double> &diameters, const std::vector<std::string> &choices)
+void ExtruderGroup::SetRowDiameters(const std::vector<double> &diameters, bool clickable)
 {
+    rows_clickable = clickable;
     for (size_t i = 0; i < std::min(nozzle_row_count, diameters.size()); ++i) {
         // Spelled like the calibration dialogs spell a nozzle diameter, "0.4 mm".
-        const std::string diameter = get_diameter_string(diameters[i]);
-        const wxString    text     = from_u8(diameter);
-        rows[i].diameter_label->SetLabelText(text);
-        rows[i].diameter_label->SetToolTip(text + " mm");
-
-        ComboBox *combo = rows[i].diameter;
-        combo->Clear();
-        for (const std::string &choice : choices)
-            combo->Append(from_u8(choice) + " mm", {});
-        if (auto it = std::find(choices.begin(), choices.end(), diameter); it != choices.end())
-            combo->SetSelection(int(it - choices.begin()));
-        combo->Show(group_index < 0 && !choices.empty());
-        rows[i].diameter_label->Show(group_index < 0 && choices.empty());
+        const wxString text = from_u8(get_diameter_string(diameters[i]));
+        rows[i].diameter_label->SetLabelText(clickable ? text + " mm" : text);
+        for (Label *label : {rows[i].prefix, rows[i].diameter_label}) {
+            label->SetToolTip(clickable ? _L("Click to change the nozzle in the printer settings") : text + " mm");
+            label->SetCursor(clickable ? wxCursor(wxCURSOR_HAND) : wxNullCursor);
+        }
     }
     update_row_widths();
     Layout();
+}
+
+void ExtruderGroup::SetSummary(const wxString &text)
+{
+    if (summary->IsShown() == !text.empty() && summary->GetLabelText() == text)
+        return;
+    summary->SetLabelText(text);
+    summary->Show(!text.empty());
+    Layout();
+    for (wxWindow *window = GetParent(); window != nullptr && window != wxGetTopLevelParent(this); window = window->GetParent())
+        window->Layout();
 }
 
 void ExtruderGroup::SetNozzleRowCount(size_t count)
@@ -1840,7 +1819,6 @@ void ExtruderGroup::SetNozzleRowCount(size_t count)
     for (size_t i = row_count; i < rows.size(); ++i) {
         rows[i].prefix->Hide();
         rows[i].diameter_label->Hide();
-        rows[i].diameter->Hide();
         rows[i].flow->Hide();
     }
 
@@ -1981,18 +1959,18 @@ bool Sidebar::priv::switch_diameter(bool single)
     return switch_diameter_to(diameter);
 }
 
-void Sidebar::priv::set_tool_nozzle_diameter(size_t tool, double diameter)
+void Sidebar::priv::apply_tool_nozzle(size_t tool)
 {
     PresetBundle &bundle      = *wxGetApp().preset_bundle;
     Tab          *printer_tab = wxGetApp().get_tab(Preset::TYPE_PRINTER);
-    if (printer_tab == nullptr || diameter <= 0. || !has_tool_nozzles(bundle))
+    if (printer_tab == nullptr || !has_tool_nozzles(bundle))
         return;
 
     DynamicPrintConfig new_conf  = bundle.printers.get_edited_preset().config;
-    auto              *diameters = new_conf.option<ConfigOptionFloats>("nozzle_diameter");
-    if (tool >= diameters->size() || std::abs(diameters->values[tool] - diameter) < EPSILON)
+    const auto        *diameters = new_conf.option<ConfigOptionFloats>("nozzle_diameter");
+    if (tool >= diameters->size() || diameters->values[tool] < EPSILON)
         return;
-    diameters->values[tool] = diameter;
+    const double diameter = diameters->values[tool];
 
     // The layer height limits belong to the nozzle. Take them from the model's own variant of this diameter,
     // or use a fifth and three quarters of the diameter.
@@ -2040,6 +2018,50 @@ void Sidebar::priv::set_tool_nozzle_diameter(size_t tool, double diameter)
     plater->update_project_dirty_from_presets();
     bundle.export_selections(*wxGetApp().app_config);
     plater->on_config_change(bundle.full_config());
+}
+
+void Sidebar::priv::update_nozzle_summary()
+{
+    PresetBundle &bundle = *wxGetApp().preset_bundle;
+    if (single_extruder == nullptr)
+        return;
+    if (single_extruder->NozzleRowCount() < 2 || !has_tool_nozzles(bundle)) {
+        single_extruder->SetSummary({});
+        return;
+    }
+    const DynamicPrintConfig  &printer      = bundle.printers.get_edited_preset().config;
+    const DynamicPrintConfig  &process      = bundle.prints.get_edited_preset().config;
+    const std::vector<double> &nozzles      = printer.option<ConfigOptionFloats>("nozzle_diameter")->values;
+    const auto                *max_heights  = printer.option<ConfigOptionFloats>("max_layer_height");
+    const double               layer_height = process.opt_float("layer_height");
+
+    // The same reference as Print::layer_heights_by_nozzle(): the nozzle the profiles are made for, or a smaller one in use.
+    double reference = string_to_double_decimal_point(printer.opt_string("printer_variant"));
+    if (reference < EPSILON)
+        reference = *std::max_element(nozzles.begin(), nozzles.end());
+    if (PartPlate *plate = plater->get_partplate_list().get_curr_plate())
+        for (int extruder : plate->get_extruders())
+            if (extruder > 0 && size_t(extruder) <= nozzles.size())
+                reference = std::min(reference, nozzles[extruder - 1]);
+
+    std::map<double, wxString> lines;
+    for (size_t tool = 0; tool < nozzles.size(); ++tool) {
+        const double nozzle = nozzles[tool];
+        const double limit  = max_heights != nullptr && !max_heights->empty() ? max_heights->get_at(tool) : 0.;
+        const double height = layer_height * (process.opt_bool("layer_height_by_nozzle") ? nozzle_layer_multiple(nozzle, reference, layer_height, limit) : 1);
+        const double width  = Flow::new_from_config_width(frExternalPerimeter, *process.option<ConfigOptionFloatOrPercent>("outer_wall_line_width"),
+                                                          float(nozzle), float(height)).width();
+        // TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+        lines[nozzle] = format_wxstr(_L("%1% mm nozzle: layers %2% mm, lines %3% mm"), get_diameter_string(float(nozzle)),
+                                     wxNumberFormatter::ToString(height, 2), wxNumberFormatter::ToString(width, 2));
+        if (limit > 0. && height > limit + EPSILON)
+            // TRN %1%: the thickest layer the nozzle prints, in millimeters
+            lines[nozzle] += " " + format_wxstr(_L("(too thick, at most %1% mm)"), wxNumberFormatter::ToString(limit, 2));
+    }
+    wxString text;
+    for (const auto &line : lines)
+        text += (text.empty() ? wxString() : wxString("\n")) + line.second;
+    single_extruder->SetSummary(text);
 }
 
 bool Sidebar::priv::switch_diameter_to(const wxString &diameter)
@@ -3379,7 +3401,9 @@ Sidebar::Sidebar(Plater *parent)
         p->left_extruder->combo_diameter->Bind(wxEVT_COMBOBOX, switch_diameter);
         p->right_extruder->combo_diameter->Bind(wxEVT_COMBOBOX, switch_diameter);
         p->single_extruder->combo_diameter->Bind(wxEVT_COMBOBOX, switch_diameter);
-        p->single_extruder->on_row_diameter = [this](size_t tool, double diameter) { p->set_tool_nozzle_diameter(tool, diameter); };
+        p->single_extruder->on_row_clicked = [this](size_t tool) {
+            jump_to_option("nozzle_diameter#" + std::to_string(tool), Preset::TYPE_PRINTER, L"Extruder " + std::to_wstring(tool + 1));
+        };
 
         p->vsizer_printer = new wxBoxSizer(wxVERTICAL);
         p->layout_printer(true, true);
@@ -4255,10 +4279,10 @@ void Sidebar::update_presets(Preset::Type preset_type)
                 update_extruder_variant(*p->single_extruder, row, int(row));
             //if (!p->is_switching_diameter)
                 update_extruder_diameter(0, *p->single_extruder);
-            // A tool changer's nozzles are picked per tool. Otherwise the card reads the nozzles out and the
-            // variant box above is what switches the machine.
-            p->single_extruder->SetRowDiameters(nozzle_diameter->values,
-                multi_extruder_rows && has_tool_nozzles(preset_bundle) ? tool_nozzle_choices(diameters, nozzle_diameter->values) : std::vector<std::string>());
+            // The card reads the nozzles out. The variant box above is what switches the machine, and the
+            // extruder page of the printer settings what changes the nozzle of a single tool.
+            p->single_extruder->SetRowDiameters(nozzle_diameter->values, multi_extruder_rows && has_tool_nozzles(preset_bundle));
+            p->update_nozzle_summary();
             if (multi_extruder_rows) {
                 // The hidden left/right cards keep mirroring the first extruders' diameters: the
                 // device sync path (a connected Bambu printer or a printer agent) still reads them.
@@ -5836,6 +5860,16 @@ void Sidebar::jump_to_option(const std::string& opt_key, Preset::Type type, cons
     if (type == Preset::TYPE_PRINT && tab == wxGetApp().get_tab(type))
         wxGetApp().params_panel()->switch_to_global();
     tab->activate_option(opt_key, category);
+}
+
+void Sidebar::on_tool_nozzle_changed(size_t tool)
+{
+    p->apply_tool_nozzle(tool);
+}
+
+void Sidebar::update_nozzle_summary()
+{
+    p->update_nozzle_summary();
 }
 
 void Sidebar::jump_to_option(size_t selected)
@@ -11567,6 +11601,9 @@ unsigned int Plater::priv::update_background_process(bool force_validation, bool
     // applied to the Print below, so the prism change rides this same apply.
     if (printer_technology == ptFFF && this->ensure_belt_purge_tower())
         return_state |= UPDATE_BACKGROUND_PROCESS_REFRESH_SCENE;
+    // The layers of a nozzle depend on the process and on the tools in use.
+    if (printer_technology == ptFFF)
+        sidebar->update_nozzle_summary();
     // Update the "out of print bed" state of ModelInstances.
     update_print_volume_state();
     // Apply new config to the possibly running background task.

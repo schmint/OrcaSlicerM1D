@@ -73,6 +73,9 @@ struct SlicingParameters
     coordf_t    min_layer_height { 0 };
     coordf_t    max_layer_height { 0 };
     coordf_t    max_suport_layer_height { 0 };
+    // Orca: a thick layer ends before a height range with thinner layers instead of reaching into it, because the range
+    // may be printed by a nozzle too fine for this layer.
+    bool        thin_height_ranges_first { false };
 
     // First layer height of the print, this may be used for the first layer of the raft
     // or for the first layer of the print.
@@ -122,6 +125,10 @@ struct SlicingParameters
     double      belt_floor_z_shift { 0.0 };        // bb_min_z + max(0, -min_z_after_shear)
 };
 static_assert(IsTriviallyCopyable<SlicingParameters>::value, "SlicingParameters class is not POD (and it should be - see constructor).");
+
+// Orca: how many layers of `layer_height`, made for `reference_nozzle`, a larger nozzle combines into one of its own.
+// Without a limit of its own the nozzle prints layers up to three quarters of its diameter. At least 1.
+int nozzle_layer_multiple(double nozzle, double reference_nozzle, double layer_height, double max_layer_height);
 
 // The two slicing parameters lead to the same layering as long as the variable layer thickness is not in action.
 inline bool equal_layering(const SlicingParameters &sp1, const SlicingParameters &sp2)

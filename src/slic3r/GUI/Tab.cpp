@@ -6382,6 +6382,9 @@ if (is_marlin_flavor)
                 update_dirty();
                 on_value_change(opt_key, value);
                 update();
+                // The limits and the filament of a tool follow its nozzle. They reload this page, so finish the edit first.
+                if (!is_SEMM && !independent_nozzles && m_extruders_count > 1 && boost::starts_with(opt_key, "nozzle_diameter"))
+                    wxGetApp().CallAfter([extruder_idx]() { wxGetApp().sidebar().on_tool_nozzle_changed(extruder_idx); });
             };
 
             optgroup = page->new_optgroup(L("Layer height limits"), L"param_layer_height");

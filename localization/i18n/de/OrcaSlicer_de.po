@@ -18486,8 +18486,24 @@ msgid "Match layer height to nozzle"
 msgstr "Schichthöhe an Düse anpassen"
 
 # AI Translated
-msgid "Prints an object with thicker layers when all nozzles printing it are larger than the smallest nozzle of the print. The layer height then applies to the smallest nozzle, and the other objects use the largest multiple of it that suits their nozzles, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects with a layer height of their own are left unchanged."
-msgstr "Druckt ein Objekt mit dickeren Schichten, wenn alle dafür verwendeten Düsen größer sind als die kleinste Düse des Drucks. Die Schichthöhe gilt dann für die kleinste Düse, und die anderen Objekte verwenden das größte Vielfache davon, das zu ihren Düsen passt, damit sich alle Objekte einen Reinigungsturm teilen können. Füllung, die mit einer größeren Düse als die Außenwand gedruckt wird, wird über mehrere Schichten zusammengefasst. Objekte mit eigener Schichthöhe bleiben unverändert."
+msgid "Prints an object with thicker layers when all nozzles printing it are larger than the one the profile is made for. The layer height then applies to that nozzle, or to an even smaller one in use, and the objects of larger nozzles use the largest multiple of it that suits their nozzles, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Druckt ein Objekt mit dickeren Schichten, wenn alle dafür verwendeten Düsen größer sind als die, für die das Profil gemacht ist. Die Schichthöhe gilt dann für diese Düse oder für eine noch kleinere, die verwendet wird. Objekte mit größeren Düsen verwenden das größte Vielfache davon, das zu ihren Düsen passt, damit sich alle Objekte einen Reinigungsturm teilen können. Füllung, die mit einer größeren Düse als die Außenwand gedruckt wird, wird über mehrere Schichten zusammengefasst. Objekte und Höhenbereiche mit eigener Schichthöhe bleiben unverändert."
+
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Klicken, um die Düse in den Druckereinstellungen zu ändern"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "Düse %1% mm: Schicht %2% mm, Linie %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(zu dick, höchstens %1% mm)"
 
 msgid "Precise Z height"
 msgstr "Präzise Z-Höhe"

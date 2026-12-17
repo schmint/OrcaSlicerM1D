@@ -300,3 +300,82 @@ TEST_CASE("The layer height follows the nozzles printing an object", "[MixedNozz
         CHECK(print.apply(model, config) == PrintBase::APPLY_STATUS_UNCHANGED);
     }
 }
+
+TEST_CASE("The layer height of the profile belongs to the nozzle the profile is made for", "[MixedNozzles][LayerHeight]")
+{
+    // Only the coarse nozzle prints.
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "layer_height_by_nozzle", "1" },
+                                    { "outer_wall_filament_id", "0" },
+                                    { "inner_wall_filament_id", "0" },
+                                    { "internal_solid_filament_id", "0" },
+                                    { "top_surface_filament_id", "0" },
+                                    { "bottom_surface_filament_id", "0" },
+                                    { "sparse_infill_filament_id", "0" } });
+    const auto [variant, expected] = GENERATE(table<std::string, double>({ { "0.4", 0.4 }, { "0.8", 0.2 }, { "", 0.2 } }));
+    CAPTURE(variant);
+    config.option<ConfigOptionString>("printer_variant", true)->value = variant;
+    Print print;
+    Model model;
+    init_print({ cube(20) }, print, model, config);
+    model.objects.front()->config.set("extruder", 2);
+    print.apply(model, config);
+    CHECK(print.objects().front()->config().layer_height.value == Catch::Approx(expected));
+}
+
+TEST_CASE("A fine nozzle prints a height range of an otherwise coarse object", "[MixedNozzles][LayerHeight]")
+{
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "layer_height_by_nozzle", "1" },
+                                    { "initial_layer_print_height", "0.24" },
+                                    { "enable_prime_tower", "1" },
+                                    { "wipe_tower_x", "50" },
+                                    { "wipe_tower_y", "50" },
+                                    { "wipe_tower_type", "type2" },
+                                    { "outer_wall_filament_id", "0" },
+                                    { "inner_wall_filament_id", "0" },
+                                    { "internal_solid_filament_id", "0" },
+                                    { "top_surface_filament_id", "0" },
+                                    { "bottom_surface_filament_id", "0" },
+                                    { "sparse_infill_filament_id", "0" },
+                                    { "layer_change_gcode", "G92 E0" } });
+    const size_t num_objects = GENERATE(1, 2);
+    CAPTURE(num_objects);
+    Print print;
+    Model model;
+    init_print(std::vector<TriangleMesh>(num_objects, cube(20)), print, model, config);
+    ModelObject &object = *model.objects.front();
+    object.config.set("extruder", 2);
+    ModelConfig &range = object.layer_config_ranges[{ 8., 12. }];
+    range.set("extruder", 1);
+    range.set("layer_height", 0.2);
+    print.apply(model, config);
+    print.apply(model, config);
+    CHECK(print.validate().string == "");
+    print.process();
+
+    // No layer reaching into the range may be thicker than the fine nozzle can print.
+    size_t thick_layers = 0;
+    for (const Layer *layer : print.objects().front()->layers()) {
+        if (layer->id() == 0)
+            continue;
+        CAPTURE(layer->print_z, layer->height);
+        const double tool = layer->regions().empty() ? 0 : [&]() {
+            for (const LayerRegion *region : layer->regions())
+                if (! region->perimeters.entities.empty())
+                    return region->region().config().outer_wall_filament_id.value;
+            return 0;
+        }();
+        if (layer->slice_z > 8. && layer->slice_z < 12.) {
+            CHECK(tool == 1);
+            CHECK(layer->height == Catch::Approx(0.2));
+        } else {
+            CHECK(tool == 2);
+            thick_layers += layer->height > 0.3;
+        }
+        // All layers end on the grid of the fine layers.
+        const double lines = (layer->print_z - 0.24) / 0.2;
+        CHECK(lines == Catch::Approx(std::round(lines)).margin(1e-3));
+    }
+    CHECK(thick_layers > 35);
+}

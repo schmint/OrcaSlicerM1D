@@ -210,6 +210,9 @@ public:
     void sys_color_changed();
     void search();
     void jump_to_option(size_t selected);
+    // Adapts the layer height limits and the filament of a tool to the nozzle set for it in the printer settings.
+    void on_tool_nozzle_changed(size_t tool);
+    void update_nozzle_summary();
     void jump_to_option(const std::string& opt_key, Preset::Type type, const std::wstring& category);
     // BBS. Add filament_added() method.
     void on_filament_count_change(size_t num_filaments);

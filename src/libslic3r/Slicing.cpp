@@ -115,6 +115,7 @@ SlicingParameters SlicingParameters::create_from_config(
     SlicingParameters params;
 
     params.layer_height               = object_config.layer_height.value;
+    params.thin_height_ranges_first   = object_config.layer_height_by_nozzle.value;
     params.first_print_layer_height   = initial_layer_print_height;
     params.first_object_layer_height  = initial_layer_print_height;
     params.object_print_z_min         = 0.0;
@@ -239,6 +240,53 @@ SlicingParameters SlicingParameters::create_from_config(
     return params;
 }
 
+int nozzle_layer_multiple(double nozzle, double reference_nozzle, double layer_height, double max_layer_height)
+{
+    if (reference_nozzle < EPSILON || layer_height < EPSILON)
+        return 1;
+    if (max_layer_height <= 0.)
+        max_layer_height = 0.75 * nozzle;
+    return std::max(1, std::min(int(nozzle / reference_nozzle + EPSILON), int(max_layer_height / layer_height + EPSILON)));
+}
+
+// Orca: Fills the gaps between the height ranges with the regular layer height and starts a range of thinner layers at the
+// bottom of the thick layer that would reach into it.
+static std::vector<std::pair<t_layer_height_range, coordf_t>> end_thick_layers_before_thin_ranges(
+    const SlicingParameters                                       &slicing_params,
+    const std::vector<std::pair<t_layer_height_range, coordf_t>> &ranges)
+{
+    std::vector<std::pair<t_layer_height_range, coordf_t>> out;
+    coordf_t top = 0.;
+    for (const auto &[range, height] : ranges) {
+        if (range.first > top + EPSILON)
+            out.emplace_back(t_layer_height_range(top, range.first), slicing_params.layer_height);
+        out.emplace_back(range, height);
+        top = range.second;
+    }
+    if (const coordf_t object_top = slicing_params.object_print_z_uncompensated_height(); object_top > top + EPSILON)
+        out.emplace_back(t_layer_height_range(top, object_top), slicing_params.layer_height);
+
+    // Follow the layers the way generate_object_layers() stacks them.
+    const coordf_t shrinkage = slicing_params.object_shrinkage_compensation_z;
+    const coordf_t lookahead = 0.5 * slicing_params.min_layer_height;
+    coordf_t       print_z   = 0.;
+    for (size_t i = 0; i + 1 < out.size(); ++ i) {
+        const coordf_t height   = out[i].second;
+        const coordf_t boundary = out[i].first.second * shrinkage;
+        if (height < EPSILON)
+            break;
+        while (print_z + lookahead < boundary) {
+            if (out[i + 1].second < height - EPSILON && print_z + height > boundary + EPSILON) {
+                out[i].first.second = out[i + 1].first.first = print_z / shrinkage;
+                break;
+            }
+            print_z += height;
+        }
+    }
+    out.erase(std::remove_if(out.begin(), out.end(), [](const auto &range) { return range.first.second < range.first.first + EPSILON; }), out.end());
+    return out;
+}
+
 // Convert layer_config_ranges to layer_height_profile. Both are referenced to z=0, meaning the raft layers are not accounted for
 // in the height profile and the printed object may be lifted by the raft thickness at the time of the G-code generation.
 std::vector<coordf_t> layer_height_profile_from_ranges(
@@ -290,6 +338,9 @@ std::vector<coordf_t> layer_height_profile_from_ranges(
         layer_height_profile.push_back(z);
         layer_height_profile.push_back(layer_height);
     };
+
+    if (slicing_params.thin_height_ranges_first)
+        ranges_non_overlapping = end_thick_layers_before_thin_ranges(slicing_params, ranges_non_overlapping);
 
     for (const std::pair<t_layer_height_range, coordf_t>& non_overlapping_range : ranges_non_overlapping) {
         coordf_t lo = non_overlapping_range.first.first;
