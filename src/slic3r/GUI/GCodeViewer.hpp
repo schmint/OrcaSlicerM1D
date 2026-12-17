@@ -27,6 +27,7 @@
 #include <array>
 #include <cstdint>
 #include <float.h>
+#include <functional>
 #include <set>
 #include "slic3r/GUI/MeshUtils.hpp"
 #include <string>
@@ -321,6 +322,8 @@ private:
     };
     ImexMarkerKey  m_imex_marker_key;
     ImexMarkerPlan m_imex_marker_plan;
+    const ImexMarkerPlan& active_imex_marker_plan();
+    void render_imex_copies(const std::function<void(const Transform3d&)>& render);
     static ImexMarkerPlan resolve_imex_marker_plan(const DynamicPrintConfig& printer_cfg,
                                                    const std::string&        mode,
                                                    const BoundingBoxf&       bed_extents);

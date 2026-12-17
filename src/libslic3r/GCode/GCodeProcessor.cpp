@@ -185,6 +185,7 @@ const std::string GCodeProcessor::Skippable_Type_Tag  = " SKIPTYPE: ";
 // NOZZLE_CHANGE_* and CP_TOOLCHANGE_WIPE tags carry an OF/NF/ON/NN or CT/FL payload and are
 // matched with starts_with.
 const std::string GCodeProcessor::Machine_Start_GCode_End_Tag = " MACHINE_START_GCODE_END";
+const std::string GCodeProcessor::Imex_Primary_Tool_Tag = " IMEX_PRIMARY_TOOL ";
 const std::string GCodeProcessor::Machine_End_GCode_Start_Tag = " MACHINE_END_GCODE_START";
 const std::string GCodeProcessor::Nozzle_Change_Start_Tag      = " NOZZLE_CHANGE_START";
 const std::string GCodeProcessor::Nozzle_Change_End_Tag        = " NOZZLE_CHANGE_END";
@@ -4671,6 +4672,10 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
             if (boost::starts_with(tool_change_cmd, "T")) {
                 process_T(tool_change_cmd);
             }
+        }
+        if (boost::starts_with(comment, Imex_Primary_Tool_Tag) && comment.size() > Imex_Primary_Tool_Tag.size()) {
+            process_T(comment.substr(Imex_Primary_Tool_Tag.size()));
+            return;
         }
     }
 

@@ -31,6 +31,7 @@ struct PrinterCfg
     std::string    active_tools;          // the imex_mode_active_tools entry for kMode
     double         clearance_x      = 0.0;
     double         clearance_y      = 0.0;
+    double         copy_clearance_x = 0.0;
     double         margin           = 0.0;
     bool           is_imex          = true;
 };
@@ -54,6 +55,7 @@ DynamicPrintConfig make_cfg(const PrinterCfg& p)
                       new ConfigOptionStrings(std::vector<std::string>{ std::string(), p.active_tools }));
     cfg.set_key_value("imex_nozzle_clearance_x", new ConfigOptionFloat(p.clearance_x));
     cfg.set_key_value("imex_nozzle_clearance_y", new ConfigOptionFloat(p.clearance_y));
+    cfg.set_key_value("imex_copy_clearance_x", new ConfigOptionFloat(p.copy_clearance_x));
     cfg.set_key_value("imex_carriage_margin", new ConfigOptionFloat(p.margin));
     return cfg;
 }
@@ -197,6 +199,27 @@ TEST_CASE("a copy secondary claims a zone but raises no collision strip", "[IMEX
     CHECK(l.secondary_zone_boxes.size() == 1);
     CHECK(l.collision_zones.empty());
     CHECK(l.margin_bands.empty());
+}
+
+TEST_CASE("a copy clearance keeps a strip free next to a copy zone only", "[IMEXZones]")
+{
+    // The second carriage changes between six tools, so the gantry has seven columns of which a mode uses two.
+    PrinterCfg p;
+    p.tools_per_gantry = 7;
+    p.clearance_x      = 42.0;
+    p.copy_clearance_x = 2.0;
+
+    p.active_tools            = "0:P,3:C";
+    const ImexZoneLayout copy = layout_for(p);
+    REQUIRE(copy.primary_zone_box.has_value());
+    check_rect(*copy.primary_zone_box, 0.0, 0.0, 100.0, 200.0);
+    REQUIRE(copy.collision_zones.size() == 1);
+    check_box_xy(copy.collision_zones[0], 98.0, 0.0, 100.0, 200.0);
+
+    p.active_tools              = "0:P,3:M";
+    const ImexZoneLayout mirror = layout_for(p);
+    REQUIRE(mirror.collision_zones.size() == 1);
+    check_box_xy(mirror.collision_zones[0], 58.0, 0.0, 100.0, 200.0);
 }
 
 TEST_CASE("the tool layout decides which corner the primary zone occupies", "[IMEXZones]")

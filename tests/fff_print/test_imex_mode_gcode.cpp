@@ -3,8 +3,13 @@
 #include "catch2/catch_test_macros.hpp"
 #include "catch2/generators/catch_generators.hpp"
 #include "catch2/catch_message.hpp"
+#include "catch2/matchers/catch_matchers_string.hpp"
 #include "libslic3r/Config.hpp"
+#include "libslic3r/Exception.hpp"
+#include "libslic3r/Model.hpp"
+#include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
+#include "libslic3r/TriangleMesh.hpp"
 
 #include "test_helpers.hpp"
 #include "test_utils.hpp"
@@ -387,4 +392,122 @@ TEST_CASE("Every carriage a parallel mode declares active is addressed, and no o
     CHECK(has_command_containing(gcode, "SET_PRESSURE_ADVANCE ADVANCE=0.05 EXTRUDER=extruder1;"));
     CHECK(has_command_containing(gcode, "SET_PRESSURE_ADVANCE ADVANCE=0.01 EXTRUDER=extruder;"));
     CHECK_FALSE(has_command_containing(gcode, "EXTRUDER=extruder2;"));
+}
+
+// An IDEX whose second carriage changes between tools, such as the Sovol M1D: every tool of that carriage has its
+// own pair of modes, and the start G-code picks and heats the one the mode names.
+static DynamicPrintConfig idex_tool_changer(const std::string &mode)
+{
+    DynamicPrintConfig config = multifilament_config(7);
+    imex_7x4_printer(config);
+    all_regions_on_filament(config, 1);
+    set_mode_gcodes(config, {});
+    config.set_deserialize_strict({
+        { "physical_extruder_map",            "0,1,2,3,4,5,6" },
+        { "imex_tools_per_gantry",            "7" },
+        { "imex_nozzle_clearance_x",          "42" },
+        { "imex_copy_clearance_x",            "2" },
+        { "imex_secondary_fan",               "fan1" },
+        { "imex_mode_names",                  "primary;copy;mirror" },
+        { "imex_mode_active_tools",           "0:P;0:P,3:C;0:P,3:M" },
+        { "imex_parallel_mode",               mode },
+        { "machine_start_gcode",              ";KIND:{imex_mode_kind} TOOL:{imex_secondary_tool}\n"
+                                              "{if imex_secondary_tool > 0}T0\nT{imex_secondary_tool}\nPAIR_PRINT\n{endif}" },
+        { "layer_change_gcode",               "G92 E0\n" },
+        { "close_fan_the_first_x_layers",     "1" },
+        { "fan_min_speed",                    "100" },
+        { "fan_max_speed",                    "100" },
+    });
+    return config;
+}
+
+TEST_CASE("Start G-code learns the second tool of an IDEX tool changer's mode", "[ImexModeGcode][IMEX]")
+{
+    CHECK(has_line(slice({ cube(20) }, idex_tool_changer("primary")), ";KIND:primary TOOL:-1"));
+
+    const std::string mode  = GENERATE("copy", "mirror");
+    const std::string gcode = slice({ cube(20) }, idex_tool_changer(mode));
+    CHECK(has_line(gcode, ";KIND:" + mode + " TOOL:3"));
+
+    // After the mode command the firmware moves both carriages, so no tool may be selected any more. The comment
+    // attributes the toolpaths to the primary although the start G-code selected the other tool last.
+    const std::size_t start = find_exact_line(gcode, "PAIR_PRINT");
+    REQUIRE(start != std::string::npos);
+    const std::string body = gcode.substr(start);
+    for (int tool = 0; tool < 7; ++tool)
+        CHECK_FALSE(has_line(body, "T" + std::to_string(tool)));
+    CHECK(has_line(body, "; IMEX_PRIMARY_TOOL T0"));
+}
+
+TEST_CASE("The fan of the secondary carriage follows the part cooling fan in a parallel mode", "[ImexModeGcode][IMEX]")
+{
+    const std::string copy = slice({ cube(20) }, idex_tool_changer("copy"));
+    CHECK(has_line(copy, "SET_FAN_SPEED FAN=fan1 SPEED=0"));
+    CHECK(has_line(copy, "SET_FAN_SPEED FAN=fan1 SPEED=1"));
+
+    std::size_t fan_commands = 0, followed = 0;
+    for (std::size_t pos = copy.find("\nM10"); pos != std::string::npos; pos = copy.find("\nM10", pos + 1)) {
+        if (copy.compare(pos, 7, "\nM106 S") != 0 && copy.compare(pos, 5, "\nM107") != 0)
+            continue;
+        ++fan_commands;
+        const std::size_t next = copy.find('\n', pos + 1);
+        followed += next != std::string::npos && copy.compare(next, 26, "\nSET_FAN_SPEED FAN=fan1 SP") == 0;
+    }
+    CHECK(fan_commands > 0);
+    CHECK(followed == fan_commands);
+
+    // One after the other, the tool change G-code takes care of the fans.
+    CHECK_FALSE(has_command_containing(slice({ cube(20) }, idex_tool_changer("primary")), "fan1"));
+}
+
+TEST_CASE("The heads of a parallel mode need the same nozzle", "[ImexModeGcode][IMEX]")
+{
+    auto validate = [](const std::string &mode, const char *nozzles) {
+        DynamicPrintConfig config = idex_tool_changer(mode);
+        config.set_deserialize_strict("nozzle_diameter", nozzles);
+        Print print;
+        Model model;
+        init_print({ cube(20) }, print, model, config);
+        return print.validate().string;
+    };
+    CHECK(validate("copy", "0.4,0.8,0.8,0.4,0.8,0.8,0.8").empty());
+    CHECK_THAT(validate("copy", "0.4,0.4,0.4,0.8,0.4,0.4,0.4"), Catch::Matchers::ContainsSubstring("same nozzle diameter"));
+    CHECK(validate("primary", "0.4,0.4,0.4,0.8,0.4,0.4,0.4").empty());
+}
+
+TEST_CASE("A brim may not reach where the carriages of a parallel mode meet", "[ImexModeGcode][IMEX]")
+{
+    // The left half of a 200 mm bed less 42 mm for the carriages leaves X 0 to 58 to a mirrored print.
+    auto export_with_brim = [](const std::string &mode, double center_x) {
+        DynamicPrintConfig config = idex_tool_changer(mode);
+        config.set_deserialize_strict({ { "printable_area", "0x0,200x0,200x200,0x200" }, { "brim_type", "outer_only" }, { "brim_width", "5" } });
+        TriangleMesh mesh = cube(20);
+        mesh.translate(float(center_x - 10.), 90.f, 0.f);
+        Print print;
+        Model model;
+        init_print(std::vector<TriangleMesh>{ mesh }, print, model, config, nullptr, false);
+        return gcode(print);
+    };
+    CHECK_NOTHROW(export_with_brim("mirror", 40.));
+    CHECK_THROWS_AS(export_with_brim("mirror", 46.), SlicingError);
+    CHECK_NOTHROW(export_with_brim("copy", 46.));
+}
+
+TEST_CASE("A copy ignores the filaments set for features of a tool changer", "[ImexModeGcode][IMEX]")
+{
+    // Infill printed by the third tool is a setting for printing with one tool after the other.
+    auto extruders = [](const std::string &mode) {
+        DynamicPrintConfig config = idex_tool_changer(mode);
+        config.set_deserialize_strict({
+            { "sparse_infill_filament_id", "3" },
+            { "imex_mode_names",           "primary;copy 3;copy 4" },
+            { "imex_mode_active_tools",    "0:P;0:P,2:C;0:P,3:C" },
+        });
+        Print print;
+        Model model;
+        init_print({ cube(20) }, print, model, config);
+        return print.extruders();
+    };
+    CHECK(extruders("primary") == std::vector<unsigned int>{ 0, 2 });
+    CHECK(extruders("copy 4") == std::vector<unsigned int>{ 0 });
 }

@@ -61,8 +61,9 @@ struct ImexZoneLayout
     // Carriage danger strips lying just inside the primary zone's boundary, one per
     // boundary that faces an adjacent Mirror ZONE -- an aggregated gantry contributes the
     // one pinned zone it paints, not one per head -- in right / left / top / bottom order.
-    // Width is the literal nozzle clearance for that axis. Copy tools never contribute:
-    // they travel in the same direction as the primary and cannot close on it.
+    // Width is the literal nozzle clearance for that axis. Copy tools travel in the same
+    // direction as the primary and cannot close on it, so an X boundary facing a copy zone has
+    // a strip only where the printer sets imex_copy_clearance_x.
     std::vector<BoundingBoxf3> collision_zones;
 
     // Advisory (non-blocking) bands immediately inside each collision strip, present only
@@ -75,7 +76,8 @@ struct ImexZoneLayout
 // `printer_cfg`   — the edited printer preset's config. Read for is_imex, the tool grid
 //                   (imex_gantry_count / imex_tools_per_gantry / imex_tool_layout), the
 //                   mode roster (imex_mode_names / imex_mode_active_tools) and the strip
-//                   widths (imex_nozzle_clearance_x / _y, imex_carriage_margin). A key absent
+//                   widths (imex_nozzle_clearance_x / _y, imex_copy_clearance_x,
+//                   imex_carriage_margin). A key absent
 //                   from the config falls back to the value registered for that option in
 //                   print_config_def, via the imex_cfg_* accessors.
 // `plate_mode`    — the plate's own IMEX mode. Wins over the process preset unless it is

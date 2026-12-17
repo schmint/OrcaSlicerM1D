@@ -83,6 +83,7 @@ class SlicingStatusEvent;
 class BackgroundSlicingProcess;
 enum SLAPrintObjectStep : unsigned int;
 enum class ConversionType : int;
+enum class ImexModeKind;
 class DevAms;
 
 using ModelInstancePtrs = std::vector<ModelInstance*>;
@@ -213,6 +214,10 @@ public:
     // Adapts the layer height limits and the filament of a tool to the nozzle set for it in the printer settings.
     void on_tool_nozzle_changed(size_t tool);
     void update_nozzle_summary();
+    // Shows the IDEX print mode of the current plate.
+    void update_print_mode();
+    // Switches the current plate to a print mode of this kind. False if the printer offers no choice of second heads.
+    bool set_print_mode(ImexModeKind kind);
     void jump_to_option(const std::string& opt_key, Preset::Type type, const std::wstring& category);
     // BBS. Add filament_added() method.
     void on_filament_count_change(size_t num_filaments);
@@ -753,6 +758,8 @@ public:
     // Dispatch a left-click on an IMEX ghost volume in the 3D canvas to the plater-level
     // popover. Implemented in Task 7; stub body for Task 6.
     void on_imex_ghost_click(int physical_head);
+    // Sets the IDEX/IQEX mode of the current plate by its name.
+    void set_imex_mode(const std::string &mode);
 
     struct ImexGhostTooltip {
         int         physical_head;

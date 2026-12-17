@@ -437,9 +437,13 @@ protected:
         // Formats and write into a file the given data.
         void write_format(const char* format, ...);
 
+        // Klipper fan that gets every speed set for the part cooling fan as well, none if empty.
+        void set_secondary_fan(const std::string& name) { m_secondary_fan = name; }
+
     private:
         FILE *f = nullptr;
         GCodeProcessor &m_processor;
+        std::string m_secondary_fan;
     };
 
     // Virtual hooks for belt printer subclass (BeltGCode).

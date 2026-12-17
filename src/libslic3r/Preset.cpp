@@ -1635,8 +1635,8 @@ static std::vector<std::string> s_Preset_printer_options {
     // IDEX/IQEX (independent X extruder) — printer capability and user-defined modes
     "is_imex", "imex_firmware_managed_zones",
     "imex_gantry_count", "imex_tools_per_gantry", "imex_tool_layout",
-    "imex_nozzle_clearance_x", "imex_nozzle_clearance_y", "imex_carriage_margin", "imex_viz_theme",
-    "imex_mode_names", "imex_mode_active_tools", "imex_mode_gcodes",
+    "imex_nozzle_clearance_x", "imex_nozzle_clearance_y", "imex_copy_clearance_x", "imex_carriage_margin", "imex_viz_theme",
+    "imex_mode_names", "imex_mode_active_tools", "imex_mode_gcodes", "imex_secondary_fan",
     // Multi-nozzle count + pre-heat model printer options
     "extruder_max_nozzle_count", "group_algo_with_time", "enable_pre_heating", "hotend_heating_rate", "hotend_cooling_rate",
     "machine_hotend_change_time", "machine_prepare_compensation_time",

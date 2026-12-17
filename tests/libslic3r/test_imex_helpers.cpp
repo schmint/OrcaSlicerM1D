@@ -1605,3 +1605,28 @@ TEST_CASE("Enum printer keys read back the stored value, not their default", "[I
     bare.set_deserialize_strict("imex_tool_layout", "rear-right");
     CHECK(int(imex_cfg_enum<ImexToolLayout>(bare, "imex_tool_layout")) == int(ImexToolLayout::RearRight));
 }
+
+TEST_CASE("imex_pair_modes - one mode per second head, matched by nozzle", "[IMEX]")
+{
+    DynamicPrintConfig cfg;
+    cfg.set_key_value("nozzle_diameter", new ConfigOptionFloats{ 0.4, 0.8, 0.4 });
+    cfg.set_key_value("imex_mode_names", new ConfigOptionStrings({ "primary", "copy 2", "copy 3", "mirror 3", "all", "span" }));
+    cfg.set_key_value("imex_mode_active_tools", new ConfigOptionStrings({ "0:P", "0:P,1:C", "0:P,2:C", "0:P,2:M", "0:P,1:C,2:C", "0:P,1:S" }));
+
+    const std::vector<ImexPairMode> pairs = imex_pair_modes(cfg);
+    REQUIRE(pairs.size() == 3);
+
+    CHECK(pairs[0].name == "copy 2");
+    CHECK(int(pairs[0].kind) == int(ImexModeKind::Copy));
+    CHECK(pairs[0].primary == 0);
+    CHECK(pairs[0].secondary == 1);
+    CHECK_FALSE(pairs[0].nozzles_match);
+
+    CHECK(pairs[1].name == "copy 3");
+    CHECK(pairs[1].secondary == 2);
+    CHECK(pairs[1].nozzles_match);
+
+    CHECK(pairs[2].name == "mirror 3");
+    CHECK(int(pairs[2].kind) == int(ImexModeKind::Mirror));
+    CHECK(pairs[2].nozzles_match);
+}

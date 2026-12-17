@@ -7089,7 +7089,8 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Tools per Gantry");
     def->tooltip = L("Number of independent toolheads per gantry along X. 2 for IDEX-style.");
     def->min = 1;
-    def->max = 4;
+    // Enough for an IDEX whose second carriage changes between tools, where every tool is a head of its own.
+    def->max = 8;
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionInt(2));
 
@@ -7119,6 +7120,15 @@ void PrintConfigDef::init_fff_params()
     def->min = 0;
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionFloat(30.0));
+
+    def = this->add("imex_copy_clearance_x", coFloat);
+    def->label = L("Copy Clearance X");
+    def->tooltip = L("Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. "
+                     "The carriages keep their distance while copying, so most printers need none.");
+    def->sidetext = L("mm");
+    def->min = 0;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloat(0.0));
 
     def = this->add("imex_nozzle_clearance_y", coFloat);
     def->label = L("Nozzle Clearance Y");
@@ -7183,6 +7193,13 @@ void PrintConfigDef::init_fff_params()
     def->tooltip = L("G-code or macro call to inject at print start for each mode.");
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionStrings());
+
+    def = this->add("imex_secondary_fan", coString);
+    def->label = L("Secondary Carriage Fan");
+    def->tooltip = L("Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows "
+                     "every speed set for the part cooling fan. Leave it empty when the firmware drives both fans.");
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionString(""));
 
     def = this->add("manual_filament_change", coBool);
     def->label = L("Manual Filament Change");
@@ -13426,6 +13443,8 @@ OtherSlicingStatesConfigDef::OtherSlicingStatesConfigDef()
     new_def("imex_mode", coString, L("IDEX/IQEX active mode"), L("Name of the active IDEX/IQEX parallel print mode for this plate (e.g. 'primary', 'mirror', 'copy'). Empty string if IDEX/IQEX is not enabled."));
     new_def("imex_mode_index", coInt, L("IDEX/IQEX active mode index"), L("Zero-based index of the active IDEX/IQEX parallel print mode within imex_mode_names."));
     new_def("imex_mode_gcode", coString, L("IDEX/IQEX active mode G-code"), L("The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."));
+    new_def("imex_mode_kind", coString, L("IDEX/IQEX active mode kind"), L("What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."));
+    new_def("imex_secondary_tool", coInt, L("IDEX/IQEX secondary tool"), L("Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."));
 }
 
 PrintStatisticsConfigDef::PrintStatisticsConfigDef()

@@ -6196,7 +6196,9 @@ if (is_marlin_flavor)
         optgroup->append_single_option_line("imex_tool_layout", "printer_multimaterial_idex_iqex#tool-1-position");
         optgroup->append_single_option_line("imex_nozzle_clearance_x", "printer_multimaterial_idex_iqex#nozzle-clearance-x");
         optgroup->append_single_option_line("imex_nozzle_clearance_y", "printer_multimaterial_idex_iqex#nozzle-clearance-y");
+        optgroup->append_single_option_line("imex_copy_clearance_x", "printer_multimaterial_idex_iqex");
         optgroup->append_single_option_line("imex_carriage_margin", "printer_multimaterial_idex_iqex#safety-margin");
+        optgroup->append_single_option_line("imex_secondary_fan", "printer_multimaterial_idex_iqex");
         {
             // Toggle for pre-slice IMEX safety warnings (stored in app_config, not printer profile).
             // We avoid full_width=1 here because that path uses different sizer math from the
@@ -6899,7 +6901,7 @@ void TabPrinter::toggle_options()
         const wxString imex_reason = _L("Enable IDEX/IQEX printer mode to use this setting.");
         for (auto el : {"imex_gantry_count", "imex_tools_per_gantry",
                         "imex_nozzle_clearance_x", "imex_nozzle_clearance_y",
-                        "imex_carriage_margin"})
+                        "imex_copy_clearance_x", "imex_carriage_margin", "imex_secondary_fan"})
             toggle_option(el, is_imex, -1, imex_reason);
         toggle_option("imex_tool_layout", is_imex, -1, imex_reason);
         toggle_option("imex_viz_theme",   is_imex, -1, imex_reason);

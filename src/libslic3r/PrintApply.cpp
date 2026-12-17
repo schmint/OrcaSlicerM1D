@@ -1415,6 +1415,9 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
 	new_full_config.option("print_settings_id",            true);
 	new_full_config.option("filament_settings_id",         true);
 	new_full_config.option("printer_settings_id",          true);
+    if (const auto *mode = new_full_config.option<ConfigOptionString>("imex_parallel_mode");
+        mode != nullptr && imex_ignores_feature_filaments(new_full_config, mode->value))
+        imex_clear_feature_filaments(new_full_config);
 
     // BBS
     std::vector <unsigned int> used_filaments = this->extruders(true);

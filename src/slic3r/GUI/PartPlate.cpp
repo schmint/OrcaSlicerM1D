@@ -745,7 +745,8 @@ void PartPlate::calc_imex_zones()
 //   - active_mode (per-plate or process-preset fallback)
 //   - imex_tools_per_gantry, imex_gantry_count                  (grid shape)
 //   - imex_tool_layout                                          (which corner tool 0 occupies)
-//   - imex_nozzle_clearance_x, imex_nozzle_clearance_y          (zone widths / collision strips)
+//   - imex_nozzle_clearance_x, imex_nozzle_clearance_y,
+//     imex_copy_clearance_x                                     (zone widths / collision strips)
 //   - imex_carriage_margin                                       (zone shrink)
 //   - the active mode's tool roster and its Primary head        (same name, different roster)
 //   - imex_firmware_managed_zones                               (suppresses ghost generation)
@@ -790,6 +791,7 @@ std::string PartPlate::build_imex_cache_key() const
          + "|ly" + std::to_string((int)imex_cfg_enum<ImexToolLayout>(printer_cfg, "imex_tool_layout"))
          + "|cw" + std::to_string((int)(imex_cfg_float(printer_cfg, "imex_nozzle_clearance_x") * 10))
          + "|ch" + std::to_string((int)(imex_cfg_float(printer_cfg, "imex_nozzle_clearance_y") * 10))
+         + "|cc" + std::to_string((int)(imex_cfg_float(printer_cfg, "imex_copy_clearance_x") * 10))
          + "|mg" + std::to_string((int)(imex_cfg_float(printer_cfg, "imex_carriage_margin") * 10))
          + "|t" + active_tools
          + "|p" + std::to_string(primary_phys)
@@ -3113,7 +3115,14 @@ std::vector<int> PartPlate::get_extruders(bool conside_custom_gcode, bool expand
     if (check_objects_empty_and_gcode3mf(plate_extruders)) {
         return plate_extruders;
     }
-	return get_extruders(conside_custom_gcode, wxGetApp().preset_bundle->prints.get_edited_preset().config, wxGetApp().preset_bundle->project_config, expand_mixed_slots, true);
+	const PresetBundle& bundle = *wxGetApp().preset_bundle;
+	// Print::apply() drops them as well.
+	if (imex_ignores_feature_filaments(bundle.printers.get_edited_preset().config, get_effective_imex_mode())) {
+		DynamicPrintConfig print_config = bundle.prints.get_edited_preset().config;
+		imex_clear_feature_filaments(print_config);
+		return get_extruders(conside_custom_gcode, print_config, bundle.project_config, expand_mixed_slots, true);
+	}
+	return get_extruders(conside_custom_gcode, bundle.prints.get_edited_preset().config, bundle.project_config, expand_mixed_slots, true);
 }
 
 // The plate's filaments, with the global keys read from the given configs rather than the
@@ -4011,7 +4020,13 @@ WipeTowerFootprint PartPlate::estimate_wipe_tower_footprint(const DynamicPrintCo
     // get_extruders(bool) reads the same keys off wxGetApp()'s presets, which the CLI has none of.
     // An explicit count is a floor: init-time and arrange estimates size an empty plate for that
     // many generic filaments, the lowest ids not already on the plate.
-    std::vector<int> plate_extruders = get_extruders(true, config, config);
+    std::vector<int> plate_extruders;
+    if (imex_ignores_feature_filaments(config, get_effective_imex_mode())) {
+        DynamicPrintConfig print_config = config;
+        imex_clear_feature_filaments(print_config);
+        plate_extruders = get_extruders(true, print_config, config);
+    } else
+        plate_extruders = get_extruders(true, config, config);
     for (int id = 1; int(plate_extruders.size()) < plate_extruder_size; ++id)
         if (std::find(plate_extruders.begin(), plate_extruders.end(), id) == plate_extruders.end())
             plate_extruders.push_back(id);

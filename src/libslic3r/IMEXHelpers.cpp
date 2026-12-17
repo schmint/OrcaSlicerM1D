@@ -6,6 +6,7 @@
 #include <map>
 #include <cassert>
 #include <cctype>
+#include <cmath>
 #include <optional>
 #include <set>
 #include <sstream>
@@ -335,6 +336,68 @@ ImexModeKind imex_mode_kind(const std::string& active_tools_for_mode)
     if (roles.count(ImexRole::Span))
         return ImexModeKind::Custom;
     return roles.count(ImexRole::Mirror) ? ImexModeKind::Mirror : ImexModeKind::Copy;
+}
+
+const char* imex_mode_kind_name(ImexModeKind kind)
+{
+    switch (kind) {
+    case ImexModeKind::Primary: return kImexPrimaryMode;
+    case ImexModeKind::Copy:    return "copy";
+    case ImexModeKind::Mirror:  return "mirror";
+    case ImexModeKind::Custom:  break;
+    }
+    return "custom";
+}
+
+std::vector<ImexPairMode> imex_pair_modes(const ConfigBase& cfg)
+{
+    const auto*               nozzles = cfg.option<ConfigOptionFloats>("nozzle_diameter");
+    std::vector<ImexPairMode> out;
+    for (const ImexMode& mode : imex_mode_table(cfg)) {
+        ImexPairMode pair;
+        pair.name    = mode.name;
+        pair.kind    = imex_mode_kind(mode.active_tools);
+        pair.primary = imex_primary_tool_for_mode(mode.active_tools);
+        if (pair.name.empty() || pair.primary < 0 || (pair.kind != ImexModeKind::Copy && pair.kind != ImexModeKind::Mirror))
+            continue;
+        int secondaries = 0;
+        for (const auto& [phys, role] : parse_imex_active_tools(mode.active_tools))
+            if (phys != pair.primary) {
+                pair.secondary = phys;
+                ++secondaries;
+            }
+        if (secondaries != 1)
+            continue;
+        if (nozzles != nullptr && size_t(std::max(pair.primary, pair.secondary)) < nozzles->size())
+            pair.nozzles_match = std::abs(nozzles->values[pair.primary] - nozzles->values[pair.secondary]) < EPSILON;
+        out.push_back(std::move(pair));
+    }
+    return out;
+}
+
+bool imex_second_head_selectable(const std::vector<ImexPairMode>& pairs)
+{
+    return std::any_of(pairs.begin(), pairs.end(), [&pairs](const ImexPairMode& pair) {
+        return pair.kind == pairs.front().kind && pair.secondary != pairs.front().secondary;
+    });
+}
+
+bool imex_ignores_feature_filaments(const ConfigBase& cfg, const std::string& mode)
+{
+    if (mode.empty() || mode == kImexPrimaryMode || !imex_cfg_bool(cfg, "is_imex"))
+        return false;
+    const std::vector<ImexPairMode> pairs = imex_pair_modes(cfg);
+    return imex_second_head_selectable(pairs) &&
+           std::any_of(pairs.begin(), pairs.end(), [&mode](const ImexPairMode& pair) { return pair.name == mode; });
+}
+
+void imex_clear_feature_filaments(DynamicPrintConfig& print_cfg)
+{
+    for (const char* key : {"outer_wall_filament_id", "inner_wall_filament_id", "sparse_infill_filament_id",
+                            "internal_solid_filament_id", "top_surface_filament_id", "bottom_surface_filament_id",
+                            "support_filament", "support_interface_filament", "wipe_tower_filament"})
+        if (auto* filament = print_cfg.option<ConfigOptionInt>(key))
+            filament->value = 0;
 }
 
 ImexGantryGrouping group_imex_active_tools_by_gantry(const std::string& active_tools_for_mode,

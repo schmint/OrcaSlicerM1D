@@ -615,6 +615,8 @@ inline constexpr float DEFAULT_FILAMENT_DENSITY = 1.245f;
         // reference them single-sourced. The MACHINE_*_GCODE_* emission (GCode.cpp, gated
         // enable_pre_heating) activates the usage-block builder.
         static const std::string Machine_Start_GCode_End_Tag;
+        // Names the tool the toolpaths of an IMEX parallel mode belong to, whatever tools the start G-code selected.
+        static const std::string Imex_Primary_Tool_Tag;
         static const std::string Machine_End_GCode_Start_Tag;
         static const std::string Nozzle_Change_Start_Tag;
         static const std::string Nozzle_Change_End_Tag;

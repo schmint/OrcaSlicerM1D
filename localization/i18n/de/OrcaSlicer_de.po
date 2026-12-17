@@ -15529,6 +15529,16 @@ msgid "IDEX/IQEX mode \"%1%\" prints with T%2%, but this plate's filaments are o
 msgstr "Der IDEX/IQEX-Modus „%1%“ druckt mit T%2%, aber die Filamente dieser Platte liegen auf %3%. Weisen Sie ein auf T%2% geladenes Filament zu, oder schalten Sie diese Platte in den Modus Primär."
 
 # AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "Der IDEX/IQEX-Modus „%1%“ druckt dieselben Bahnen mit T%2% (Düse %3% mm) und T%4% (Düse %5% mm). Beide brauchen denselben Düsendurchmesser."
+
+# AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Ein Brim, eine Umrandung oder eine Stützstruktur ragt in einen Bereich, der für den parallelen IDEX/IQEX-Druck reserviert ist. Dort könnten die Druckköpfe zusammenstoßen. Verschieben Sie die Objekte weiter weg von diesem Bereich."
+
+# AI Translated
 msgid "Raft is not compatible with belt printer mode."
 msgstr "Druckbasis (Raft) ist nicht mit dem Förderbanddrucker-Modus kompatibel."
 
@@ -18505,6 +18515,59 @@ msgstr "Düse %1% mm: Schicht %2% mm, Linie %3% mm"
 msgid "(too thick, at most %1% mm)"
 msgstr "(zu dick, höchstens %1% mm)"
 
+# AI Translated
+msgid "Print mode"
+msgstr "Druckmodus"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normal"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopieren"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Spiegeln"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Die Köpfe drucken nacheinander, jeder mit eigenem Filament und eigener Düse."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Zwei Köpfe drucken gleichzeitig dasselbe Teil."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Zwei Köpfe drucken gleichzeitig das Teil und sein Spiegelbild."
+
+# AI Translated
+msgid "Second head"
+msgstr "Zweiter Kopf"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopieren und Spiegeln brauchen einen zweiten Kopf mit derselben Düse wie T%1% (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Der zweite Kopf druckt gleichzeitig ein Spiegelbild."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Der zweite Kopf druckt gleichzeitig eine Kopie."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Eigene Filamente für Füllung, Wände usw. gelten hier nicht."
+
 msgid "Precise Z height"
 msgstr "Präzise Z-Höhe"
 
@@ -20452,6 +20515,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Abstand (mm) von der Düse zur kollisionsseitigen Schlittenkante in X. Wird verwendet, um die Breite des Kollisions-Sperrstreifens an jeder X-Grenze zu berechnen."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Kopierabstand X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Breite (mm) des Streifens, der beim Kopieren an der X-Grenze der Primärzone frei bleibt. Die Schlitten halten beim Kopieren ihren Abstand, daher brauchen die meisten Drucker keinen."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Lüfter des zweiten Schlittens"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Name des Klipper-Lüfters, der die Teile des zweiten Schlittens kühlt. In einem parallelen Modus folgt er jeder Geschwindigkeit des Bauteillüfters. Leer lassen, wenn die Firmware beide Lüfter steuert."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Düsenabstand Y"
 
@@ -22260,6 +22339,22 @@ msgstr "Aktueller Druckbetttyp"
 # AI Translated
 msgid "Name of the currently selected bed plate type (e.g. 'Textured PEI Plate', 'Smooth High Temp Plate')."
 msgstr "Name des aktuell ausgewählten Druckbetttyps (z. B. 'Texturierte PEI-Platte', 'Glatte Hochtemperatur-Druckplatte')."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Art des aktiven IDEX/IQEX-Modus"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Was der aktive IDEX/IQEX-Modus macht: 'primary', 'copy', 'mirror' oder 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Zweites IDEX/IQEX-Werkzeug"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Nullbasierter Index des ersten Werkzeugs, das parallel zum Primärwerkzeug des aktiven IDEX/IQEX-Modus druckt, oder -1, wenn es keines gibt."
 
 # AI Translated
 msgid "IDEX/IQEX active mode"

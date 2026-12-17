@@ -890,6 +890,46 @@ struct ExtruderGroup : StaticBox
     }
 };
 
+// How the two carriages of a tool changer print: one after the other, or both at once. The second head is picked
+// from the tools the second carriage can take.
+struct PrintModeGroup : StaticBox
+{
+    explicit PrintModeGroup(wxWindow *parent);
+
+    HoverLabel *title      = nullptr;
+    RadioGroup *modes      = nullptr; // in the order of `kinds`
+    Label *     tool_label = nullptr;
+    ComboBox *  tool       = nullptr;
+    Label *     hint       = nullptr;
+
+    static constexpr std::array<ImexModeKind, 3> kinds{ImexModeKind::Primary, ImexModeKind::Copy, ImexModeKind::Mirror};
+    std::vector<int> tools; // physical heads listed by `tool`
+
+    // Called with the picked mode and second head, -1 if the head is still to be chosen.
+    std::function<void(ImexModeKind, int)> on_changed;
+
+    void Set(ImexModeKind kind, const std::vector<int> &new_tools, const std::vector<wxString> &labels, int selected_tool, const wxString &hint_text);
+
+    void Rescale()
+    {
+        title->Rescale();
+        tool->Rescale();
+        tool_label->SetFont(Label::Body_12);
+        hint->SetFont(Label::Body_11);
+    }
+
+    void sys_color_changed()
+    {
+        title->sys_color_changed();
+        tool_label->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#363636")));
+        hint->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#6B6B6B")));
+        Refresh();
+    }
+
+private:
+    bool updating = false; // the radio group reports its own updates as well
+};
+
 struct Sidebar::priv
 {
     Plater *plater;
@@ -930,6 +970,8 @@ struct Sidebar::priv
     ExtruderGroup *left_extruder = nullptr;
     ExtruderGroup *right_extruder = nullptr;
     ExtruderGroup *single_extruder = nullptr;
+    // Printer - parallel printing of a tool changer with two carriages
+    PrintModeGroup *print_mode = nullptr;
 
     int  FromDIP(int n) { return plater->FromDIP(n); }
     void layout_printer(bool isBBL, bool isDual);
@@ -1035,6 +1077,11 @@ struct Sidebar::priv
     void apply_tool_nozzle(size_t tool);
     // Shows which layers and lines each nozzle of a tool changer prints.
     void update_nozzle_summary();
+    // Shows the print mode of the current plate, for printers that let the second carriage pick its tool.
+    void update_print_mode();
+    // Switches the current plate to a mode of `kind` that pairs the primary with `secondary`, or with the best
+    // head when that is -1. False if the printer has no such choice.
+    bool set_print_mode(ImexModeKind kind, int secondary);
     void update_sync_status(const MachineObject* obj);
 
     // Filament Track Switch (H2-family accessory): true only when the connected printer is the
@@ -1117,6 +1164,7 @@ void Sidebar::priv::layout_printer(bool isBBL, bool isDual)
         wxBoxSizer * extruder_sizer = new wxBoxSizer(wxVERTICAL);
         extruder_sizer->Add(extruder_dual_sizer  , 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin()));
         extruder_sizer->Add(extruder_single_sizer, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin()));
+        extruder_sizer->Add(print_mode           , 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin()));
 
         vsizer_printer->Add(extruder_sizer, 1, wxEXPAND | wxTOP, FromDIP(2));
 
@@ -1798,6 +1846,87 @@ void ExtruderGroup::SetSummary(const wxString &text)
         window->Layout();
 }
 
+PrintModeGroup::PrintModeGroup(wxWindow *parent) : StaticBox(parent)
+{
+    SetBorderColor(wxColour("#EEEEEE"));
+    SetCornerRadius(FromDIP(PRINTER_PANEL_RADIUS));
+    SetTopMargin(FromDIP(7));
+
+    title = new HoverLabel(this, _L("Print mode"));
+    title->SetPosition(wxPoint(FromDIP(PRINTER_PANEL_RADIUS), 0)); // without a sizer, like the title of the nozzle card
+    title->SetCount(-1); // only a name, and sizes the title
+
+    modes = new RadioGroup(this, {_L_CONTEXT("Normal", "Print mode"), _L_CONTEXT("Copy", "Print mode"), _L_CONTEXT("Mirror", "Print mode")}, wxHORIZONTAL);
+    modes->SetRadioTooltip(0, _L("The heads print one after the other, each with its own filament and nozzle."));
+    modes->SetRadioTooltip(1, _L("Two heads print the same part at the same time."));
+    modes->SetRadioTooltip(2, _L("Two heads print the part and its mirror image at the same time."));
+    modes->Bind(wxEVT_COMMAND_RADIOBOX_SELECTED, [this](wxCommandEvent &evt) {
+        const int index = evt.GetInt();
+        if (!updating && on_changed && index >= 0 && size_t(index) < kinds.size())
+            CallAfter([this, index]() { on_changed(kinds[index], -1); });
+    });
+
+    tool_label = new Label(this, Label::Body_12, _L("Second head"));
+    tool_label->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#363636")));
+    tool = new ComboBox(this, wxID_ANY, wxString(""), wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
+    use_nozzle_row_font(tool);
+    tool->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent &evt) {
+        const int index = evt.GetSelection();
+        const int mode  = modes->GetSelection();
+        if (!updating && on_changed && index >= 0 && size_t(index) < tools.size() && mode > 0)
+            CallAfter([this, kind = kinds[mode], head = tools[index]]() { on_changed(kind, head); });
+    });
+
+    hint = new Label(this, Label::Body_11);
+    hint->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#6B6B6B")));
+
+    auto tool_sizer = new wxBoxSizer(wxHORIZONTAL);
+    tool_sizer->Add(tool_label, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
+    tool_sizer->Add(tool, 1, wxALIGN_CENTER_VERTICAL);
+
+    auto sizer = new wxBoxSizer(wxVERTICAL);
+    sizer->AddSpacer(FromDIP(16));
+    sizer->Add(modes, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(5));
+    sizer->Add(tool_sizer, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(5));
+    sizer->Add(hint, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(5));
+    SetSizer(sizer);
+    for (wxWindow *window : std::initializer_list<wxWindow *>{tool_label, tool, hint})
+        window->Hide();
+    Layout();
+}
+
+void PrintModeGroup::Set(ImexModeKind kind, const std::vector<int> &new_tools, const std::vector<wxString> &labels, int selected_tool, const wxString &hint_text)
+{
+    updating = true;
+    const int mode = int(std::find(kinds.begin(), kinds.end(), kind) - kinds.begin());
+    if (mode < int(kinds.size()) && mode != modes->GetSelection())
+        modes->SetSelection(mode);
+
+    bool same_items = tools == new_tools && tool->GetCount() == labels.size();
+    for (size_t i = 0; same_items && i < labels.size(); ++i)
+        same_items = tool->GetString(i) == labels[i];
+    if (!same_items) {
+        tools = new_tools;
+        tool->Clear();
+        for (const wxString &label : labels)
+            tool->Append(label);
+    }
+    const auto it = std::find(tools.begin(), tools.end(), selected_tool);
+    tool->SetSelection(it == tools.end() ? wxNOT_FOUND : int(it - tools.begin()));
+    updating = false;
+
+    const bool show_tools = kind != ImexModeKind::Primary && !tools.empty();
+    if (hint->GetLabelText() == hint_text && hint->IsShown() == !hint_text.empty() && tool->IsShown() == show_tools)
+        return;
+    tool_label->Show(show_tools);
+    tool->Show(show_tools);
+    hint->SetLabelText(hint_text);
+    hint->Show(!hint_text.empty());
+    Layout();
+    for (wxWindow *window = GetParent(); window != nullptr && window != wxGetTopLevelParent(this); window = window->GetParent())
+        window->Layout();
+}
+
 void ExtruderGroup::SetNozzleRowCount(size_t count)
 {
     const size_t row_count = std::min(count, size_t(MAXIMUM_EXTRUDER_NUMBER));
@@ -2062,6 +2191,119 @@ void Sidebar::priv::update_nozzle_summary()
     for (const auto &line : lines)
         text += (text.empty() ? wxString() : wxString("\n")) + line.second;
     single_extruder->SetSummary(text);
+}
+
+// The modes between which the print mode card chooses, empty when the printer has only one second head.
+static std::vector<ImexPairMode> selectable_print_modes(const DynamicPrintConfig &printer)
+{
+    std::vector<ImexPairMode> pairs;
+    if (const auto *is_imex = printer.option<ConfigOptionBool>("is_imex"); is_imex != nullptr && is_imex->value)
+        pairs = imex_pair_modes(printer);
+    return imex_second_head_selectable(pairs) ? pairs : std::vector<ImexPairMode>{};
+}
+
+void Sidebar::priv::update_print_mode()
+{
+    if (print_mode == nullptr)
+        return;
+    PresetBundle                   &bundle  = *wxGetApp().preset_bundle;
+    const DynamicPrintConfig       &printer = bundle.printers.get_edited_preset().config;
+    const std::vector<ImexPairMode> pairs   = selectable_print_modes(printer);
+    PartPlate                      *plate   = plater->get_partplate_list().get_curr_plate();
+
+    const bool show = !pairs.empty() && plate != nullptr;
+    if (print_mode->IsShown() != show) {
+        print_mode->Show(show);
+        m_panel_printer_content->Layout();
+        scrolled->Layout();
+    }
+    if (!show)
+        return;
+
+    const std::string mode    = plate->get_effective_imex_mode();
+    const auto        current = std::find_if(pairs.begin(), pairs.end(), [&mode](const ImexPairMode &pair) { return pair.name == mode; });
+
+    const std::vector<double> &nozzles  = printer.option<ConfigOptionFloats>("nozzle_diameter")->values;
+    const int                  primary  = current == pairs.end() ? pairs.front().primary : current->primary;
+    const bool                 possible = std::any_of(pairs.begin(), pairs.end(), [](const ImexPairMode &pair) { return pair.nozzles_match; });
+    wxString                   hint;
+    if (!possible && primary >= 0 && size_t(primary) < nozzles.size())
+        // TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+        hint = format_wxstr(_L("Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."), primary + 1, get_diameter_string(float(nozzles[primary])));
+    if (current == pairs.end()) {
+        print_mode->Set(ImexModeKind::Primary, {}, {}, -1, hint);
+        return;
+    }
+
+    // Filament slot n feeds head n here.
+    std::vector<int>      tools;
+    std::vector<wxString> labels;
+    for (const ImexPairMode &pair : pairs) {
+        if (pair.kind != current->kind || (!pair.nozzles_match && pair.secondary != current->secondary))
+            continue;
+        wxString label = wxString::Format("T%d", pair.secondary + 1);
+        if (!pair.nozzles_match && size_t(pair.secondary) < nozzles.size())
+            label += ": " + from_u8(get_diameter_string(float(nozzles[pair.secondary]))) + " mm";
+        else if (size_t(pair.secondary) < bundle.filament_presets.size())
+            if (const Preset *filament = bundle.filaments.find_preset(bundle.filament_presets[pair.secondary]))
+                label += ": " + from_u8(filament->alias.empty() ? filament->name : filament->alias);
+        tools.push_back(pair.secondary);
+        labels.push_back(label);
+    }
+    if (hint.empty())
+        hint = current->kind == ImexModeKind::Mirror ? _L("The second head prints a mirror image at the same time.") :
+                                                       _L("The second head prints a copy at the same time.");
+    const DynamicPrintConfig &process  = bundle.prints.get_edited_preset().config;
+    DynamicPrintConfig        features = process;
+    imex_clear_feature_filaments(features);
+    if (features != process)
+        hint += "\n" + _L("Filaments set for features such as infill do not apply here.");
+    print_mode->Set(current->kind, tools, labels, current->secondary, hint);
+}
+
+bool Sidebar::priv::set_print_mode(ImexModeKind kind, int secondary)
+{
+    const std::vector<ImexPairMode> pairs = selectable_print_modes(wxGetApp().preset_bundle->printers.get_edited_preset().config);
+    PartPlate                      *plate = plater->get_partplate_list().get_curr_plate();
+    if (pairs.empty() || plate == nullptr)
+        return false;
+
+    // Switching between copy and mirror keeps the head that was picked.
+    if (secondary < 0)
+        for (const ImexPairMode &pair : pairs)
+            if (pair.name == plate->get_effective_imex_mode() && pair.nozzles_match)
+                secondary = pair.secondary;
+
+    std::string mode = kImexPrimaryMode;
+    if (kind != ImexModeKind::Primary) {
+        auto filament_type = [](int slot) {
+            PresetBundle &bundle = *wxGetApp().preset_bundle;
+            std::string   type;
+            if (slot >= 0 && size_t(slot) < bundle.filament_presets.size())
+                if (Preset *filament = bundle.filaments.find_preset(bundle.filament_presets[slot]))
+                    filament->get_filament_type(type);
+            return type;
+        };
+        // The head asked for, else the first one with a fitting nozzle, preferably loaded with the same material.
+        auto rank = [&](const ImexPairMode &pair) {
+            return pair.secondary == secondary ? 3 : !pair.nozzles_match ? 0 : filament_type(pair.secondary) == filament_type(pair.primary) ? 2 : 1;
+        };
+        int best = 0;
+        for (const ImexPairMode &pair : pairs)
+            if (const int r = pair.kind == kind ? rank(pair) : 0; r > best) {
+                best = r;
+                mode = pair.name;
+            }
+    }
+    plater->set_imex_mode(mode);
+    update_print_mode(); // also takes back a choice that is not possible
+    // Parts are added in the middle of the bed, where the second carriage prints. Move them to the first half.
+    if (mode != kImexPrimaryMode && plate->imex_placement_violation() == PartPlate::ImexPlacementViolation::Object &&
+        plater->last_arrange_job_is_finished()) {
+        plater->set_prepare_state(Job::PREPARE_STATE_MENU);
+        plater->arrange();
+    }
+    return true;
 }
 
 bool Sidebar::priv::switch_diameter_to(const wxString &diameter)
@@ -3374,6 +3616,9 @@ Sidebar::Sidebar(Plater *parent)
         p->left_extruder->SetOnHoverClick([]() { GUI::manuallySetNozzleCount(0); });
         p->right_extruder->SetOnHoverClick([]() { GUI::manuallySetNozzleCount(1); });
         p->single_extruder->SetEditEnabled(false);
+        p->print_mode = new PrintModeGroup(p->m_panel_printer_content);
+        p->print_mode->Hide();
+        p->print_mode->on_changed = [this](ImexModeKind kind, int secondary) { p->set_print_mode(kind, secondary); };
         // Orca: keep the floating switcher icon aligned with the left extruder's AMS row when the
         // extruder card is resized (the overlay is absolutely positioned, not managed by a sizer).
         p->left_extruder->Bind(wxEVT_SIZE, [this](wxSizeEvent &evt) {
@@ -4283,6 +4528,7 @@ void Sidebar::update_presets(Preset::Type preset_type)
             // extruder page of the printer settings what changes the nozzle of a single tool.
             p->single_extruder->SetRowDiameters(nozzle_diameter->values, multi_extruder_rows && has_tool_nozzles(preset_bundle));
             p->update_nozzle_summary();
+            p->update_print_mode();
             if (multi_extruder_rows) {
                 // The hidden left/right cards keep mirroring the first extruders' diameters: the
                 // device sync path (a connected Bambu printer or a printer agent) still reads them.
@@ -5708,6 +5954,7 @@ void Sidebar::msw_rescale()
     p->left_extruder->Rescale();
     p->right_extruder->Rescale();
     p->single_extruder->Rescale();
+    p->print_mode->Rescale();
 
     //p->btn_sync_printer->SetPaddingSize({FromDIP(6), FromDIP(12)});
     //p->btn_sync_printer->SetMinSize(BTN_SYNC_SIZE);
@@ -5820,6 +6067,8 @@ void Sidebar::sys_color_changed()
     for (ExtruderGroup *ext : {p->left_extruder, p->right_extruder, p->single_extruder})
         if (ext)
             ext->sys_color_changed();
+    if (p->print_mode)
+        p->print_mode->sys_color_changed();
 
     // call a kill focus event to ensure new colors applied
     for (ComboBox* combo : std::vector<ComboBox*>{p->combo_printer, p->combo_nozzle_dia, p->combo_printer_bed}){
@@ -5870,6 +6119,16 @@ void Sidebar::on_tool_nozzle_changed(size_t tool)
 void Sidebar::update_nozzle_summary()
 {
     p->update_nozzle_summary();
+}
+
+void Sidebar::update_print_mode()
+{
+    p->update_print_mode();
+}
+
+bool Sidebar::set_print_mode(ImexModeKind kind)
+{
+    return p->set_print_mode(kind, -1);
 }
 
 void Sidebar::jump_to_option(size_t selected)
@@ -11602,8 +11861,10 @@ unsigned int Plater::priv::update_background_process(bool force_validation, bool
     if (printer_technology == ptFFF && this->ensure_belt_purge_tower())
         return_state |= UPDATE_BACKGROUND_PROCESS_REFRESH_SCENE;
     // The layers of a nozzle depend on the process and on the tools in use.
-    if (printer_technology == ptFFF)
+    if (printer_technology == ptFFF) {
         sidebar->update_nozzle_summary();
+        sidebar->update_print_mode();
+    }
     // Update the "out of print bed" state of ModelInstances.
     update_print_volume_state();
     // Apply new config to the possibly running background task.
@@ -23770,15 +24031,11 @@ int Plater::select_plate_by_hover_id(int hover_id, bool right_click, bool isModi
                     if (modes[i] == current)
                         item->Check(true);
                 }
-                menu.Bind(wxEVT_MENU, [this, curr_plate, modes, mode_ids](wxCommandEvent& e) {
+                menu.Bind(wxEVT_MENU, [this, modes, mode_ids](wxCommandEvent& e) {
                     auto it = std::find(mode_ids.begin(), mode_ids.end(), e.GetId());
                     if (it == mode_ids.end()) return;
                     const size_t idx = std::distance(mode_ids.begin(), it);
-                    take_snapshot("set imex mode");
-                    curr_plate->set_imex_mode(modes[idx]);
-                    update_project_dirty_from_presets();
-                    set_plater_dirty(true);
-                    update();
+                    set_imex_mode(modes[idx]);
                 });
                 p->view3D->get_canvas3d()->get_wxglcanvas()->PopupMenu(&menu);
                 ret = 1; // signal to caller: popup was shown, suppress plate context menu
@@ -23786,15 +24043,17 @@ int Plater::select_plate_by_hover_id(int hover_id, bool right_click, bool isModi
                 // Left-click: always cycles mode. The IMEX ghost renderer exposes
                 // the per-head filament picker on the plate itself; no popover here.
                 const std::string current_mode = curr_plate->get_imex_mode();
-                auto it = std::find(modes.begin(), modes.end(), current_mode);
-                size_t next_idx = (it == modes.end()) ? 0 : ((it - modes.begin() + 1) % modes.size());
-                std::string next_mode = modes[next_idx];
-                if (next_mode != current_mode) {
-                    take_snapshot("set imex mode");
-                    curr_plate->set_imex_mode(next_mode);
-                    update_project_dirty_from_presets();
-                    set_plater_dirty(true);
-                    update();
+                // A tool changer has a mode for every second head. Cycle through what the modes do and leave
+                // the head to the print mode card of the sidebar.
+                const ImexModeKind kind = imex_mode_kind(
+                    find_imex_mode(wxGetApp().preset_bundle->printers.get_edited_preset().config, current_mode).active_tools);
+                const ImexModeKind next_kind = kind == ImexModeKind::Primary ? ImexModeKind::Copy :
+                                               kind == ImexModeKind::Copy    ? ImexModeKind::Mirror :
+                                                                               ImexModeKind::Primary;
+                if (!p->sidebar->set_print_mode(next_kind)) {
+                    auto it = std::find(modes.begin(), modes.end(), current_mode);
+                    size_t next_idx = (it == modes.end()) ? 0 : ((it - modes.begin() + 1) % modes.size());
+                    set_imex_mode(modes[next_idx]);
                 }
             }
         } else {
@@ -23810,6 +24069,19 @@ int Plater::select_plate_by_hover_id(int hover_id, bool right_click, bool isModi
 
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << boost::format(" %1%: return %2%")%__LINE__ % ret;
     return ret;
+}
+
+void Plater::set_imex_mode(const std::string &mode)
+{
+    PartPlate *plate = p->partplate_list.get_curr_plate();
+    if (plate == nullptr || plate->get_imex_mode() == mode)
+        return;
+    take_snapshot("set imex mode");
+    plate->set_imex_mode(mode);
+    update_project_dirty_from_presets();
+    set_plater_dirty(true);
+    update();
+    p->sidebar->update_print_mode();
 }
 
 //BBS: add an empty plate and switch to it (mirrors the toolbar's Add Plate).

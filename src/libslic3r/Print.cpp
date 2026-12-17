@@ -2233,6 +2233,23 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
                     return { reason };
             }
 
+            // The heads of a parallel mode follow the same toolpaths, whose lines fit only one nozzle diameter.
+            if (routing.primary_phys >= 0 && size_t(routing.primary_phys) < m_config.nozzle_diameter.size()) {
+                const double primary_nozzle = m_config.nozzle_diameter.values[routing.primary_phys];
+                for (const auto& [head, role] : routing.tools) {
+                    if (head == routing.primary_phys || role == ImexRole::Span || size_t(head) >= m_config.nozzle_diameter.size() ||
+                        std::abs(m_config.nozzle_diameter.values[head] - primary_nozzle) < EPSILON)
+                        continue;
+                    StringObjectException err;
+                    err.string = Slic3r::format(
+                        // TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+                        L("IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). "
+                          "Both need the same nozzle diameter."),
+                        parallel_mode, routing.primary_phys + 1, primary_nozzle, head + 1, m_config.nozzle_diameter.values[head]);
+                    return err;
+                }
+            }
+
             // The IMEX Primary tool prints the sliced paths directly, so it can only use a
             // filament the printer's physical_extruder_map routes to it. The ghost filament
             // picker already enforces this for the secondary tools; the primary's filament

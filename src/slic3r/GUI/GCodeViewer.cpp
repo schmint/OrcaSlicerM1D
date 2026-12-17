@@ -2180,6 +2180,117 @@ GCodeViewer::ImexMarkerPlan GCodeViewer::resolve_imex_marker_plan(const DynamicP
     return plan;
 }
 
+// The marker plan of the current plate, empty outside a parallel mode.
+const GCodeViewer::ImexMarkerPlan& GCodeViewer::active_imex_marker_plan()
+{
+    static const ImexMarkerPlan s_no_plan;
+    PresetBundle*               preset_bundle = wxGetApp().preset_bundle;
+    if (preset_bundle == nullptr)
+        return s_no_plan;
+    const DynamicPrintConfig& printer_cfg = preset_bundle->printers.get_edited_preset().config;
+    auto*                     is_imex_opt = printer_cfg.opt<ConfigOptionBool>("is_imex");
+    if (!is_imex_opt || !is_imex_opt->value)
+        return s_no_plan;
+
+    const DynamicPrintConfig& process_cfg = preset_bundle->prints.get_edited_preset().config;
+    auto* mode_opt = process_cfg.opt<ConfigOptionString>("imex_parallel_mode");
+    std::string mode = mode_opt ? mode_opt->value : kImexPrimaryMode;
+    // Per-plate mode overrides the process preset.
+    PartPlateList& plate_list = wxGetApp().plater()->get_partplate_list();
+    PartPlate*     curr_plate = plate_list.get_curr_plate();
+    if (curr_plate) {
+        // Same resolution the plate itself uses, rather than a fourth copy of it.
+        const std::string plate_mode = curr_plate->get_effective_imex_mode();
+        if (plate_mode != kImexPrimaryMode)
+            mode = plate_mode;
+    }
+
+    // Bed X and Y bounds — read from the current plate's shape, which is
+    // in world/GL coordinates (same space as curr_vertex.position), and is
+    // the exact same source PartPlate::calc_imex_zones() hands to the library.
+    BoundingBoxf bed_extents;
+    {
+        const Pointfs& plate_shape = curr_plate ? curr_plate->get_shape() : Pointfs{};
+        if (!plate_shape.empty()) {
+            bed_extents = get_extents(plate_shape);
+        } else {
+            // Fallback: use toolpath bounding box extent
+            bed_extents = BoundingBoxf(Vec2d(m_paths_bounding_box.min.x(), m_paths_bounding_box.min.y()),
+                                       Vec2d(m_paths_bounding_box.max.x(), m_paths_bounding_box.max.y()));
+        }
+    }
+
+    // Cache guard. The marker plan below is resolved from preset/plate state only,
+    // so it is rebuilt when that state moves and reused otherwise — the sequential
+    // slider is sticky, and re-resolving the zone layout on every frame of the rest
+    // of the session showed up as a measurable per-frame cost. The comparison is
+    // deliberately made against the live config rather than against a freshly built
+    // key, so an unchanged frame allocates nothing at all.
+    static const std::vector<std::string> s_no_strings;
+    auto* names_opt  = printer_cfg.opt<ConfigOptionStrings>("imex_mode_names");
+    auto* tools_opt  = printer_cfg.opt<ConfigOptionStrings>("imex_mode_active_tools");
+    const std::vector<std::string>& mode_names   = names_opt ? names_opt->values : s_no_strings;
+    const std::vector<std::string>& active_tools = tools_opt ? tools_opt->values : s_no_strings;
+
+    ImexMarkerKey::Scalars key;
+    key.plate_index      = plate_list.get_curr_plate_index();
+    // Same accessor the plan is built from: a key holding a different fallback than
+    // the value actually laid out would compare equal across a real change.
+    key.gantry_count     = imex_cfg_int(printer_cfg, "imex_gantry_count");
+    key.tools_per_gantry = imex_cfg_int(printer_cfg, "imex_tools_per_gantry");
+    key.tool_layout      = (int)imex_cfg_enum<ImexToolLayout>(printer_cfg, "imex_tool_layout");
+    key.clearance_x      = imex_cfg_float(printer_cfg, "imex_nozzle_clearance_x");
+    key.clearance_y      = imex_cfg_float(printer_cfg, "imex_nozzle_clearance_y");
+    key.firmware_managed = imex_cfg_bool(printer_cfg, "imex_firmware_managed_zones");
+    key.bed_min_x        = bed_extents.min.x();
+    key.bed_min_y        = bed_extents.min.y();
+    key.bed_max_x        = bed_extents.max.x();
+    key.bed_max_y        = bed_extents.max.y();
+
+    if (!(m_imex_marker_key.s == key) || m_imex_marker_key.mode != mode ||
+        m_imex_marker_key.mode_names != mode_names ||
+        m_imex_marker_key.mode_active_tools != active_tools) {
+        m_imex_marker_key = ImexMarkerKey{ key, mode, mode_names, active_tools };
+        m_imex_marker_plan = resolve_imex_marker_plan(printer_cfg, mode, bed_extents);
+        // The carriage roster — and with it the marker count — can change with any
+        // of those inputs, so drop the markers and let the lazy init below rebuild
+        // them. Their colours are restamped every frame regardless.
+        m_sequential_view.m_imex_secondary_markers.clear();
+    }
+
+    return m_imex_marker_plan;
+}
+
+// Draws what the secondary carriages print: calls `render` once for each of them with the transformation from the
+// toolpaths of the primary, the same one that places its nozzle marker.
+void GCodeViewer::render_imex_copies(const std::function<void(const Transform3d&)>& render)
+{
+    const ImexMarkerPlan& plan = active_imex_marker_plan();
+    if (plan.carriages.empty())
+        return;
+    const std::array<float, 4> clipping_plane = m_clipping_plane;
+    for (const ImexMarkerPlan::Carriage& carriage : plan.carriages) {
+        Transform3d copy   = Transform3d::Identity();
+        copy.translation() = Vec3d(carriage.x_term, carriage.y_term, 0.);
+        if (carriage.mirror_x)
+            copy.linear()(0, 0) = -1.;
+        if (carriage.mirror_y)
+            copy.linear()(1, 1) = -1.;
+        // The section plane stays where it is on the bed.
+        const Vec3d normal(clipping_plane[0], clipping_plane[1], clipping_plane[2]);
+        const Vec3f moved_normal = (copy.linear().transpose() * normal).cast<float>();
+        m_viewer.set_clipping_plane({ moved_normal.x(), moved_normal.y(), moved_normal.z(),
+                                      clipping_plane[3] + float(normal.dot(copy.translation())) });
+        const bool flipped = carriage.mirror_x != carriage.mirror_y;
+        if (flipped)
+            glsafe(::glFrontFace(GL_CW));
+        render(copy);
+        if (flipped)
+            glsafe(::glFrontFace(GL_CCW));
+    }
+    m_viewer.set_clipping_plane(clipping_plane);
+}
+
 //BBS: GUI refactor: add canvas width and height
 void GCodeViewer::render_scene(int canvas_width, int canvas_height)
 {
@@ -2225,76 +2336,10 @@ void GCodeViewer::render_markers(int canvas_width, int canvas_height)
         bool imex_active = false;
         if (preset_bundle && m_sequential_view.m_show_marker) {
             const DynamicPrintConfig& printer_cfg = preset_bundle->printers.get_edited_preset().config;
-            auto* is_imex_opt = printer_cfg.opt<ConfigOptionBool>("is_imex");
-            if (is_imex_opt && is_imex_opt->value) {
-                const DynamicPrintConfig& process_cfg = preset_bundle->prints.get_edited_preset().config;
-                auto* mode_opt = process_cfg.opt<ConfigOptionString>("imex_parallel_mode");
-                std::string mode = mode_opt ? mode_opt->value : kImexPrimaryMode;
-                // Per-plate mode overrides the process preset.
-                PartPlateList& plate_list = wxGetApp().plater()->get_partplate_list();
-                PartPlate*     curr_plate = plate_list.get_curr_plate();
-                if (curr_plate) {
-                    // Same resolution the plate itself uses, rather than a fourth copy of it.
-                    const std::string plate_mode = curr_plate->get_effective_imex_mode();
-                    if (plate_mode != kImexPrimaryMode)
-                        mode = plate_mode;
-                }
-
-                // Bed X and Y bounds — read from the current plate's shape, which is
-                // in world/GL coordinates (same space as curr_vertex.position), and is
-                // the exact same source PartPlate::calc_imex_zones() hands to the library.
-                BoundingBoxf bed_extents;
-                {
-                    const Pointfs& plate_shape = curr_plate ? curr_plate->get_shape() : Pointfs{};
-                    if (!plate_shape.empty()) {
-                        bed_extents = get_extents(plate_shape);
-                    } else {
-                        // Fallback: use toolpath bounding box extent
-                        bed_extents = BoundingBoxf(Vec2d(m_paths_bounding_box.min.x(), m_paths_bounding_box.min.y()),
-                                                   Vec2d(m_paths_bounding_box.max.x(), m_paths_bounding_box.max.y()));
-                    }
-                }
-
-                // Cache guard. The marker plan below is resolved from preset/plate state only,
-                // so it is rebuilt when that state moves and reused otherwise — the sequential
-                // slider is sticky, and re-resolving the zone layout on every frame of the rest
-                // of the session showed up as a measurable per-frame cost. The comparison is
-                // deliberately made against the live config rather than against a freshly built
-                // key, so an unchanged frame allocates nothing at all.
-                static const std::vector<std::string> s_no_strings;
-                auto* names_opt  = printer_cfg.opt<ConfigOptionStrings>("imex_mode_names");
-                auto* tools_opt  = printer_cfg.opt<ConfigOptionStrings>("imex_mode_active_tools");
-                const std::vector<std::string>& mode_names   = names_opt ? names_opt->values : s_no_strings;
-                const std::vector<std::string>& active_tools = tools_opt ? tools_opt->values : s_no_strings;
-
-                ImexMarkerKey::Scalars key;
-                key.plate_index      = plate_list.get_curr_plate_index();
-                // Same accessor the plan is built from: a key holding a different fallback than
-                // the value actually laid out would compare equal across a real change.
-                key.gantry_count     = imex_cfg_int(printer_cfg, "imex_gantry_count");
-                key.tools_per_gantry = imex_cfg_int(printer_cfg, "imex_tools_per_gantry");
-                key.tool_layout      = (int)imex_cfg_enum<ImexToolLayout>(printer_cfg, "imex_tool_layout");
-                key.clearance_x      = imex_cfg_float(printer_cfg, "imex_nozzle_clearance_x");
-                key.clearance_y      = imex_cfg_float(printer_cfg, "imex_nozzle_clearance_y");
-                key.firmware_managed = imex_cfg_bool(printer_cfg, "imex_firmware_managed_zones");
-                key.bed_min_x        = bed_extents.min.x();
-                key.bed_min_y        = bed_extents.min.y();
-                key.bed_max_x        = bed_extents.max.x();
-                key.bed_max_y        = bed_extents.max.y();
-
-                if (!(m_imex_marker_key.s == key) || m_imex_marker_key.mode != mode ||
-                    m_imex_marker_key.mode_names != mode_names ||
-                    m_imex_marker_key.mode_active_tools != active_tools) {
-                    m_imex_marker_key = ImexMarkerKey{ key, mode, mode_names, active_tools };
-                    m_imex_marker_plan = resolve_imex_marker_plan(printer_cfg, mode, bed_extents);
-                    // The carriage roster — and with it the marker count — can change with any
-                    // of those inputs, so drop the markers and let the lazy init below rebuild
-                    // them. Their colours are restamped every frame regardless.
-                    m_sequential_view.m_imex_secondary_markers.clear();
-                }
-
-                const ImexMarkerPlan& plan      = m_imex_marker_plan;
-                const int             sec_count = (int)plan.carriages.size();
+            const ImexMarkerPlan&     plan        = active_imex_marker_plan();
+            if (!plan.carriages.empty()) {
+                PartPlate* curr_plate = wxGetApp().plater()->get_partplate_list().get_curr_plate();
+                const int  sec_count  = (int)plan.carriages.size();
 
                 // Filament view colours the toolpaths by the filament printing them, so a
                 // carriage takes its own head's filament colour there and the palette
@@ -2471,6 +2516,12 @@ void GCodeViewer::render_shadow_casters(const Transform3d& light_view_matrix, co
         libvgcode::convert(static_cast<Matrix4f>(light_view_matrix.matrix().cast<float>())),
         libvgcode::convert(static_cast<Matrix4f>(light_projection_matrix.matrix().cast<float>())),
         libvgcode::convert(static_cast<Vec3f>(light_position.cast<float>())));
+    render_imex_copies([&](const Transform3d& copy) {
+        m_viewer.render_shadow_casters(
+            libvgcode::convert(static_cast<Matrix4f>((light_view_matrix * copy).matrix().cast<float>())),
+            libvgcode::convert(static_cast<Matrix4f>(light_projection_matrix.matrix().cast<float>())),
+            libvgcode::convert(static_cast<Vec3f>((copy.inverse() * light_position).cast<float>())));
+    });
 }
 
 void GCodeViewer::set_shadow_map(int texture_unit, const Transform3d& light_view_projection, float intensity, float texel_size)
@@ -3236,6 +3287,10 @@ void GCodeViewer::render_translucent_toolpaths(int canvas_width, int canvas_heig
     const Camera& camera = wxGetApp().plater()->get_camera();
     m_viewer.render_translucent(libvgcode::convert(static_cast<Matrix4f>(camera.get_view_matrix().matrix().cast<float>())),
                                 libvgcode::convert(static_cast<Matrix4f>(camera.get_projection_matrix().matrix().cast<float>())));
+    render_imex_copies([&](const Transform3d& copy) {
+        m_viewer.render_translucent(libvgcode::convert(static_cast<Matrix4f>((camera.get_view_matrix() * copy).matrix().cast<float>())),
+                                    libvgcode::convert(static_cast<Matrix4f>(camera.get_projection_matrix().matrix().cast<float>())));
+    });
     glsafe(::glEnable(GL_DEPTH_TEST));
     render_markers(canvas_width, canvas_height);
 }
@@ -3257,6 +3312,10 @@ void GCodeViewer::render_toolpaths()
     m_viewer.set_tool_marker_scale_factor(m_tool_marker_fixed_screen_size ? 10.0f * m_tool_marker_size * camera.get_inv_zoom() : m_tool_marker_size);
 #endif // VGCODE_ENABLE_COG_AND_TOOL_MARKERS
     m_viewer.render(converted_view_matrix, converted_projetion_matrix);
+    render_imex_copies([&](const Transform3d& copy) {
+        m_viewer.render(libvgcode::convert(static_cast<Matrix4f>((camera.get_view_matrix() * copy).matrix().cast<float>())),
+                        converted_projetion_matrix);
+    });
 
 #if ENABLE_NEW_GCODE_VIEWER_DEBUG
     if (is_legend_shown()) {

@@ -445,6 +445,30 @@ enum class ImexModeKind { Primary, Copy, Mirror, Custom };
 inline constexpr size_t kImexModeKindCount = 4;
 static_assert(size_t(ImexModeKind::Custom) + 1 == kImexModeKindCount);
 ImexModeKind imex_mode_kind(const std::string& active_tools_for_mode);
+// The name {imex_mode_kind} gives a kind in custom G-code.
+const char* imex_mode_kind_name(ImexModeKind kind);
+
+// A mode in which exactly one head copies or mirrors the primary.
+struct ImexPairMode
+{
+    std::string  name;
+    ImexModeKind kind      = ImexModeKind::Copy;
+    int          primary   = -1; // physical heads
+    int          secondary = -1;
+    // Both heads follow the same toolpaths, so they can only work together with the same nozzle.
+    bool         nozzles_match = true;
+};
+// The pair modes of the printer in table order. A printer whose second carriage changes between tools has
+// one for every tool it can pair with the primary, so a choice of mode and head resolves to one of these.
+std::vector<ImexPairMode> imex_pair_modes(const ConfigBase& cfg);
+// Whether the modes let the user pick the second head, i.e. one kind of them comes with several.
+bool imex_second_head_selectable(const std::vector<ImexPairMode>& pairs);
+
+// On such a printer the filaments assigned to features, such as infill printed by another tool, are meant for
+// printing with one tool after the other. `mode` leaves the second carriage no tool change, so it prints the features
+// with the filament of their object. True if that applies, and then imex_clear_feature_filaments() does it.
+bool imex_ignores_feature_filaments(const ConfigBase& cfg, const std::string& mode);
+void imex_clear_feature_filaments(DynamicPrintConfig& print_cfg);
 
 // =============================================================================
 // The one derivation of "what does this plate's mode do, and does its filament reach

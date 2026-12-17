@@ -31,6 +31,7 @@
 #include "libslic3r.h"
 #include "I18N.hpp"
 #include "IMEXHelpers.hpp"
+#include "IMEXZones.hpp"
 #include "GCode.hpp"
 #include <cstdio>
 #include "Exception.hpp"
@@ -2864,6 +2865,37 @@ static void set_mass_locator(GCodeProcessor &processor, const Print &print)
     processor.set_mass_locator(std::move(locate), std::move(object_masses));
 }
 
+// The plater keeps the outline of the objects out of the strips where the carriages of a parallel mode would meet.
+// Brims, skirts and supports reach past that outline, so check where they are really printed.
+static void check_imex_extrusions(const Print& print, const std::string& mode, const GCodeProcessorResult& result)
+{
+    if (mode.empty() || mode == kImexPrimaryMode)
+        return;
+    const ImexZoneLayout layout = compute_imex_zone_layout(print.full_print_config(), mode, std::string(),
+                                                           get_extents(print.config().printable_area.values));
+    if (!layout.primary_zone_box)
+        return;
+
+    // Wider than the rounding of the coordinates, narrower than any line.
+    constexpr double tolerance = 0.05;
+    const Vec2d      shift     = print.get_imex_slice_offset();
+    auto             around_object = [](ExtrusionRole role) {
+        return role == erSkirt || role == erBrim || role == erSupportMaterial || role == erSupportMaterialInterface || role == erSupportTransition;
+    };
+    for (const GCodeProcessorResult::MoveVertex& move : result.moves) {
+        if (move.type != EMoveType::Extrude || !around_object(move.extrusion_role))
+            continue;
+        const Vec2d p       = move.position.head<2>().cast<double>() + shift;
+        bool        blocked = !layout.primary_zone_box->inflated(tolerance).contains(p);
+        for (const BoundingBoxf3& strip : layout.collision_zones)
+            blocked |= p.x() > strip.min.x() + tolerance && p.x() < strip.max.x() - tolerance &&
+                       p.y() > strip.min.y() + tolerance && p.y() < strip.max.y() - tolerance;
+        if (blocked)
+            throw Slic3r::SlicingError(_(L("A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, "
+                                           "where the print heads could collide. Move the objects further away from that area.")));
+    }
+}
+
 void GCode::do_export(Print* print, const char* path, GCodeProcessorResult* result, ThumbnailsGeneratorCallback thumbnail_cb)
 {
     PROFILE_CLEAR();
@@ -3054,6 +3086,7 @@ void GCode::do_export(Print* print, const char* path, GCodeProcessorResult* resu
     m_processor.result().nozzle_group_result = m_print->get_layered_nozzle_group_result();
 
     m_processor.finalize(true);
+    check_imex_extrusions(*print, m_imex_parallel_mode, m_processor.get_result());
     if (m_processor.get_result().exclusion_volume_path_conflict) {
         const int extruder_id = m_processor.get_result().exclusion_volume_conflict_extruder_id;
         std::string warning = extruder_id >= 0 ?
@@ -4159,6 +4192,7 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
     std::string imex_active_mode;
     int         imex_active_mode_index = 0;
     std::string imex_active_mode_gcode;
+    std::string imex_active_mode_tools;
     m_imex_parallel_mode.clear();
     m_imex_head_filament_map.clear();
     if (print.config().is_imex.value && !print.objects().empty()) {
@@ -4170,7 +4204,6 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
         // tool roster. False means the name matches no row, i.e. the mode is unresolved.
         // find_imex_mode() owns the "which row, and what if a sibling array is short"
         // rule for every IMEX consumer; see IMEXHelpers.hpp.
-        std::string imex_active_mode_tools;
         auto resolve_mode = [&](const std::string& name) {
             const ImexMode mode = find_imex_mode(print.config(), name);
             if (!mode.found())
@@ -4240,6 +4273,22 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
     this->placeholder_parser().set("imex_mode",       imex_active_mode);
     this->placeholder_parser().set("imex_mode_index", imex_active_mode_index);
     this->placeholder_parser().set("imex_mode_gcode", imex_active_mode_gcode);
+    // What the mode does and with which second tool, for start G-code that has to heat and select that tool.
+    const ImexModeKind imex_active_kind    = imex_mode_kind(imex_active_mode_tools);
+    int                imex_secondary_tool = -1;
+    if (imex_active_kind != ImexModeKind::Primary) {
+        const int primary = imex_primary_tool_for_mode(imex_active_mode_tools);
+        for (const auto& [phys, role] : parse_imex_active_tools(imex_active_mode_tools))
+            if (phys != primary && (role == ImexRole::Copy || role == ImexRole::Mirror)) {
+                imex_secondary_tool = phys;
+                break;
+            }
+    }
+    this->placeholder_parser().set("imex_mode_kind", std::string(imex_mode_kind_name(imex_active_kind)));
+    this->placeholder_parser().set("imex_secondary_tool", imex_secondary_tool);
+    // The cooling commands address the fan of one carriage. Let the fan of the other one follow them.
+    if (imex_active_kind != ImexModeKind::Primary && print.config().gcode_flavor == gcfKlipper)
+        file.set_secondary_fan(print.config().imex_secondary_fan.value);
 
     // IDEX/IQEX: process mode G-code BEFORE machine_start_gcode so that any
     // {global abc = 1} declarations in the mode script are visible to machine_start_gcode.
@@ -4425,6 +4474,9 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
 
     // Write the custom start G-code
     file.writeln(machine_start_gcode);
+    // It selects the heads of a parallel mode, and no tool change follows that would tell which one the toolpaths are for.
+    if (!m_imex_parallel_mode.empty() && m_imex_parallel_mode != kImexPrimaryMode)
+        file.write_format(";%sT%u\n", GCodeProcessor::Imex_Primary_Tool_Tag.c_str(), initial_extruder_id);
     // Mark the end of the machine start g-code so the GCodeProcessor usage-block builder knows where user
     // g-code ends and can start attributing filament/extruder usage. Gated on enable_pre_heating: only the
     // injector fleet (H2D/X2D/H2D-Pro/H2C) emits it; the byte-frozen fleet (X1/P1/A1/H2S, flag false) never
@@ -8378,11 +8430,13 @@ void GCode::append_full_config(const Print &print, std::string &str)
         "imex_tool_layout"sv,
         "imex_nozzle_clearance_x"sv,
         "imex_nozzle_clearance_y"sv,
+        "imex_copy_clearance_x"sv,
         "imex_carriage_margin"sv,
         "imex_viz_theme"sv,
         "imex_mode_names"sv,
         "imex_mode_active_tools"sv,
         "imex_mode_gcodes"sv,
+        "imex_secondary_fan"sv,
         "imex_parallel_mode"sv,
         "imex_head_filament_map"sv,
         "compatible_printers"sv,
@@ -9146,10 +9200,36 @@ void GCode::GCodeOutputStream::close()
     }
 }
 
+// Appends a command for the Klipper fan `fan` to every line of `gcode` that sets the speed of the part cooling fan.
+static std::string follow_part_cooling_fan(const char* gcode, const std::string& fan)
+{
+    std::string out;
+    for (const char* line = gcode; *line != 0;) {
+        const char* newline = ::strchr(line, '\n');
+        const size_t length = newline != nullptr ? newline - line + 1 : ::strlen(line);
+        out.append(line, length);
+        // M106 with a P word addresses another fan.
+        const bool off = ::strncmp(line, "M107", 4) == 0 && !::isdigit(static_cast<unsigned char>(line[4]));
+        if (off || ::strncmp(line, "M106 S", 6) == 0) {
+            const double speed = off ? 0. : std::clamp(::atof(line + 6) / 255., 0., 1.);
+            if (newline == nullptr)
+                out += '\n';
+            out += "SET_FAN_SPEED FAN=" + fan + " SPEED=" + float_to_string_decimal_point(std::round(speed * 100.) / 100.);
+            if (newline != nullptr)
+                out += '\n';
+        }
+        line += length;
+    }
+    return out;
+}
+
 void GCode::GCodeOutputStream::write(const char *what)
 {
     if (what != nullptr) {
-        const char* gcode = what;
+        std::string with_secondary_fan;
+        if (!m_secondary_fan.empty() && ::strstr(what, "M10") != nullptr)
+            with_secondary_fan = follow_part_cooling_fan(what, m_secondary_fan);
+        const char* gcode = with_secondary_fan.empty() ? what : with_secondary_fan.c_str();
         // writes string to file
         fwrite(gcode, 1, ::strlen(gcode), this->f);
         //FIXME don't allocate a string, maybe process a batch of lines?
