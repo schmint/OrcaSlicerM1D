@@ -1901,6 +1901,11 @@ void PreferencesDialog::create_items()
         _L("Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."));
     g_sizer->Add(item_auto_reslice);
 
+    auto item_suggest_nozzles = create_item_checkbox(_L("Suggest other nozzles after slicing"),
+        _L("For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time "
+           "or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."), "suggest_nozzles");
+    g_sizer->Add(item_suggest_nozzles);
+
     auto item_mix_print_high_low_temperature = create_item_checkbox(_L("Remove mixed temperature restriction"), _L("With this option enabled, you can print materials with a large temperature difference together."), "enable_high_low_temp_mixed_printing");
     g_sizer->Add(item_mix_print_high_low_temperature);
 

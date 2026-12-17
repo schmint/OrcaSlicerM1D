@@ -197,6 +197,8 @@ enum class NotificationType
     // Active preset references a capability the installed+loaded plugin does not provide (outdated
     // plugin). Informational; cannot be auto-resolved; persistent, blocks slicing.
     OrcaPluginCapabilityUnavailableError,
+    // Orca: proposal to print a part of the plate with another nozzle of a tool changer, with a link to apply it.
+    NozzleAdvice,
     NotificationTypeCount
 
 };
@@ -243,6 +245,8 @@ public:
     void push_notification(NotificationType type, NotificationLevel level, const std::string& text, const std::string& hypertext = "",
                            std::function<bool(wxEvtHandler*)> callback = std::function<bool(wxEvtHandler*)>(), int timestamp = 0);
 	// Pushes basic_notification with delay. See push_delayed_notification_data.
+	// Stays until it is applied, closed or no longer true, and shows all of its text right away.
+	void push_nozzle_advice_notification(const std::string& text, const std::string& hypertext, std::function<bool(wxEvtHandler*)> callback);
 	void push_delayed_notification(const NotificationType type, std::function<bool(void)> condition_callback, int64_t initial_delay, int64_t delay_interval);
 	// Removes all notifications of type from m_waiting_notifications
 	void stop_delayed_notifications_of_type(const NotificationType type);
@@ -1096,7 +1100,8 @@ private:
         NotificationType::ValidateWarning,
         // A published file load can produce several distinct 3MF warnings (invalid values,
         // skipped settings, changed slots); let them stack rather than clobber each other.
-        NotificationType::BBL3MFInfo
+        NotificationType::BBL3MFInfo,
+        NotificationType::NozzleAdvice
 	};
 	//prepared (basic) notifications
 	// non-static so its not loaded too early. If static, the translations wont load correctly.

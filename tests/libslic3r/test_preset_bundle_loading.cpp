@@ -1071,6 +1071,30 @@ TEST_CASE("Installed slot filaments keep their slots when selections reload", "[
     CHECK(restarted.filament_presets == slots);
 }
 
+TEST_CASE("Filament slots of a tool changer load with presets for the nozzles of their tools", "[Preset][Bundle]")
+{
+    PresetBundle bundle;
+    Preset&      printer = add_inmemory_preset(bundle.printers, "Test Printer");
+    printer.config.option<ConfigOptionFloats>("nozzle_diameter")->values           = {0.4, 0.4, 0.8, 0.8};
+    printer.config.option<ConfigOptionBool>("single_extruder_multi_material")->value = false;
+    AppConfig app_config;
+    for (const char* name : {"Filament A", "Filament B", "Filament B 0.8 nozzle"}) {
+        Preset& filament   = add_inmemory_preset(bundle.filaments, name);
+        filament.is_system = true;
+        app_config.set(AppConfig::SECTION_FILAMENTS, name, "true");
+    }
+    app_config.set("presets", PRESET_PRINTER_NAME, "Test Printer");
+    app_config.set_printer_setting("Test Printer", PRESET_FILAMENT_NAME, "Filament B");
+    // The 0.8 mm nozzle of the second tool was not saved with the printer.
+    app_config.set_printer_setting("Test Printer", "filament_01", "Filament B 0.8 nozzle");
+    app_config.set_printer_setting("Test Printer", "filament_02", "Filament B 0.8 nozzle");
+    // A preset for all nozzles is the choice of the user.
+    app_config.set_printer_setting("Test Printer", "filament_03", "Filament B");
+
+    bundle.load_selections(app_config);
+    CHECK(bundle.filament_presets == std::vector<std::string>{"Filament B", "Filament B", "Filament B 0.8 nozzle", "Filament B"});
+}
+
 TEST_CASE("A directory of user presets loads with each one resolved against its parent", "[Preset][Bundle]")
 {
     ScopedTemporaryDir   temp_dir;

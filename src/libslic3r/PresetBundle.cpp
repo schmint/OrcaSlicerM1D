@@ -4117,6 +4117,26 @@ static void load_mixed_filament_settings(DynamicPrintConfig &project_config, App
     }
 }
 
+// Orca: exchanges the filament presets made for another nozzle than the one of their tool. The printer loads without the
+// nozzles that were set but not saved, while the filament slots are remembered.
+static void match_filament_presets_to_nozzles(PresetBundle &bundle)
+{
+    const DynamicPrintConfig &printer = bundle.printers.get_edited_preset().config;
+    const auto               *nozzles = printer.option<ConfigOptionFloats>("nozzle_diameter");
+    if (nozzles == nullptr || nozzles->size() < 2 || bundle.is_bbl_vendor() || printer.opt_bool("single_extruder_multi_material"))
+        return;
+    for (size_t tool = 0; tool < std::min(nozzles->size(), bundle.filament_presets.size()); ++tool) {
+        std::string &name = bundle.filament_presets[tool];
+        // A preset without a diameter serves every nozzle.
+        if (bundle.filament_preset_for_nozzle(name, 0.) == name)
+            continue;
+        name = bundle.filament_preset_for_nozzle(name, nozzles->values[tool]);
+        // The first slot is the one selected for editing.
+        if (tool == 0)
+            bundle.filaments.select_preset_by_name(name, false);
+    }
+}
+
 void PresetBundle::update_selections(AppConfig &config)
 {
     std::string initial_printer_profile_name    = printers.get_selected_preset_name();
@@ -4207,6 +4227,8 @@ void PresetBundle::update_selections(AppConfig &config)
     // exist.
     this->update_compatible(PresetSelectCompatibleType::Always);
     this->update_multi_material_filament_presets();
+
+    match_filament_presets_to_nozzles(*this);
 
     std::string first_visible_filament_name;
     for (auto & fp : filament_presets) {
@@ -4387,6 +4409,8 @@ void PresetBundle::load_selections(AppConfig &config, const PresetPreferences& p
                 sla_materials.select_preset_by_name_strict(preferred_preset_name);
         }
     }
+
+    match_filament_presets_to_nozzles(*this);
 
     std::string first_visible_filament_name;
     for (auto & fp : filament_presets) {

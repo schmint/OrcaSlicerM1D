@@ -801,8 +801,8 @@ void GCodeProcessor::TimeProcessor::reset()
     machine_limits = MachineEnvelopeConfig();
     filament_load_times = 0.0f;
     filament_unload_times = 0.0f;
-    machine_tool_change_time = 0.0f;
-
+    tool_change_times = ToolChangeTimes();
+    mounted_tool = -1;
 
     for (size_t i = 0; i < static_cast<size_t>(PrintEstimatedStatistics::ETimeMode::Count); ++i) {
         machines[i].reset();
@@ -3270,7 +3270,7 @@ void GCodeProcessor::apply_config(const PrintConfig& config)
     // are considered to be active for the single extruder multi-material printers only.
     m_time_processor.filament_load_times = static_cast<float>(config.machine_load_filament_time.value);
     m_time_processor.filament_unload_times = static_cast<float>(config.machine_unload_filament_time.value);
-    m_time_processor.machine_tool_change_time = static_cast<float>(config.machine_tool_change_time.value);
+    m_time_processor.tool_change_times = ToolChangeTimes(config);
 
     for (size_t i = 0; i < static_cast<size_t>(PrintEstimatedStatistics::ETimeMode::Count); ++i) {
         float max_acceleration = get_option_value(m_time_processor.machine_limits.machine_max_acceleration_extruding, i);
@@ -3641,9 +3641,8 @@ void GCodeProcessor::apply_config(const DynamicPrintConfig& config)
     if (machine_unload_filament_time != nullptr)
         m_time_processor.filament_unload_times = static_cast<float>(machine_unload_filament_time->value);
 
-    const ConfigOptionFloat* machine_tool_change_time = config.option<ConfigOptionFloat>("machine_tool_change_time");
-    if (machine_tool_change_time != nullptr)
-        m_time_processor.machine_tool_change_time = static_cast<float>(machine_tool_change_time->value);
+    if (config.has("machine_tool_change_time"))
+        m_time_processor.tool_change_times = ToolChangeTimes(config);
 
     if (m_flavor == gcfMarlinLegacy || m_flavor == gcfMarlinFirmware || m_flavor == gcfKlipper) {
         const ConfigOptionFloats* machine_max_acceleration_x = config.option<ConfigOptionFloats>("machine_max_acceleration_x");
@@ -7553,6 +7552,7 @@ void GCodeProcessor::process_filament_change(int id, int nozzle_id)
     if (new_extruder_id != -1)
         m_filament_id[new_extruder_id] = static_cast<unsigned char>(new_filament_id);
     m_extruder_id = static_cast<unsigned char>(new_extruder_id);
+    m_time_processor.mounted_tool = m_time_processor.tool_change_times.mounted_after(new_extruder_id, m_time_processor.mounted_tool);
 
     // Record the resulting nozzle/extruder occupancy so the next change can classify itself.
     m_nozzle_status_recorder.set_nozzle_status(new_nozzle_id_in_extruder, new_filament_id, new_extruder_id);
@@ -7660,6 +7660,8 @@ void GCodeProcessor::process_filament_change(int id)
             tool_change_time_delta += tool_change_time;
         }
     }
+
+    m_time_processor.mounted_tool = m_time_processor.tool_change_times.mounted_after(next_extruder_id, m_time_processor.mounted_tool);
 
     if (filament_changes_delta > 0 || extruder_changes_delta > 0 || filament_load_time_delta > 0.0f || filament_unload_time_delta > 0.0f || tool_change_time_delta > 0.0f) {
         m_result.lock();
@@ -8251,8 +8253,7 @@ float GCodeProcessor::get_filament_unload_time(size_t extruder_id)
 
 float GCodeProcessor::get_extruder_change_time(size_t extruder_id)
 {
-    //TODO: all extruder has the same value ?
-    return m_time_processor.machine_tool_change_time;
+    return m_time_processor.tool_change_times.seconds(int(extruder_id), m_time_processor.mounted_tool);
 }
 
 //BBS

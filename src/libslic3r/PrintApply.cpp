@@ -1317,7 +1317,8 @@ void Print::append_configured_extruders(const ModelObject &model_object, size_t 
 // Orca: layer_height_by_nozzle gives the process layer height to the nozzle the profiles are made for, or to the
 // smallest nozzle of the print if that is even finer. An object printed by larger nozzles only takes the largest
 // multiple of it these nozzles can print, which keeps the layers of all objects lined up for the prime tower.
-// Height ranges have a layer height of their own, so their tools do not limit the layers of the rest of the object.
+// Height ranges have a layer height of their own, so their tools do not limit the layers of the rest of the object. They
+// only count as the smallest nozzle if it is not known which nozzle the profiles are made for.
 // Returns the layer height of each object that differs from the process.
 std::map<ObjectID, double> Print::layer_heights_by_nozzle(const Model &model, size_t num_extruders, std::vector<int> &variant_index, double profile_nozzle) const
 {
@@ -1336,7 +1337,7 @@ std::map<ObjectID, double> Print::layer_heights_by_nozzle(const Model &model, si
             this->append_configured_extruders(*model_object, num_extruders, variant_index, extruders, with_height_ranges);
             return expand_mixed_filaments(extruders, m_config.filament_is_mixed.values, m_config.filament_mixed_components.values);
         };
-        for (unsigned int extruder : configured_extruders(true))
+        for (unsigned int extruder : configured_extruders(profile_nozzle <= 0.))
             reference_nozzle = std::min(reference_nozzle, m_config.nozzle_diameter.get_at(extruder));
         if (std::vector<unsigned int> extruders = configured_extruders(false); ! extruders.empty())
             object_extruders.emplace_back(model_object, std::move(extruders));

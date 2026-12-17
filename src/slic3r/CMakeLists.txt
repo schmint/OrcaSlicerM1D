@@ -437,6 +437,8 @@ set(SLIC3R_GUI_SOURCES
     GUI/ObjectDataViewModel.cpp
     GUI/ObjectDataViewModel.hpp
     GUI/OG_CustomCtrl.cpp
+    GUI/NozzleAdvice.cpp
+    GUI/NozzleAdvice.hpp
     GUI/OG_CustomCtrl.hpp
     GUI/OpenGLManager.cpp
     GUI/OpenGLManager.hpp

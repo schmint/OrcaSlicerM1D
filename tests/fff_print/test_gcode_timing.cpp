@@ -390,6 +390,47 @@ TEST_CASE("Carried-forward tool-change delay reaches the total without polluting
     }
 }
 
+TEST_CASE("Only fetching a tool from the dock takes the tool change time on an IDEX tool changer", "[GCodeTiming][IMEX]")
+{
+    FullPrintConfig config = make_config(0., 0., 7.);
+    config.gcode_flavor.value = gcfKlipper;
+    config.nozzle_diameter.values = { 0.4, 0.4, 0.4 };
+    config.filament_diameter.values = { 1.75, 1.75, 1.75 };
+    config.filament_map.values = { 1, 2, 3 };
+    config.is_imex.value = true;
+    // The first carriage keeps tool 0, the second one exchanges tools 1 and 2.
+    config.imex_mode_names.values = { "primary", "copy 1", "copy 2" };
+    config.imex_mode_active_tools.values = { "0:P", "0:P,1:C", "0:P,2:C" };
+
+    auto change_time = [&config](const std::string& tools) {
+        std::string gcode = "M83\nG1 X10 Y10 Z0.2 F3000\n";
+        for (char tool : tools)
+            gcode += std::string("T") + tool + "\nG1 X20 E1\nG1 X10 E1\n";
+        GCodeProcessor proc;
+        run_processor(proc, config, gcode.c_str(), false);
+        const GCodeProcessorResult& result = proc.get_result();
+        CHECK(result.print_statistics.total_extruder_changes == int(tools.size()) - 1);
+        CHECK_THAT(sum_tool_change_time(result), WithinAbs(result.print_statistics.total_tool_change_time, 1e-3));
+        return result.print_statistics.total_tool_change_time;
+    };
+
+    SECTION("with a time for switching the carriages")
+    {
+        config.imex_carriage_switch_time.value = 2.;
+        // Tool 1 is fetched once and stays mounted while tool 0 prints.
+        CHECK_THAT(change_time("01010"), WithinAbs(7. + 3. * 2., 1e-3));
+        // Both tools of the second carriage are fetched every time.
+        CHECK_THAT(change_time("12121"), WithinAbs(4. * 7., 1e-3));
+        // The second carriage holds tool 2 while tool 0 prints, so tool 1 has to be fetched again.
+        CHECK_THAT(change_time("10201"), WithinAbs(2. + 7. + 2. + 7., 1e-3));
+    }
+    SECTION("without one")
+    {
+        config.imex_carriage_switch_time.value = 0.;
+        CHECK_THAT(change_time("01010"), WithinAbs(4. * 7., 1e-3));
+    }
+}
+
 TEST_CASE("Per-slot machine limits follow the active nozzle", "[GCodeTiming][MultiNozzle]")
 {
     // Single physical extruder carrying two nozzle variants: machine slot 0 (Standard) caps X/Y

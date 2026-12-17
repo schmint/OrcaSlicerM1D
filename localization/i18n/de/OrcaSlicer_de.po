@@ -11093,6 +11093,90 @@ msgstr "Automatisches Spülen nach Änderung von ..."
 msgid "Auto calculate flushing volumes when selected values changed"
 msgstr "Automatisches Berechnen der Spülvolumina bei Änderung der ausgewählten Werte"
 
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Nach dem Slicen andere Düsen vorschlagen"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Für Drucker, deren Werkzeuge eigene Düsen haben. Wenn aktiviert, prüft OrcaSlicer im Hintergrund, ob eine größere Düse Zeit sparen oder eine kleinere feine Details besser drucken würde, und zeigt einen Vorschlag an. Ohne Ihre Zustimmung wird nichts geändert."
+
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% min"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% h %2% min"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Düsen geprüft: Für diese Platte lohnt sich keine andere Düse."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Die Füllung mit einer %1%-mm-Düse (%2%) zu drucken spart etwa %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "Mit einer %1%-mm-Düse (%2%) und nur den feinen Details mit %3% mm sparen Sie etwa %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Mit einer %1%-mm-Düse (%2%) sparen Sie etwa %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Die Oberfläche wird gröber, mit Schichten von %1% mm."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Feine Details wie Schrift oder kleine Löcher gefunden, zum Beispiel zwischen %1% und %2% mm Höhe."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Eine %1%-mm-Düse (%2%) druckt sie sauberer und braucht etwa %3% länger."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Eine %1%-mm-Düse (%2%) druckt sie sauberer."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the name of a filament.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the filament %3% for it."
+msgstr "%1% braucht dafür eine %2%-mm-Düse und das Filament %3%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the name of a filament.
+#, boost-format
+msgid "%1% needs the filament %2% for it."
+msgstr "%1% braucht dafür das Filament %2%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "%1% braucht dafür eine %2%-mm-Düse."
+
 msgid "Auto arrange plate after cloning"
 msgstr "Druckplatte nach dem Klonen automatisch anordnen"
 
@@ -20513,6 +20597,14 @@ msgstr "Düsenabstand X"
 # AI Translated
 msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. Used to calculate the width of the collision exclusion strip at each X boundary."
 msgstr "Abstand (mm) von der Düse zur kollisionsseitigen Schlittenkante in X. Wird verwendet, um die Breite des Kollisions-Sperrstreifens an jeder X-Grenze zu berechnen."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Schlittenwechselzeit"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Zeit, um mit dem Werkzeug auf dem anderen Schlitten weiterzudrucken. Gilt für Drucker mit zwei unabhängigen Schlitten, von denen einer seine Werkzeuge wechselt. Die Werkzeugwechselzeit zählt dann nur noch für Werkzeuge, die aus dem Dock geholt werden müssen. Bei 0 gilt für jeden Wechsel die Werkzeugwechselzeit. Nur für Statistiken."
 
 # AI Translated
 msgid "Copy Clearance X"

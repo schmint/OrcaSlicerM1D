@@ -1836,6 +1836,7 @@ PRINT_CONFIG_CLASS_DEFINE(
     ((ConfigOptionFloat,               imex_nozzle_clearance_x))
     ((ConfigOptionFloat,               imex_nozzle_clearance_y))
     ((ConfigOptionFloat,               imex_copy_clearance_x))
+    ((ConfigOptionFloat,               imex_carriage_switch_time))
     ((ConfigOptionFloat,               imex_carriage_margin))
     ((ConfigOptionEnum<ImexToolLayout>, imex_tool_layout))
     ((ConfigOptionEnum<ImexVizTheme>,  imex_viz_theme))

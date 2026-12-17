@@ -391,6 +391,8 @@ set(lisbslic3r_sources
     Optimize/BruteforceOptimizer.hpp
     Optimize/NLoptOptimizer.hpp
     Optimize/Optimizer.hpp
+    NozzleAdvisor.cpp
+    NozzleAdvisor.hpp
     Orient.cpp
     Orient.hpp
     ParallelResolve.hpp

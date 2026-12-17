@@ -638,6 +638,7 @@
     "imex_nozzle_clearance_x": "42",
     "imex_nozzle_clearance_y": "0",
     "imex_copy_clearance_x": "2",
+    "imex_carriage_switch_time": "2",
     "imex_secondary_fan": "fan1",
     "imex_mode_names": [
         "primary",

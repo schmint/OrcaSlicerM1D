@@ -8431,6 +8431,7 @@ void GCode::append_full_config(const Print &print, std::string &str)
         "imex_nozzle_clearance_x"sv,
         "imex_nozzle_clearance_y"sv,
         "imex_copy_clearance_x"sv,
+        "imex_carriage_switch_time"sv,
         "imex_carriage_margin"sv,
         "imex_viz_theme"sv,
         "imex_mode_names"sv,
@@ -8452,7 +8453,11 @@ void GCode::append_full_config(const Print &print, std::string &str)
     });
     // Orca: firmware that scans this block for "bed_temperature" (Anycubic Kobra) shows the enum name as the bed temperature.
     const bool ban_bed_temperature_formula = !print.is_BBL_printer();
-    auto is_banned = [ban_bed_temperature_formula](const std::string &key) {
+    // The g-code viewer estimates the print time anew, which takes these keys if changing between the carriages has a time of its own.
+    const bool keep_tool_change_times = print.config().imex_carriage_switch_time.value > 0.;
+    auto is_banned = [ban_bed_temperature_formula, keep_tool_change_times](const std::string &key) {
+        if (keep_tool_change_times && (key == "imex_carriage_switch_time" || key == "imex_mode_names" || key == "imex_mode_active_tools"))
+            return false;
         if (ban_bed_temperature_formula && key == "bed_temperature_formula")
             return true;
         return banned_keys.find(key) != banned_keys.end();

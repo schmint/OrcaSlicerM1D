@@ -1920,6 +1920,14 @@ void NotificationManager::push_notification(NotificationType type,
     push_notification_data({ type, level, duration, text, hypertext, callback }, timestamp);
 }
 
+void NotificationManager::push_nozzle_advice_notification(const std::string& text, const std::string& hypertext, std::function<bool(wxEvtHandler*)> callback)
+{
+	auto notification = std::make_unique<PopNotification>(NotificationData{ NotificationType::NozzleAdvice, NotificationLevel::PrintInfoNotificationLevel, 0, text, hypertext, callback },
+	                                                      m_id_provider, m_evt_handler);
+	notification->set_Multiline(true);
+	push_notification_data(std::move(notification), 0);
+}
+
 void NotificationManager::push_delayed_notification(const NotificationType type, std::function<bool(void)> condition_callback, int64_t initial_delay, int64_t delay_interval)
 {
 	auto it = std::find_if(std::begin(basic_notifications), std::end(basic_notifications),

@@ -231,8 +231,33 @@ namespace Slic3r
         state.cv.wait(lock, [&state] { return state.active_dispatches == 0; });
     }
 
+    namespace detail {
+    inline bool& lifecycle_events_muted()
+    {
+        thread_local bool muted = false;
+        return muted;
+    }
+    } // namespace detail
+
+    // Fires no events from the current thread while it exists. For slicing a plate only to learn something about it,
+    // which a plugin must not mistake for a result of the user.
+    class ScopedLifecycleMute
+    {
+    public:
+        ScopedLifecycleMute() : m_previous(detail::lifecycle_events_muted()) { detail::lifecycle_events_muted() = true; }
+        ~ScopedLifecycleMute() { detail::lifecycle_events_muted() = m_previous; }
+
+        ScopedLifecycleMute(const ScopedLifecycleMute&)            = delete;
+        ScopedLifecycleMute& operator=(const ScopedLifecycleMute&) = delete;
+
+    private:
+        bool m_previous;
+    };
+
     inline void fire_lifecycle_event(LifecycleEvent event, const LifecycleEventContext& ctx)
     {
+        if (detail::lifecycle_events_muted())
+            return;
         detail::LifecycleHookState& state = detail::lifecycle_hook_state();
         LifecycleHookFn             fn;
         {

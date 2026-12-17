@@ -1,0 +1,49 @@
+#pragma once
+
+#include <cstddef>
+#include <memory>
+
+namespace Slic3r {
+
+class PresetBundle;
+struct GCodeProcessorResult;
+
+namespace GUI {
+
+class NotificationManager;
+class PartPlate;
+class Plater;
+
+// Whether every tool of the printer has a nozzle of its own, which the user can exchange. Filament slot n feeds tool n.
+bool has_tool_nozzles(PresetBundle &bundle);
+
+// Looks for a better use of the nozzles of a tool changer once a plate is sliced, see libslic3r/NozzleAdvisor.hpp.
+// Every proposal is sliced in the background to learn how long it would really take, and only those worth it are shown as
+// notifications. Nothing is changed unless the user accepts one.
+class NozzleAdvice
+{
+public:
+    NozzleAdvice(Plater *plater, NotificationManager &notifications);
+    ~NozzleAdvice();
+
+    // Examines the plate that was just sliced.
+    void start(PartPlate &plate, const GCodeProcessorResult &result);
+    // Stops the examination and takes the proposals back, because the plate they were made for has changed.
+    void reset();
+    // The same if another plate than this one was examined.
+    void reset_unless(int plate_index);
+
+private:
+    struct Run;
+
+    void next_trial();
+    void finish_trial();
+    void accept(size_t proposal);
+
+    Plater              *m_plater;
+    NotificationManager &m_notifications;
+    std::unique_ptr<Run> m_run;
+};
+
+} // namespace GUI
+} // namespace Slic3r

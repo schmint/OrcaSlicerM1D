@@ -10,6 +10,7 @@
 #include "libslic3r/GCodeReader.hpp"
 #include "libslic3r/Point.hpp"
 #include "libslic3r/ExtrusionEntity.hpp"
+#include "libslic3r/IMEXHelpers.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/CustomGCode.hpp"
 #include "libslic3r/MultiNozzleUtils.hpp"
@@ -952,7 +953,7 @@ inline constexpr float DEFAULT_FILAMENT_DENSITY = 1.245f;
             // Orca: the insert-line taxonomy + the ordered map of lines the pre-heat/pre-cool injector
             // splices into the finished g-code, keyed by output-line id. Orca keeps its single-pass
             // run_post_process (M73 / filament stats / ActualSpeedMove / Backtrace /
-            // machine_tool_change_time) intact and applies this map in a separate, gated ADDITIVE
+            // tool_change_times) intact and applies this map in a separate, gated ADDITIVE
             // second file-rewrite pass (run_second_pass_injection); with an empty map that pass is a
             // byte-for-byte identity rewrite. The map is populated by the PreCoolingInjector.
             enum InsertLineType
@@ -989,7 +990,8 @@ inline constexpr float DEFAULT_FILAMENT_DENSITY = 1.245f;
             float filament_load_times;
             float filament_unload_times;
             //Orca:  time for tool change
-            float machine_tool_change_time;
+            ToolChangeTimes tool_change_times;
+            int mounted_tool;
 
             std::array<TimeMachine, static_cast<size_t>(PrintEstimatedStatistics::ETimeMode::Count)> machines;
 

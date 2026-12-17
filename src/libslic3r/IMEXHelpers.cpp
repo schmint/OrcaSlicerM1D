@@ -382,6 +382,32 @@ bool imex_second_head_selectable(const std::vector<ImexPairMode>& pairs)
     });
 }
 
+ToolChangeTimes::ToolChangeTimes(const ConfigBase& cfg)
+{
+    if (const auto* change = cfg.option<ConfigOptionFloat>("machine_tool_change_time"))
+        m_change = float(change->value);
+    const auto* carriage_switch = cfg.option<ConfigOptionFloat>("imex_carriage_switch_time");
+    if (carriage_switch == nullptr || carriage_switch->value <= 0.)
+        return;
+    const std::vector<ImexPairMode> pairs = imex_pair_modes(cfg);
+    if (!imex_second_head_selectable(pairs))
+        return;
+    m_switch = float(carriage_switch->value);
+    for (const ImexPairMode& pair : pairs)
+        if (!is_exchanged(pair.secondary))
+            m_exchanged_tools.push_back(pair.secondary);
+}
+
+bool ToolChangeTimes::is_exchanged(int tool) const
+{
+    return std::find(m_exchanged_tools.begin(), m_exchanged_tools.end(), tool) != m_exchanged_tools.end();
+}
+
+float ToolChangeTimes::seconds(int tool, int mounted) const
+{
+    return m_exchanged_tools.empty() || (is_exchanged(tool) && tool != mounted) ? m_change : m_switch;
+}
+
 bool imex_ignores_feature_filaments(const ConfigBase& cfg, const std::string& mode)
 {
     if (mode.empty() || mode == kImexPrimaryMode || !imex_cfg_bool(cfg, "is_imex"))

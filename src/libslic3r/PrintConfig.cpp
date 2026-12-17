@@ -7130,6 +7130,16 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionFloat(0.0));
 
+    def = this->add("imex_carriage_switch_time", coFloat);
+    def->label = L("Carriage switch time");
+    def->tooltip = L("Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. "
+                     "The tool change time then only counts for tools that have to be fetched from the dock. "
+                     "Set it to 0 to use the tool change time for every change. For statistics only.");
+    def->sidetext = L_CONTEXT("s", "second");	// seconds, CIS languages need translation
+    def->min = 0;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloat(0.0));
+
     def = this->add("imex_nozzle_clearance_y", coFloat);
     def->label = L("Nozzle Clearance Y");
     def->tooltip = L("Distance (mm) from the nozzle to the collision-side carriage edge in Y. Used to calculate the width of the collision exclusion strip at each Y boundary.");

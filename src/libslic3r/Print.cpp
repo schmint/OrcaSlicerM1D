@@ -2773,23 +2773,6 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
                 }
             }
 
-            double initial_layer_print_height = m_config.initial_layer_print_height.value;
-            double first_layer_min_nozzle_diameter;
-            if (object->has_raft()) {
-                // if we have raft layers, only support material extruder is used on first layer
-                size_t first_layer_extruder = object->config().raft_layers == 1
-                    ? object->config().support_interface_filament-1
-                    : object->config().support_filament-1;
-                first_layer_min_nozzle_diameter = (first_layer_extruder == size_t(-1)) ?
-                    min_nozzle_diameter :
-                    m_config.nozzle_diameter.get_at(first_layer_extruder);
-            } else {
-                // if we don't have raft layers, any nozzle diameter is potentially used in first layer
-                first_layer_min_nozzle_diameter = min_nozzle_diameter;
-            }
-            if (initial_layer_print_height > first_layer_min_nozzle_diameter)
-                return {L("Layer height cannot exceed nozzle diameter."), object, "initial_layer_print_height"};
-
             // Orca: layers and lines are only bound by the nozzles printing them, which may differ between the objects and
             // between the height ranges of an object.
             struct LayeredRegions
@@ -2822,6 +2805,29 @@ StringObjectException Print::validate(std::vector<StringObjectException> *warnin
                     layered.regions.emplace_back(&region);
                 layered_regions.emplace_back(std::move(layered));
             }
+
+            double initial_layer_print_height = m_config.initial_layer_print_height.value;
+            double first_layer_min_nozzle_diameter;
+            if (object->has_raft()) {
+                // if we have raft layers, only support material extruder is used on first layer
+                size_t first_layer_extruder = object->config().raft_layers == 1
+                    ? object->config().support_interface_filament-1
+                    : object->config().support_filament-1;
+                first_layer_min_nozzle_diameter = (first_layer_extruder == size_t(-1)) ?
+                    min_nozzle_diameter :
+                    m_config.nozzle_diameter.get_at(first_layer_extruder);
+            } else {
+                // if we don't have raft layers, any nozzle diameter is potentially used in first layer
+                first_layer_min_nozzle_diameter = min_nozzle_diameter;
+                // Orca: unless a higher range uses it. The ranges fill the height of the object without gaps.
+                if (layered_regions.size() > 1 && ! object->has_support_material()) {
+                    first_layer_min_nozzle_diameter = std::numeric_limits<double>::max();
+                    for (unsigned int extruder_id : layered_regions.front().extruders)
+                        first_layer_min_nozzle_diameter = std::min(first_layer_min_nozzle_diameter, m_config.nozzle_diameter.get_at(extruder_id));
+                }
+            }
+            if (initial_layer_print_height > first_layer_min_nozzle_diameter)
+                return {L("Layer height cannot exceed nozzle diameter."), object, "initial_layer_print_height"};
 
             std::string err_msg;
             for (const LayeredRegions &layered : layered_regions) {

@@ -464,6 +464,29 @@ std::vector<ImexPairMode> imex_pair_modes(const ConfigBase& cfg);
 // Whether the modes let the user pick the second head, i.e. one kind of them comes with several.
 bool imex_second_head_selectable(const std::vector<ImexPairMode>& pairs);
 
+// How long changing tools takes. If one of two carriages exchanges its tools, continuing with the tool the other carriage
+// holds already is much faster than fetching one from the dock.
+class ToolChangeTimes
+{
+public:
+    ToolChangeTimes() = default;
+    explicit ToolChangeTimes(const ConfigBase& cfg);
+
+    // Whether both tools take turns on the same carriage.
+    bool  same_carriage(int tool, int other) const { return is_exchanged(tool) && is_exchanged(other); }
+    // Seconds for changing to `tool` while the exchanging carriage holds `mounted`, which is -1 if it holds none.
+    float seconds(int tool, int mounted) const;
+    // The tool the exchanging carriage holds after changing to `tool`.
+    int   mounted_after(int tool, int mounted) const { return is_exchanged(tool) ? tool : mounted; }
+
+private:
+    bool is_exchanged(int tool) const;
+
+    float            m_change { 0.f };
+    float            m_switch { 0.f };
+    std::vector<int> m_exchanged_tools; // physical heads, empty if every change takes the same time
+};
+
 // On such a printer the filaments assigned to features, such as infill printed by another tool, are meant for
 // printing with one tool after the other. `mode` leaves the second carriage no tool change, so it prints the features
 // with the filament of their object. True if that applies, and then imex_clear_feature_filaments() does it.

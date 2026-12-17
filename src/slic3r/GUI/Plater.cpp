@@ -248,6 +248,7 @@
 #include "RemovableDriveManager.hpp"
 #include "InstanceCheck.hpp"
 #include "NotificationManager.hpp"
+#include "NozzleAdvice.hpp"
 #include "PresetComboBoxes.hpp"
 #include "MsgDialog.hpp"
 #include "Widgets/MultiNozzleSync.hpp"           // NozzleOption, tryPopUpMultiNozzleDialog, setExtruderNozzleCount
@@ -382,15 +383,6 @@ static std::string get_diameter_string(float diameter)
         if (s.back() == '.') s += '0';        // Ensure "1." → "1.0"
     }
     return s;
-}
-
-// Tools of a multi-tool printer carry one nozzle each, so every one can have a diameter of its own. Behind a
-// single nozzle all extruders share its diameter, and Bambu's dual extruder printers keep their own controls.
-static bool has_tool_nozzles(PresetBundle &bundle)
-{
-    const DynamicPrintConfig &config   = bundle.printers.get_edited_preset().config;
-    const auto               *diameter = config.option<ConfigOptionFloats>("nozzle_diameter");
-    return diameter != nullptr && diameter->size() > 1 && !bundle.is_bbl_vendor() && !config.opt_bool("single_extruder_multi_material");
 }
 
 template <typename T, typename OptionType>
@@ -2131,9 +2123,8 @@ void Sidebar::priv::apply_tool_nozzle(size_t tool)
         const std::string current = bundle.filament_presets[tool];
         const std::string match   = bundle.filament_preset_for_nozzle(current, diameter);
         if (match != current) {
-            if (Preset *preset = bundle.filaments.find_preset(match, false, true))
-                preset->is_visible = true;
             bundle.set_filament_preset(tool, match);
+            bundle.install_slot_filaments(*wxGetApp().app_config);
             if (tool < combos_filament.size() && combos_filament[tool] != nullptr)
                 combos_filament[tool]->update();
             plater->sidebar().update_dynamic_filament_list();
@@ -2168,16 +2159,30 @@ void Sidebar::priv::update_nozzle_summary()
     double reference = string_to_double_decimal_point(printer.opt_string("printer_variant"));
     if (reference < EPSILON)
         reference = *std::max_element(nozzles.begin(), nozzles.end());
-    if (PartPlate *plate = plater->get_partplate_list().get_curr_plate())
+    // Height ranges have a layer height of their own.
+    std::map<double, double> heights_in_ranges;
+    if (PartPlate *plate = plater->get_partplate_list().get_curr_plate()) {
+        const std::vector<ModelObject *> objects = plate->get_objects_on_this_plate();
+        for (const ModelObject *object : objects)
+            for (const auto &[range, config] : object->layer_config_ranges)
+                if (config.has("layer_height") && config.has("extruder") && config.extruder() > 0 && size_t(config.extruder()) <= nozzles.size())
+                    heights_in_ranges[nozzles[config.extruder() - 1]] = config.opt_float("layer_height");
+        for (const ModelObject *object : objects)
+            for (const ModelVolume *volume : object->volumes)
+                if (const int extruder = volume->extruder_id(); extruder > 0 && size_t(extruder) <= nozzles.size())
+                    heights_in_ranges.erase(nozzles[extruder - 1]);
         for (int extruder : plate->get_extruders())
-            if (extruder > 0 && size_t(extruder) <= nozzles.size())
+            if (extruder > 0 && size_t(extruder) <= nozzles.size() && heights_in_ranges.count(nozzles[extruder - 1]) == 0)
                 reference = std::min(reference, nozzles[extruder - 1]);
+    }
 
     std::map<double, wxString> lines;
     for (size_t tool = 0; tool < nozzles.size(); ++tool) {
         const double nozzle = nozzles[tool];
         const double limit  = max_heights != nullptr && !max_heights->empty() ? max_heights->get_at(tool) : 0.;
-        const double height = layer_height * (process.opt_bool("layer_height_by_nozzle") ? nozzle_layer_multiple(nozzle, reference, layer_height, limit) : 1);
+        const auto   range  = heights_in_ranges.find(nozzle);
+        const double height = range != heights_in_ranges.end() ? range->second :
+                              layer_height * (process.opt_bool("layer_height_by_nozzle") ? nozzle_layer_multiple(nozzle, reference, layer_height, limit) : 1);
         const double width  = Flow::new_from_config_width(frExternalPerimeter, *process.option<ConfigOptionFloatOrPercent>("outer_wall_line_width"),
                                                           float(nozzle), float(height)).width();
         // TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
@@ -7717,6 +7722,8 @@ struct Plater::priv
     ProjectDirtyStateManager dirty_state;
 
     BackgroundSlicingProcess    background_process;
+    // Proposals for other nozzles, worked out after a plate is sliced.
+    std::unique_ptr<NozzleAdvice> nozzle_advice;
     bool suppressed_backround_processing_update { false };
 
     // TODO: A mechanism would be useful for blocking the plater interactions:
@@ -8309,6 +8316,7 @@ Plater::priv::priv(Plater *q, MainFrame *main_frame)
         }))
     , sidebar(new Sidebar(q))
     , notification_manager(std::make_unique<NotificationManager>(q))
+    , nozzle_advice(std::make_unique<NozzleAdvice>(q, *notification_manager))
     , m_worker{q, std::make_unique<NotificationProgressIndicator>(notification_manager.get()), "ui_worker"}
     , m_sla_import_dlg{new SLAImportDialog{q}}
     , m_job_prepare_state(Job::JobPrepareState::PREPARE_STATE_DEFAULT)
@@ -11905,6 +11913,7 @@ unsigned int Plater::priv::update_background_process(bool force_validation, bool
         view3D->get_canvas3d()->reset_sequential_print_clearance();
 
     if (invalidated == Print::APPLY_STATUS_INVALIDATED) {
+        nozzle_advice->reset();
         //BBS: update current plater's slicer result to invalid
         this->background_process.get_current_plate()->update_slice_result_valid_state(false);
 
@@ -13984,6 +13993,9 @@ void Plater::priv::on_process_completed(SlicingProcessCompletedEvent &evt)
         this->preview->reload_print(false);
         q->mark_plate_toolbar_image_dirty();
         q->SetDropTarget(new PlaterDropTarget(*main_frame, *q));
+        if (evt.success() && printer_technology == ptFFF && !q->only_gcode_mode() && !background_process.empty())
+            if (const GCodeProcessorResult *result = background_process.get_current_gcode_result())
+                nozzle_advice->start(*background_process.get_current_plate(), *result);
     }
     else
     {
@@ -23161,6 +23173,7 @@ int Plater::select_plate(int plate_index, bool need_slice)
     take_snapshot("select partplate!");
     ret = p->partplate_list.select_plate(plate_index);
     if (!ret) {
+        p->nozzle_advice->reset_unless(plate_index);
         if (is_view3D_shown())
             wxGetApp().plater()->canvas3D()->render();
     }
