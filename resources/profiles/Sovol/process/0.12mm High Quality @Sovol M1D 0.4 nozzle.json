@@ -29,8 +29,7 @@
     "seam_gap": "15%",
     "slowdown_for_curled_perimeters": "0",
     "prime_volume": "27",
-    "compatible_printers": [
-        "Sovol M1D 0.4 nozzle"
-    ],
+    "compatible_printers": [],
+    "compatible_printers_condition": "printer_model == \"Sovol M1D\" and (nozzle_diameter[0]==0.4 or nozzle_diameter[1]==0.4 or nozzle_diameter[2]==0.4 or nozzle_diameter[3]==0.4 or nozzle_diameter[4]==0.4 or nozzle_diameter[5]==0.4 or nozzle_diameter[6]==0.4)",
     "enable_tower_interface_features": "0"
 }

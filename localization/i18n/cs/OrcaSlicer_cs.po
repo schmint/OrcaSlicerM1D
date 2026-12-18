@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -9263,6 +9263,88 @@ msgstr "Překrytí cest G-code"
 msgid "Click for more."
 msgstr "Klikněte pro více informací."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% min"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% h %2% min"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Kontrola trysek: pro tuto desku se žádná jiná tryska nevyplatí."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Tisk výplně tryskou %1% mm (%2%) ušetří asi %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "Tisk tryskou %1% mm (%2%) a jen jemných detailů tryskou %3% mm ušetří asi %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Tisk tryskou %1% mm (%2%) ušetří asi %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Povrch bude hrubší, s vrstvami %1% mm."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Nalezeny jemné detaily, například text nebo malé otvory, třeba ve výšce mezi %1% a %2% mm."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Tryska %1% mm (%2%) je vytiskne čistěji a potrvá to asi o %3% déle."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Tryska %1% mm (%2%) je vytiskne čistěji."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "%1% k tomu potřebuje trysku %2% mm a stejný filament jako %3%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "%1% k tomu potřebuje stejný filament jako %2%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "%1% k tomu potřebuje trysku %2% mm."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "Procesní předvolba se změní na „%1%“."
+
 msgid "Cut connectors"
 msgstr "Řezací spoje"
 
@@ -9824,6 +9906,76 @@ msgstr "AMS (1 slot)"
 msgid "Not installed"
 msgstr "Nenainstalováno"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Klikněte pro změnu trysky v nastavení tiskárny"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Režim tisku"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normální"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopie"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Zrcadlo"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Hlavy tisknou jedna po druhé, každá s vlastním filamentem a tryskou."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Dvě hlavy tisknou stejný díl současně."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Dvě hlavy tisknou díl a jeho zrcadlový obraz současně."
+
+# AI Translated
+msgid "Second head"
+msgstr "Druhá hlava"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "Tryska %1% mm: vrstvy %2% mm, čáry %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(příliš silná, nejvýše %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopie a zrcadlo vyžadují druhou hlavu se stejnou tryskou jako T%1% (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Druhá hlava současně tiskne zrcadlový obraz."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Druhá hlava současně tiskne kopii."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Filamenty nastavené pro typy čar, jako je výplň, zde neplatí."
+
 msgid "Configuration incompatible"
 msgstr "Konfigurace není kompatibilní"
 
@@ -10223,6 +10375,20 @@ msgstr "Nelze slicovat: objekt zasahuje do oblasti vyhrazené pro paralelní tis
 # Needs human review: Prime tower: the glossary cell is unsettled (Základní věž / Věž na očištění trysky); the catalog label uses Základní věž, but many sentences use čisticí věž.
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Nelze slicovat: základní věž zasahuje do oblasti vyhrazené pro paralelní tisk IDEX/IQEX (sekundární zóna nebo bezpečnostní pás vozíku uvnitř primární zóny)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Přepnuto na procesní předvolbu „%1%“ pro používanou trysku %2% mm."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "Procesní předvolba „%1%“ je určena pro používanou trysku %2% mm."
+
+# AI Translated
+msgid "Switch"
+msgstr "Přepnout"
 
 msgid "Another export job is running."
 msgstr "Probíhá jiný exportní úkol."
@@ -10808,10 +10974,11 @@ msgstr "Trojúhelníky: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Pro opravu mesh použijte „Opravit model“."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Deska %1%: filament %2% (%3%) má na %4% teplotu podložky 0. Předvolby filamentu používají 0 pro podložky, které se k filamentu nehodí; pokud jste to nenastavili záměrně, zvolte jinou podložku."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11273,6 +11440,14 @@ msgstr "Pokud je povoleno, OrcaSlicer automaticky znovu provede slicování při
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Zpoždění v sekundách před spuštěním automatického slicování, umožňující seskupení více úprav. Hodnota 0 spustí slicování okamžitě."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Navrhnout po slicování jiné trysky"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Pro tiskárny, jejichž nástroje mají vlastní trysky. Je-li zapnuto, OrcaSlicer na pozadí zkontroluje, zda by větší tryska ušetřila čas nebo menší lépe vytiskla jemné detaily, a zobrazí návrh. Bez vašeho souhlasu se nic nezmění."
 
 msgid "Remove mixed temperature restriction"
 msgstr "Odstranit omezení smíšených teplot"
@@ -12824,10 +12999,6 @@ msgstr "Některé filamenty se mohou během tisku přepínat mezi extrudery. Ru�
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "V tomto souboru je filament náchylný ke stringingu. Pro nejlepší kvalitu tisku doporučujeme přepnout detekci shlukování trysky do automatického režimu."
-
-# AI Translated
-msgid "Switch"
-msgstr "Přepnout"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15356,6 +15527,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "G-code při změně role extruze (filament)"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Límec, okraj nebo podpora zasahuje do oblasti vyhrazené pro paralelní tisk IDEX/IQEX, kde by se tiskové hlavy mohly srazit. Posuňte objekty dál od této oblasti."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15808,6 +15983,12 @@ msgstr "Poměr průtoku filamentu %1% musí být větší než 0."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Míchané filamenty nejsou v paralelních režimech IDEX/IQEX podporovány. Přepněte tuto desku do režimu Primární."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "Režim IDEX/IQEX „%1%“ tiskne stejné dráhy nástroje s T%2% (tryska %3% mm) a T%4% (tryska %5% mm). Obě potřebují stejný průměr trysky."
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -18805,6 +18986,22 @@ msgstr "Neprovádět vyplnění mezer, pokud je délka menší než zadaný prá
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Rychlost výplně mezer. Mezery mají obvykle nepravidelnou šířku čáry a měly by být tištěny pomaleji."
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Přizpůsobit výšku vrstvy trysce"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Tiskne každý objekt s vrstvami, které odpovídají jeho tryskám. Výška vrstvy platí pro trysku, pro kterou je procesní předvolba určena. Objekty tištěné menší tryskou použijí její zlomek a objekty tištěné jen většími tryskami největší násobek vrstev nejmenší trysky, který jim vyhovuje, aby všechny objekty mohly sdílet základní věž. Výplň tištěná větší tryskou než vnější stěna se spojuje přes několik vrstev. Objekty a výškové rozsahy s vlastní výškou vrstvy zůstanou beze změny."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Určeno pro trysku"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Průměr trysky, pro který je tato procesní předvolba určena. Pokud se výška vrstvy přizpůsobuje trysce, platí pro tuto trysku a ostatní trysky tisknou její násobek nebo zlomek. 0 znamená trysku varianty tiskárny."
+
 msgid "Precise Z height"
 msgstr "Přesná výška Z"
 
@@ -20785,6 +20982,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Vzdálenost (mm) od trysky k okraji vozíku na straně kolize v ose X. Slouží k výpočtu šířky pásu vyloučeného kvůli kolizím na každé hranici v ose X."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Odstup kopie X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Šířka (mm) pruhu ponechaného volného na hranici X primární zóny v režimech kopie. Vozíky při kopírování udržují odstup, takže většina tiskáren žádný nepotřebuje."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Čas přepnutí vozíku"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Čas potřebný k pokračování s nástrojem na druhém vozíku u tiskáren se dvěma nezávislými vozíky, z nichž jeden vyměňuje své nástroje. Čas výměny nástroje se pak počítá jen pro nástroje, které je nutné vyzvednout z doku. Nastavte 0, chcete-li čas výměny nástroje použít pro každou výměnu. Pouze pro statistiky."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Odstup trysky Y"
 
@@ -20859,6 +21072,14 @@ msgstr "G-code režimů IDEX/IQEX"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "G-code nebo volání makra, které se pro každý režim vloží na začátek tisku."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Ventilátor sekundárního vozíku"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Název ventilátoru Klipper, který chladí díly sekundárního vozíku. V paralelním režimu sleduje každou rychlost nastavenou pro ventilátor chlazení části. Ponechte prázdné, pokud firmware ovládá oba ventilátory."
 
 msgid "Manual Filament Change"
 msgstr "Manuální výměna filamentu"
@@ -22646,6 +22867,22 @@ msgstr "G-code aktivního režimu IDEX/IQEX"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Nezpracovaná šablona G-code režimu pro aktivní paralelní režim tisku IDEX/IQEX po vyhodnocení zástupných symbolů. Globální proměnné definované zde se přenášejí do machine_start_gcode."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Druh aktivního režimu IDEX/IQEX"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Co dělá aktivní režim IDEX/IQEX: 'primary', 'copy', 'mirror' nebo 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Sekundární nástroj IDEX/IQEX"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Index (začíná od nuly) prvního nástroje, který tiskne paralelně s primárním nástrojem aktivního režimu IDEX/IQEX, nebo -1, pokud žádný není."
 
 msgid "Volume per extruder"
 msgstr "Objem na extruder"
@@ -39281,13 +39518,3 @@ msgid ""
 msgstr ""
 "Zamezte kroucení\n"
 "Víte, že při tisku materiálů náchylných ke kroucení, jako je ABS, může vhodné zvýšení teploty vyhřívané desky snížit pravděpodobnost kroucení?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Pro úpravu tloušťky spodního pláště vypněte režim spirálové vázy a nastavte počet vrstev spodního pláště na hodnotu větší než nula."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Zobrazit pouze názvy tiskáren se změnami v předvolbách tiskárny, filamentu a procesu."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Zobrazí se pouze názvy tiskáren s uživatelskými předvolbami tiskárny, každá vybraná předvolba bude exportována jako zip archiv."

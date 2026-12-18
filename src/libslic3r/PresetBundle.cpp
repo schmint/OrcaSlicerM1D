@@ -5583,6 +5583,39 @@ std::string PresetBundle::filament_preset_for_nozzle(const std::string &name, do
     return current_diameter > 0. && !generic.empty() ? generic : name;
 }
 
+std::string PresetBundle::print_preset_for_nozzle(double nozzle_diameter) const
+{
+    const auto profile_nozzle = [](const Preset &preset) {
+        const auto *nozzle = preset.config.option<ConfigOptionFloat>("profile_nozzle_diameter");
+        return nozzle != nullptr ? nozzle->value : 0.;
+    };
+    const Preset &current        = prints.get_edited_preset();
+    const double  current_nozzle = profile_nozzle(current);
+    if (current_nozzle <= 0. || std::abs(current_nozzle - nozzle_diameter) < EPSILON)
+        return {};
+    const double target = current.config.opt_float("layer_height") * nozzle_diameter / current_nozzle;
+    // "0.20mm Standard @Printer" is of the kind "Standard".
+    const auto kind = [](const std::string &name) {
+        static const std::regex pattern(R"(^\s*[\d.]+\s*mm\s+(.*?)\s*@)");
+        std::smatch match;
+        return std::regex_search(name, match, pattern) ? match[1].str() : std::string();
+    };
+    const std::string current_kind = kind(current.name);
+
+    const PresetWithVendorProfile printer = printers.get_edited_preset_with_vendor_profile();
+    const Preset *best = nullptr;
+    for (const Preset &preset : prints) {
+        if (!preset.is_system || !preset.is_visible || preset.is_default || std::abs(profile_nozzle(preset) - nozzle_diameter) > EPSILON ||
+            !is_compatible_with_printer(prints.get_preset_with_vendor_profile(preset), printer))
+            continue;
+        const auto distance = [target](const Preset &p) { return std::abs(p.config.opt_float("layer_height") - target); };
+        if (best == nullptr || distance(preset) < distance(*best) - EPSILON ||
+            (distance(preset) < distance(*best) + EPSILON && kind(preset.name) == current_kind && kind(best->name) != current_kind))
+            best = &preset;
+    }
+    return best != nullptr ? best->name : std::string();
+}
+
 Preset *PresetBundle::get_similar_printer_preset(std::string printer_model, std::string printer_variant)
 {
     if (printer_model.empty())

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -9057,6 +9057,88 @@ msgstr "G-code yolu çakışması"
 msgid "Click for more."
 msgstr "Daha fazlası için tıklayın."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% dk"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% sa %2% dk"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Nozul kontrolü: bu plaka için başka hiçbir nozul daha avantajlı değil."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Dolguyu %1% mm nozulla (%2%) basmak yaklaşık %3% tasarruf sağlar."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "%1% mm nozulla (%2%) ve yalnızca ince ayrıntıları %3% mm ile basmak yaklaşık %4% tasarruf sağlar."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "%1% mm nozulla (%2%) basmak yaklaşık %3% tasarruf sağlar."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Yüzey, %1% mm katmanlarla daha kaba olur."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Yazı veya küçük delikler gibi ince ayrıntılar bulundu, örneğin %1% ile %2% mm yükseklik arasında."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "%1% mm nozul (%2%) bunları daha temiz basar ve yaklaşık %3% daha uzun sürer."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "%1% mm nozul (%2%) bunları daha temiz basar."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Bunun için %1% takımına %2% mm nozul ve %3% ile aynı filament gerekir."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Bunun için %1% takımına %2% ile aynı filament gerekir."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Bunun için %1% takımına %2% mm nozul gerekir."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "İşlem ön ayarı “%1%” olarak değişir."
+
 msgid "Cut connectors"
 msgstr "Konektörleri kes"
 
@@ -9615,6 +9697,76 @@ msgstr "AMS(1 yuva)"
 msgid "Not installed"
 msgstr "Kurulu değil"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Yazıcı ayarlarında nozulu değiştirmek için tıklayın"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Baskı modu"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normal"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopya"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Ayna"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Kafalar sırayla basar, her biri kendi filamenti ve nozuluyla."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "İki kafa aynı parçayı aynı anda basar."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "İki kafa parçayı ve ayna görüntüsünü aynı anda basar."
+
+# AI Translated
+msgid "Second head"
+msgstr "İkinci kafa"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "%1% mm nozul: katmanlar %2% mm, çizgiler %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(çok kalın, en fazla %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopya ve ayna için T%1% ile aynı nozula sahip ikinci bir kafa gerekir (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "İkinci kafa aynı anda bir ayna görüntüsü basar."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "İkinci kafa aynı anda bir kopya basar."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Dolgu gibi çizgi tipleri için ayarlanan filamentler burada geçerli değildir."
+
 msgid "Configuration incompatible"
 msgstr "Yapılandırma uyumsuz"
 
@@ -10012,6 +10164,20 @@ msgstr "Dilimlenemiyor: bir nesne, IDEX/IQEX paralel baskısı için ayrılmış
 # Needs human review: Prime tower glossary cell is unsettled (Prime Kulesi / Silme kulesi); used Prime Kulesi as the setting label does.
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Dilimlenemiyor: Prime Kulesi, IDEX/IQEX paralel baskısı için ayrılmış bir alanla çakışıyor (ikincil bir bölge veya birincil bölge içindeki bir taşıyıcı boşluk şeridi)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Kullanılan %2% mm nozul için “%1%” işlem ön ayarına geçildi."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "“%1%” işlem ön ayarı kullanılan %2% mm nozul için hazırlanmıştır."
+
+# AI Translated
+msgid "Switch"
+msgstr "Anahtar"
 
 msgid "Another export job is running."
 msgstr "Başka bir ihracat işi yürütülüyor."
@@ -10597,10 +10763,11 @@ msgstr "Üçgenler: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Mesh'i onarmak için \"Modeli Onar\" özelliğini kullanın."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Plaka %1%: %2% numaralı filamentin (%3%) %4% üzerinde yatak sıcaklığı 0. Filament ön ayarları, filamente uymayan yataklar için 0 kullanır; bunu bilerek ayarlamadıysanız başka bir yatak seçin."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11062,6 +11229,14 @@ msgstr "Etkinleştirilirse, dilimleme ile ilgili ayarlar değiştiğinde OrcaSli
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Otomatik dilimleme başlamadan önceki saniye cinsinden gecikme, birden fazla düzenlemenin gruplandırılmasına olanak tanır. Hemen dilimlemek için 0'ı kullanın."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Dilimlemeden sonra başka nozullar öner"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Takımlarının kendi nozulları olan yazıcılar için. Etkinleştirilirse OrcaSlicer, daha büyük bir nozulun zaman kazandırıp kazandırmayacağını veya daha küçük bir nozulun ince ayrıntıları daha iyi basıp basmayacağını arka planda kontrol eder ve bir öneri gösterir. İzniniz olmadan hiçbir şey değiştirilmez."
 
 msgid "Remove mixed temperature restriction"
 msgstr "Karışık sıcaklık sınırlamasını kaldırın"
@@ -12611,10 +12786,6 @@ msgstr "Bazı filamentler yazdırma sırasında ekstruderler arasında geçiş y
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "Bu dosyada ip çekmeye eğilimli filament var. En iyi baskı kalitesi için nozul topaklanma algılamasını Otomatik moda almanızı öneririz."
-
-# AI Translated
-msgid "Switch"
-msgstr "Anahtar"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15034,6 +15205,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "Filament ekstrüzyon rolü değişim G-code'u"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Bir kenar, etek veya destek, IDEX/IQEX paralel baskı için ayrılmış ve baskı kafalarının çarpışabileceği bir alana uzanıyor. Nesneleri o alandan daha uzağa taşıyın."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15497,6 +15672,12 @@ msgstr "%1% numaralı filamentin akış oranı 0'dan büyük olmalıdır."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Karışık filamentler IDEX/IQEX paralel modlarında desteklenmez. Bu plakayı Birincil moda geçirin."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "“%1%” IDEX/IQEX modu aynı takımyollarını T%2% (%3% mm nozul) ve T%4% (%5% mm nozul) ile basar. İkisinin de aynı nozul çapına ihtiyacı vardır."
 
 # AI Translated
 # Needs human review: 'Tool' is rendered 'araç'; the glossary row Tool (printer) is unsettled (Takım / Araç).
@@ -18510,6 +18691,22 @@ msgstr "Belirtilen eşikten (mm cinsinden) daha küçük bir uzunluğa sahip bo�
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Boşluk doldurma hızı. Boşluk genellikle düzensiz çizgi genişliğine sahiptir ve daha yavaş yazdırılmalıdır."
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Katman yüksekliğini nozula uydur"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Her nesneyi nozullarına uyan katmanlarla basar. Katman yüksekliği, işlem ön ayarının hazırlandığı nozul için geçerlidir. Daha küçük bir nozulun bastığı nesneler bunun bir kesrini, yalnızca daha büyük nozulların bastığı nesneler ise en küçük nozulun katmanlarının kendilerine uyan en büyük katını kullanır; böylece tüm nesneler bir prime kulesini paylaşabilir. Dış duvardan daha büyük bir nozulun bastığı dolgu birkaç katman boyunca birleştirilir. Kendi katman yüksekliği olan nesneler ve yükseklik aralıkları değiştirilmez."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Hazırlandığı nozul"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Bu işlem ön ayarının hazırlandığı nozul çapı. Katman yüksekliği nozula uydurulursa bu nozul için geçerlidir ve diğer nozullar bunun bir katını veya kesrini basar. 0, yazıcı varyantının nozulu anlamına gelir."
+
 msgid "Precise Z height"
 msgstr "Hassas z yüksekliği"
 
@@ -20509,6 +20706,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "X yönünde nozul ile taşıyıcının çarpışma tarafındaki kenarı arasındaki mesafe (mm). Her X sınırındaki çarpışma dışlama şeridinin genişliğini hesaplamak için kullanılır."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Kopya Mesafesi X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Kopya modlarında birincil bölgenin X sınırında boş bırakılan şeridin genişliği (mm). Taşıyıcılar kopyalarken mesafelerini korur, bu yüzden çoğu yazıcının buna ihtiyacı yoktur."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Taşıyıcı değiştirme süresi"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Diğer taşıyıcıdaki takımla devam etmek için gereken süre; biri takımlarını değiştiren iki bağımsız taşıyıcılı yazıcılar içindir. Takım değişimi süresi bu durumda yalnızca istasyondan alınması gereken takımlar için sayılır. Her değişimde takım değişimi süresini kullanmak için 0 girin. Yalnızca istatistikler içindir."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Nozul Boşluğu Y"
 
@@ -20585,6 +20798,14 @@ msgstr "IDEX/IQEX Modu G-code'ları"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "Her mod için baskı başlangıcında eklenecek G-code veya makro çağrısı."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "İkincil Taşıyıcı Fanı"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "İkincil taşıyıcının parçalarını soğutan Klipper fanının adı. Paralel modda, parça soğutma fanı için ayarlanan her hızı izler. Ürün yazılımı her iki fanı da kontrol ediyorsa boş bırakın."
 
 msgid "Manual Filament Change"
 msgstr "Manuel filament değişimi"
@@ -22387,6 +22608,22 @@ msgstr "IDEX/IQEX etkin mod G-code'u"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Etkin IDEX/IQEX paralel baskı modunun ham mod G-code şablonu (yer tutucular değerlendirildikten sonra). Burada tanımlanan genel değişkenler machine_start_gcode içine aktarılır."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Etkin IDEX/IQEX modunun türü"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Etkin IDEX/IQEX modunun ne yaptığı: 'primary', 'copy', 'mirror' veya 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "İkincil IDEX/IQEX takımı"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Etkin IDEX/IQEX modunun birincil takımıyla paralel basan ilk takımın sıfır tabanlı indeksi; böyle bir takım yoksa -1."
 
 msgid "Volume per extruder"
 msgstr "Ekstruder başına hacim"
@@ -38904,12 +39141,3 @@ msgid ""
 msgstr ""
 "Eğilmeyi önleyin\n"
 "ABS gibi bükülmeye yatkın malzemelere baskı yaparken, ısıtma yatağı sıcaklığının uygun şekilde arttırılmasının bükülme olasılığını azaltabileceğini biliyor muydunuz?"
-
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Alt katman kalınlığını düzenlemek için spiral vazo modunu kapatın ve alt katmanları sıfırın üzerine ayarlayın."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Yazıcı adlarını yalnızca yazıcı, filament ve işlem ön ayarlarında yapılan değişikliklerle görüntüleyin."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Yalnızca kullanıcı yazıcı ön ayarlarına sahip yazıcı adları görüntülenecek ve seçtiğiniz her ön ayar zip olarak dışa aktarılacaktır."

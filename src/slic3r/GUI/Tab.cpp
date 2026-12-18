@@ -3044,6 +3044,7 @@ void TabPrint::build()
         optgroup->append_single_option_line("layer_height","quality_settings_layer_height");
         optgroup->append_single_option_line("initial_layer_print_height","quality_settings_layer_height");
         optgroup->append_single_option_line("layer_height_by_nozzle");
+        optgroup->append_single_option_line("profile_nozzle_diameter");
         optgroup->append_single_option_line("enable_mixed_color_sublayer");
 
         optgroup = page->new_optgroup(L("Line width"), L"param_line_width");

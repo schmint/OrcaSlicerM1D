@@ -4437,13 +4437,23 @@ void PrintConfigDef::init_fff_params()
     def          = this->add("layer_height_by_nozzle", coBool);
     def->label   = L("Match layer height to nozzle");
     def->category = L("Quality");
-    def->tooltip = L("Prints an object with thicker layers when all nozzles printing it are larger than the one the profile is made for. "
-                     "The layer height then applies to that nozzle, or to an even smaller one in use, and the objects of larger nozzles use the largest multiple of it that "
-                     "suits their nozzles, so that all objects can share a prime tower. "
+    def->tooltip = L("Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. "
+                     "Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the "
+                     "smallest nozzle's layers that suits them, so that all objects can share a prime tower. "
                      "Infill printed by a larger nozzle than the outer wall is combined over several layers. "
                      "Objects and height ranges with a layer height of their own are left unchanged.");
     def->mode    = comSimple;
     def->set_default_value(new ConfigOptionBool(false));
+
+    def          = this->add("profile_nozzle_diameter", coFloat);
+    def->label   = L("Made for nozzle");
+    def->category = L("Quality");
+    def->tooltip = L("The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, "
+                     "and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant.");
+    def->sidetext = L("mm");
+    def->min     = 0;
+    def->mode    = comAdvanced;
+    def->set_default_value(new ConfigOptionFloat(0.));
 
     def          = this->add("precise_z_height", coBool);
     def->label   = L("Precise Z height");

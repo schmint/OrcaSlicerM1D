@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -8994,6 +8994,88 @@ msgstr "G-code ibilbideen gainjartzea"
 msgid "Click for more."
 msgstr "Egin klik gehiago ikusteko."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% min"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% h %2% min"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Piten egiaztapena: beste pitarik ez da komeni plaka honetarako."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Betegarria %1% mm-ko pita batekin (%2%) inprimatzeak %3% inguru aurrezten ditu."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "%1% mm-ko pita batekin (%2%) eta xehetasun finak soilik %3% mm-rekin inprimatzeak %4% inguru aurrezten ditu."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "%1% mm-ko pita batekin (%2%) inprimatzeak %3% inguru aurrezten ditu."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Gainazala zakarragoa geratzen da, %1% mm-ko geruzekin."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Xehetasun finak aurkitu dira, hala nola testua edo zulo txikiak, adibidez %1% eta %2% mm-ko altueraren artean."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "%1% mm-ko pita batek (%2%) garbiago inprimatzen ditu eta %3% inguru gehiago behar ditu."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "%1% mm-ko pita batek (%2%) garbiago inprimatzen ditu."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Horretarako, %1%(e)k %2% mm-ko pita bat eta %3%(e)k duen filamentu bera behar ditu."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Horretarako, %1%(e)k %2%(e)k duen filamentu bera behar du."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Horretarako, %1%(e)k %2% mm-ko pita bat behar du."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "Prozesuaren aurrezarpena «%1%» bihurtzen da."
+
 msgid "Cut connectors"
 msgstr "Ebaki konektoreak"
 
@@ -9550,6 +9632,76 @@ msgstr "AMS (zirrikitu 1)"
 msgid "Not installed"
 msgstr "Instalatu gabe"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Egin klik pita inprimagailuaren ezarpenetan aldatzeko"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Inprimatze modua"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normala"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopia"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Ispilua"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Buruek bata bestearen atzetik inprimatzen dute, bakoitzak bere filamentuarekin eta pitarekin."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Bi buruk pieza bera inprimatzen dute aldi berean."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Bi buruk pieza eta haren ispilu-irudia inprimatzen dituzte aldi berean."
+
+# AI Translated
+msgid "Second head"
+msgstr "Bigarren burua"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "%1% mm-ko pita: %2% mm-ko geruzak, %3% mm-ko lerroak"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(lodiegia, gehienez %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopiak eta ispiluak T%1%(e)k duen pita bera duen bigarren buru bat behar dute (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Bigarren buruak ispilu-irudi bat inprimatzen du aldi berean."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Bigarren buruak kopia bat inprimatzen du aldi berean."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Betegarria bezalako lerro-motetarako ezarritako filamentuak ez dira hemen aplikatzen."
+
 msgid "Configuration incompatible"
 msgstr "Konfigurazio bateraezina"
 
@@ -9938,6 +10090,19 @@ msgstr "Ezin da xerratu: objektu bat IDEX/IQEX inprimatze paraleloarentzat gorde
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Ezin da xerratu: purgatze-dorrea IDEX/IQEX inprimatze paraleloarentzat gordetako gune batekin gainjartzen da (bigarren mailako eremu bat, edo eremu nagusiaren barruko orgaren tarte-banda bat)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "«%1%» prozesuaren aurrezarpenera aldatu da erabiltzen ari den %2% mm-ko pitarako."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "«%1%» prozesuaren aurrezarpena erabiltzen ari den %2% mm-ko pitarako egina dago."
+
+msgid "Switch"
+msgstr "Aldatu"
 
 msgid "Another export job is running."
 msgstr "Beste esportazio-lan bat martxan dago."
@@ -10506,10 +10671,11 @@ msgstr "Triangeluak: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Erabili \"Konpondu modeloa\" sarea konpontzeko."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "%1%. plaka: %2%. filamentuak (%3%) 0 ohe-tenperatura du %4% gainean. Filamentuen aurrezarpenek 0 erabiltzen dute filamentuari egokitzen ez zaizkion oheetarako; nahita ezarri ez baduzu, aukeratu beste ohe bat."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -10962,6 +11128,14 @@ msgstr "Gaituta badago, OrcaSlicer-ek automatikoki berriro xerratuko du xerratze
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Xerratze automatikoa hasi aurreko atzerapena segundotan, hainbat aldaketa multzokatzeko. Erabili 0 berehala xerratzeko."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Iradoki beste pita batzuk xerratu ondoren"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Tresnek beren pita dituzten inprimagailuetarako. Gaituta badago, OrcaSlicer-ek atzeko planoan egiaztatzen du pita handiago batek denbora aurreztuko lukeen edo txikiago batek xehetasun finak hobeto inprimatuko lituzkeen, eta iradokizun bat erakusten du. Ez da ezer aldatzen zure baimenik gabe."
 
 msgid "Remove mixed temperature restriction"
 msgstr "Kendu tenperatura nahasien murrizketa"
@@ -12447,9 +12621,6 @@ msgstr "Filamentu batzuk estrusoreen artean alda daitezke inprimatzen ari den bi
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "Fitxategi honetan harilkatzeko joera duen filamentua dago. Inprimatze-kalitate onena lortzeko, pitako material-metaketaren detekzioa Auto modura aldatzea gomendatzen dugu."
-
-msgid "Switch"
-msgstr "Aldatu"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -14894,6 +15065,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "Filamentua aldatzeko estrusio-funtzioaren G-codea"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Itsaspen ertz bat, gona bat edo euskarri bat IDEX/IQEX inprimatze paralelorako gordetako eremu batean sartzen da, non inprimatze-buruek talka egin dezaketen. Urrundu objektuak eremu horretatik."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15336,6 +15511,12 @@ msgstr "%1% filamentuaren fluxu-ratioak 0 baino handiagoa izan behar du."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Filamentu nahasiak ez dira onartzen IDEX/IQEX modu paraleloetan. Aldatu plaka hau Nagusia (Primary) modura."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "«%1%» IDEX/IQEX moduak inprimatze-ibilbide berak inprimatzen ditu T%2%(r)ekin (%3% mm-ko pita) eta T%4%(r)ekin (%5% mm-ko pita). Biek pita-diametro bera behar dute."
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -18284,6 +18465,22 @@ msgstr "Ez inprimatu zehaztutako atalasea baino laburragoa den hutsune-betetzeri
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Hau da hutsune-betegarriaren abiadura. Hutsuneek lerro-zabalera irregularra izaten dute eta motelago inprimatu behar dira."
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Egokitu geruza-altuera pitari"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Objektu bakoitza bere pitei egokitzen zaizkien geruzekin inprimatzen du. Geruza-altuera prozesuaren aurrezarpena egina dagoen pitari aplikatzen zaio. Pita txikiago batek inprimatzen dituen objektuek horren zati bat erabiltzen dute, eta pita handiagoek soilik inprimatzen dituztenek, pitarik txikienaren geruzen multiplo handiena, haiei egokitzen zaiena, objektu guztiek purgatze-dorre bat parteka dezaten. Kanpoko horma baino pita handiago batek inprimatzen duen betegarria hainbat geruzatan konbinatzen da. Geruza-altuera propioa duten objektuak eta altuera-tarteak ez dira aldatzen."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Pitarako egina"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Prozesuaren aurrezarpen hau zein pita-diametrotarako egina dagoen. Geruza-altuera pitari egokitzen bazaio, pita honi aplikatzen zaio, eta beste pitek horren multiplo bat edo zati bat inprimatzen dute. 0 inprimagailuaren aldaeraren pita da."
+
 msgid "Precise Z height"
 msgstr "Z altuera zehatza"
 
@@ -20223,6 +20420,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Pitatik orgaren talka-aldeko ertzeraino dagoen distantzia (mm) X ardatzean. X muga bakoitzeko talka-bazterketako bandaren zabalera kalkulatzeko erabiltzen da."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Kopiaren X tartea"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Kopia moduetan eremu nagusiaren X mugan libre uzten den zerrendaren zabalera (mm). Orgek beren distantzia mantentzen dute kopiatzean, beraz, inprimagailu gehienek ez dute behar."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Orga-aldaketaren denbora"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Beste orgako tresnarekin jarraitzeko behar den denbora, bi orga independente dituzten eta horietako batek bere tresnak aldatzen dituen inprimagailuetan. Orduan, tresna-aldaketaren denbora dock-etik hartu behar diren tresnetarako soilik zenbatzen da. Ezarri 0 aldaketa bakoitzean tresna-aldaketaren denbora erabiltzeko. Estatistiketarako soilik."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Pitaren Y tartea"
 
@@ -20297,6 +20510,14 @@ msgstr "IDEX/IQEX moduen G-codeak"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "Modu bakoitzerako inprimaketaren hasieran txertatu beharreko G-code edo makro-deia."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Orga sekundarioaren haizagailua"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Orga sekundarioaren piezak hozten dituen Klipper haizagailuaren izena. Modu paralelo batean, pieza hozteko haizagailurako ezarritako abiadura guztiak jarraitzen ditu. Utzi hutsik firmwareak bi haizagailuak kontrolatzen dituenean."
 
 msgid "Manual Filament Change"
 msgstr "Eskuzko filamentu-aldaketa"
@@ -22043,6 +22264,22 @@ msgstr "IDEX/IQEX modu aktiboaren G-codea"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "IDEX/IQEX inprimatze paraleloko modu aktiboaren G-code txantiloi gordina, placeholder-ak ebaluatu ondoren. Hemen definitutako aldagai globalak machine_start_gcode-ra pasatzen dira."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "IDEX/IQEX modu aktiboaren mota"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "IDEX/IQEX modu aktiboak zer egiten duen: 'primary', 'copy', 'mirror' edo 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "IDEX/IQEX tresna sekundarioa"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "IDEX/IQEX modu aktiboaren tresna nagusiarekin paraleloan inprimatzen duen lehen tresnaren indizea (zeroan oinarritua), edo -1 halakorik ez badago."
 
 msgid "Volume per extruder"
 msgstr "Bolumena estrusoreko"
@@ -38345,13 +38582,3 @@ msgid ""
 msgstr ""
 "Saihestu okertzea\n"
 "Ba al zenekien ABS bezalako okertzeko joera duten materialak inprimatzean ohe beroaren tenperatura egoki igotzeak okertzeko probabilitatea murriztu dezakeela?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Desgaitu espiral formako loreontzi modua eta ezarri \"Beheko oskol-geruzak\" zerotik gorako balio batean \"Beheko oskolaren lodiera\" editatzeko."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Inprimagailuaren, filamentuen edo prozesuen aurrezarpenetan aldaketak dituzten inprimagailuak bakarrik bistaratzen dira."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Erabiltzailearen inprimagailu-aurrezarpenak dituzten inprimagailu-izenak soilik bistaratuko dira, eta hautatzen duzun aurrezarpen bakoitza zip gisa esportatuko da."

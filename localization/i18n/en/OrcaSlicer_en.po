@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -8294,6 +8294,74 @@ msgstr ""
 msgid "Click for more."
 msgstr ""
 
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr ""
+
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr ""
+
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr ""
+
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr ""
+
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr ""
+
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr ""
+
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr ""
+
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr ""
+
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr ""
+
 msgid "Cut connectors"
 msgstr ""
 
@@ -8772,6 +8840,60 @@ msgstr ""
 msgid "Not installed"
 msgstr ""
 
+msgid "Click to change the nozzle in the printer settings"
+msgstr ""
+
+msgid "Print mode"
+msgstr ""
+
+msgctxt "Print mode"
+msgid "Normal"
+msgstr ""
+
+msgctxt "Print mode"
+msgid "Copy"
+msgstr ""
+
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr ""
+
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr ""
+
+msgid "Two heads print the same part at the same time."
+msgstr ""
+
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr ""
+
+msgid "Second head"
+msgstr ""
+
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr ""
+
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr ""
+
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr ""
+
+msgid "The second head prints a mirror image at the same time."
+msgstr ""
+
+msgid "The second head prints a copy at the same time."
+msgstr ""
+
+msgid "Filaments set for features such as infill do not apply here."
+msgstr ""
+
 msgid "Configuration incompatible"
 msgstr ""
 
@@ -9125,6 +9247,17 @@ msgid "Cannot slice: an object overlaps an area reserved for IDEX/IQEX parallel 
 msgstr ""
 
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
+msgstr ""
+
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr ""
+
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr ""
+
+msgid "Switch"
 msgstr ""
 
 msgid "Another export job is running."
@@ -10049,6 +10182,12 @@ msgid "If enabled, OrcaSlicer will re-slice automatically whenever slicing-relat
 msgstr ""
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
+msgstr ""
+
+msgid "Suggest other nozzles after slicing"
+msgstr ""
+
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
 msgstr ""
 
 msgid "Remove mixed temperature restriction"
@@ -11329,9 +11468,6 @@ msgid "Some filaments may switch between extruders during printing. Manual K-val
 msgstr ""
 
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
-msgstr ""
-
-msgid "Switch"
 msgstr ""
 
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -13507,6 +13643,9 @@ msgstr ""
 msgid "Filament change extrusion role G-code"
 msgstr ""
 
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr ""
+
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -13883,6 +14022,11 @@ msgid "The flow ratio of filament %1% must be greater than 0."
 msgstr ""
 
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
+msgstr ""
+
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
 msgstr ""
 
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -16341,6 +16485,18 @@ msgstr ""
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr ""
 
+msgid "Match layer height to nozzle"
+msgstr ""
+
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr ""
+
+msgid "Made for nozzle"
+msgstr ""
+
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr ""
+
 msgid "Precise Z height"
 msgstr ""
 
@@ -18053,6 +18209,18 @@ msgstr ""
 msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. Used to calculate the width of the collision exclusion strip at each X boundary."
 msgstr ""
 
+msgid "Copy Clearance X"
+msgstr ""
+
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr ""
+
+msgid "Carriage switch time"
+msgstr ""
+
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr ""
+
 msgid "Nozzle Clearance Y"
 msgstr ""
 
@@ -18108,6 +18276,12 @@ msgid "IDEX/IQEX Mode G-codes"
 msgstr ""
 
 msgid "G-code or macro call to inject at print start for each mode."
+msgstr ""
+
+msgid "Secondary Carriage Fan"
+msgstr ""
+
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
 msgstr ""
 
 msgid "Manual Filament Change"
@@ -19645,6 +19819,18 @@ msgid "IDEX/IQEX active mode G-code"
 msgstr ""
 
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
+msgstr ""
+
+msgid "IDEX/IQEX active mode kind"
+msgstr ""
+
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr ""
+
+msgid "IDEX/IQEX secondary tool"
+msgstr ""
+
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
 msgstr ""
 
 msgid "Volume per extruder"

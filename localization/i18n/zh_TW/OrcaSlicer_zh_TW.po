@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -9556,6 +9556,88 @@ msgstr "G-code 路徑重疊"
 msgid "Click for more."
 msgstr "點選以了解更多。"
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% 分鐘"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% 小時 %2% 分鐘"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "噴嘴檢查：此列印板沒有其他更划算的噴嘴。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "用 %1% mm 噴嘴（%2%）列印填充可節省約 %3%。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "用 %1% mm 噴嘴（%2%）列印，僅精細細節用 %3% mm 噴嘴，可節省約 %4%。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "用 %1% mm 噴嘴（%2%）列印可節省約 %3%。"
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "表面會較粗糙，層高為 %1% mm。"
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "發現文字或小孔等精細細節，例如在 %1% 到 %2% mm 高度之間。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "%1% mm 噴嘴（%2%）能列印得更乾淨，但約多花 %3%。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "%1% mm 噴嘴（%2%）能列印得更乾淨。"
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "為此，%1% 需要 %2% mm 噴嘴以及與 %3% 相同的線材。"
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "為此，%1% 需要與 %2% 相同的線材。"
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "為此，%1% 需要 %2% mm 噴嘴。"
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "列印參數預設將改為「%1%」。"
+
 msgid "Cut connectors"
 msgstr "切割連接件"
 
@@ -10125,6 +10207,76 @@ msgstr "AMS（1 槽位）"
 msgid "Not installed"
 msgstr "未安裝"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "點擊以在列印裝置設定中變更噴嘴"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "列印模式"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "一般"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "複製"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "鏡像"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "各列印頭依序列印，各自使用自己的線材和噴嘴。"
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "兩個列印頭同時列印同一個零件。"
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "兩個列印頭同時列印零件及其鏡像。"
+
+# AI Translated
+msgid "Second head"
+msgstr "第二列印頭"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "噴嘴 %1% mm：層高 %2% mm，線寬 %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "（太厚，最多 %1% mm）"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "複製和鏡像需要第二個列印頭，其噴嘴與 T%1% 相同（%2% mm）。"
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "第二列印頭同時列印鏡像。"
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "第二列印頭同時列印副本。"
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "為填充等線條類型設定的線材在此不適用。"
+
 msgid "Configuration incompatible"
 msgstr "設定檔不相容"
 
@@ -10541,6 +10693,20 @@ msgstr "無法切片：有物件與 IDEX/IQEX 並行列印的保留區域重疊�
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "無法切片：換料塔與 IDEX/IQEX 並行列印的保留區域重疊（次要區域，或主區域內的滑車避讓帶）。"
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "已為使用中的 %2% mm 噴嘴切換到列印參數預設「%1%」。"
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "列印參數預設「%1%」適用於使用中的 %2% mm 噴嘴。"
+
+# AI Translated
+msgid "Switch"
+msgstr "切換"
 
 msgid "Another export job is running."
 msgstr "有其他匯出任務正在進行中。"
@@ -11153,10 +11319,11 @@ msgstr "三角形：%1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "使用「修復模型」來修復網格。"
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "列印板 %1%：線材 %2%（%3%）在 %4% 上的熱床溫度為 0。線材預設對不適合該線材的列印板使用 0；如果不是刻意設定的，請選擇其他列印板。"
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11644,6 +11811,14 @@ msgstr "啟用後，OrcaSlicer 將在切片相關設定變更時自動重新切�
 # AI Translated
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "自動切片開始前的延遲秒數，讓多次編輯可合併後再切片。設為 0 則立即切片。"
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "切片後建議其他噴嘴"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "適用於各工具帶有獨立噴嘴的列印裝置。啟用後，OrcaSlicer 會在背景檢查較大的噴嘴能否節省時間，或較小的噴嘴能否更好地列印精細細節，並顯示建議。未經您同意不會變更任何內容。"
 
 msgid "Remove mixed temperature restriction"
 msgstr "移除混合溫度限制"
@@ -13190,10 +13365,6 @@ msgstr "部分線材在列印過程中可能會在擠出機之間切換。手動
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "此檔案中含有易牽絲的線材。為獲得最佳列印品質，建議將噴嘴結塊偵測切換為自動模式。"
-
-# AI Translated
-msgid "Switch"
-msgstr "切換"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15786,6 +15957,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "線材變更擠出類型 G-code"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Brim、Skirt 或支撐伸入了為 IDEX/IQEX 並行列印保留的區域，列印頭可能會碰撞。請將物件移離該區域。"
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -16245,6 +16420,12 @@ msgstr "線材 %1% 的流量比例必須大於 0。"
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "IDEX/IQEX 並行模式不支援混合線材。請將此列印板切換為主模式。"
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "IDEX/IQEX 模式「%1%」以 T%2%（%3% mm 噴嘴）和 T%4%（%5% mm 噴嘴）列印相同的工具路徑。兩者需要相同的噴嘴直徑。"
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -19467,6 +19648,22 @@ msgid "This is the speed for gap infill. Gaps usually have irregular line width 
 msgstr "縫隙填充的速度。縫隙的線寬通常不規則，應以較慢的速度列印。"
 
 # AI Translated
+msgid "Match layer height to nozzle"
+msgstr "層高配合噴嘴"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "以適合其噴嘴的層高列印每個物件。層高適用於列印參數預設所針對的噴嘴。由較小噴嘴列印的物件使用其幾分之一，僅由較大噴嘴列印的物件使用最小噴嘴層高的最大合適倍數，讓所有物件能共用換料塔。由比外牆更大的噴嘴列印的填充會合併多層列印。有自己層高的物件和高度範圍保持不變。"
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "針對的噴嘴"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "此列印參數預設所針對的噴嘴直徑。若層高配合噴嘴，層高適用於此噴嘴，其他噴嘴列印其倍數或幾分之一。0 表示列印裝置變體的噴嘴。"
+
+# AI Translated
 msgid "Precise Z height"
 msgstr "精確 Z 高度"
 
@@ -21604,6 +21801,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "X 方向上噴嘴到滑車碰撞側邊緣的距離（mm），用於計算每條 X 邊界處防碰撞排除帶的寬度。"
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "複製間距 X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "複製模式下在主要區域 X 邊界保留淨空的條帶寬度（mm）。複製時滑車會保持距離，因此大多數列印裝置不需要。"
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "滑車切換時間"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "對於有兩個獨立滑車且其中一個會更換工具的列印裝置，改用另一個滑車上的工具繼續列印所需的時間。此時換工具時間只計入必須從工具座取出的工具。設為 0 則每次更換都使用換工具時間。僅用於統計。"
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "噴嘴避讓距離 Y"
 
@@ -21678,6 +21891,14 @@ msgstr "IDEX/IQEX 模式 G-code"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "每個模式在列印開始時插入的 G-code 或巨集呼叫。"
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "副滑車風扇"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "冷卻副滑車所列印零件的 Klipper 風扇名稱。在並行模式下，它會跟隨為物件冷卻風扇設定的每個速度。若韌體同時控制兩個風扇，請留空。"
 
 msgid "Manual Filament Change"
 msgstr "手動更換線材"
@@ -23625,6 +23846,22 @@ msgstr "IDEX/IQEX 使用中模式 G-code"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "使用中的 IDEX/IQEX 並行列印模式的原始模式 G-code 範本（已完成占位符求值）。此處定義的全域變數會傳入 machine_start_gcode。"
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "目前 IDEX/IQEX 模式類型"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "目前 IDEX/IQEX 模式的作用：'primary'、'copy'、'mirror' 或 'custom'。"
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "副 IDEX/IQEX 工具"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "與目前 IDEX/IQEX 模式的主要工具並行列印的第一個工具的索引（從 0 開始），沒有則為 -1。"
 
 msgid "Volume per extruder"
 msgstr "各擠出機線材體積"
@@ -40218,15 +40455,3 @@ msgid ""
 msgstr ""
 "避免翹曲\n"
 "您知道嗎？當列印容易翹曲的材料（如 ABS）時，適當提高熱床溫度可以降低翹曲的機率。"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "關閉螺旋花瓶模式並將「底部外殼層數」設為大於 0 後，才能編輯「底部外殼厚度」。"
-
-# AI Translated
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "僅顯示列印裝置、線材和列印參數預設有變更的列印裝置。"
-
-# AI Translated
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "僅顯示具有使用者列印裝置預設的列印裝置名稱，您選擇的每個預設都將匯出為 ZIP 壓縮檔。"

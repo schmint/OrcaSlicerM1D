@@ -17,6 +17,10 @@ class Plater;
 // Whether every tool of the printer has a nozzle of its own, which the user can exchange. Filament slot n feeds tool n.
 bool has_tool_nozzles(PresetBundle &bundle);
 
+// The print preset that replaces the selected one when the objects come to print with a nozzle of `nozzle` (see
+// PresetBundle::print_preset_for_nozzle()). Empty if the selected preset stays, because the user changed it or made it.
+std::string automatic_print_preset(PresetBundle &bundle, double nozzle);
+
 // Looks for a better use of the nozzles of a tool changer once a plate is sliced, see libslic3r/NozzleAdvisor.hpp.
 // Every proposal is sliced in the background to learn how long it would really take, and only those worth it are shown as
 // notifications. Nothing is changed unless the user accepts one.

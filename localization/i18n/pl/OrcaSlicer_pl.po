@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer 2.3.0-rc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Krzysztof Morga <<tlumaczeniebs@gmail.com>>\n"
 "Language-Team: \n"
@@ -9324,6 +9324,88 @@ msgstr "Nakładanie się ścieżek G-code"
 msgid "Click for more."
 msgstr "Kliknij, aby dowiedzieć się więcej."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% min"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% h %2% min"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Sprawdzenie dysz: żadna inna dysza nie opłaca się dla tej płyty."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Drukowanie wypełnienia dyszą %1% mm (%2%) oszczędza około %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "Drukowanie dyszą %1% mm (%2%), a tylko drobnych detali dyszą %3% mm, oszczędza około %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Drukowanie dyszą %1% mm (%2%) oszczędza około %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Powierzchnia będzie bardziej szorstka, z warstwami %1% mm."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Znaleziono drobne detale, takie jak napisy lub małe otwory, na przykład na wysokości od %1% do %2% mm."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Dysza %1% mm (%2%) wydrukuje je czyściej, ale potrwa to około %3% dłużej."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Dysza %1% mm (%2%) wydrukuje je czyściej."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Do tego %1% potrzebuje dyszy %2% mm i tego samego filamentu co %3%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Do tego %1% potrzebuje tego samego filamentu co %2%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Do tego %1% potrzebuje dyszy %2% mm."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "Profil procesu zmienia się na „%1%”."
+
 msgid "Cut connectors"
 msgstr "Utnij łącznik"
 
@@ -9886,6 +9968,76 @@ msgstr "AMS(1 gniazdo)"
 msgid "Not installed"
 msgstr "Nie zainstalowano"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Kliknij, aby zmienić dyszę w ustawieniach drukarki"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Tryb druku"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normalny"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopia"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Lustro"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Głowice drukują jedna po drugiej, każda z własnym filamentem i dyszą."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Dwie głowice drukują tę samą część jednocześnie."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Dwie głowice drukują część i jej lustrzane odbicie jednocześnie."
+
+# AI Translated
+msgid "Second head"
+msgstr "Druga głowica"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "Dysza %1% mm: warstwy %2% mm, linie %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(za gruba, maksymalnie %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopia i lustro wymagają drugiej głowicy z taką samą dyszą jak T%1% (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Druga głowica jednocześnie drukuje lustrzane odbicie."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Druga głowica jednocześnie drukuje kopię."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Filamenty ustawione dla rodzajów linii, takich jak wypełnienie, nie mają tu zastosowania."
+
 msgid "Configuration incompatible"
 msgstr "Niekompatybilna konfiguracja"
 
@@ -10292,6 +10444,20 @@ msgstr "Nie można pociąć: obiekt nachodzi na obszar zarezerwowany dla druku r
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Nie można pociąć: wieża czyszcząca nachodzi na obszar zarezerwowany dla druku równoległego IDEX/IQEX (strefę dodatkową lub pas odstępu karetki wewnątrz strefy głównej)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Przełączono na profil procesu „%1%” dla używanej dyszy %2% mm."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "Profil procesu „%1%” jest przeznaczony dla używanej dyszy %2% mm."
+
+# AI Translated
+msgid "Switch"
+msgstr "Przełącznik"
 
 msgid "Another export job is running."
 msgstr "Trwa inne eksportowanie."
@@ -10892,10 +11058,11 @@ msgstr "Trójkąty: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Użyj opcji „Napraw model”, aby naprawić siatkę."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Płyta %1%: filament %2% (%3%) ma temperaturę stołu 0 na %4%. Profile filamentu używają 0 dla stołów, które nie pasują do filamentu; jeśli nie ustawiono tego celowo, wybierz inny stół."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11391,6 +11558,14 @@ msgstr "Jeśli opcja jest włączona, OrcaSlicer będzie automatycznie ponawiał
 # AI Translated
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Opóźnienie w sekundach przed rozpoczęciem automatycznego cięcia, pozwalające zgrupować wiele zmian. Ustaw 0, aby ciąć natychmiast."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Proponuj inne dysze po cięciu"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Dla drukarek, których narzędzia mają własne dysze. Po włączeniu OrcaSlicer sprawdza w tle, czy większa dysza zaoszczędziłaby czas, a mniejsza lepiej wydrukowałaby drobne detale, i pokazuje propozycję. Nic nie zostanie zmienione bez Twojej zgody."
 
 # AI Translated
 msgid "Remove mixed temperature restriction"
@@ -12966,10 +13141,6 @@ msgstr "Niektóre filamenty mogą być przełączane między ekstruderami podcza
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "W tym pliku znajduje się filament podatny na tworzenie nitek. Dla najlepszej jakości druku zalecamy przełączenie wykrywania zlepiania dyszy w tryb automatyczny."
-
-# AI Translated
-msgid "Switch"
-msgstr "Przełącznik"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15481,6 +15652,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "G-code zmiany trybu ekstruzji (filament)"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Brim, skirt lub podpora sięga do obszaru zarezerwowanego dla druku równoległego IDEX/IQEX, gdzie głowice drukujące mogłyby się zderzyć. Odsuń obiekty dalej od tego obszaru."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15929,6 +16104,12 @@ msgstr "Współczynnik przepływu filamentu %1% musi być większy od 0."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Filamenty mieszane nie są obsługiwane w równoległych trybach IDEX/IQEX. Przełącz tę płytę na tryb główny (Primary)."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "Tryb IDEX/IQEX „%1%” drukuje te same ścieżki narzędzia za pomocą T%2% (dysza %3% mm) i T%4% (dysza %5% mm). Obie wymagają tej samej średnicy dyszy."
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -18988,6 +19169,22 @@ msgstr "Nie drukuj wypełnienia szczelin, których długość jest mniejsza niż
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Prędkość wypełniania szczelin. Przerwa zazwyczaj ma nieregularną szerokość linii i powinna być drukowana wolniej"
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Dopasuj wysokość warstwy do dyszy"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Drukuje każdy obiekt warstwami dopasowanymi do jego dysz. Wysokość warstwy dotyczy dyszy, dla której przeznaczony jest profil procesu. Obiekty drukowane mniejszą dyszą używają jej ułamka, a obiekty drukowane tylko większymi dyszami największej wielokrotności warstw najmniejszej dyszy, która im odpowiada, aby wszystkie obiekty mogły współdzielić wieżę czyszczącą. Wypełnienie drukowane większą dyszą niż zewnętrzna ściana jest łączone w kilka warstw. Obiekty i zakresy wysokości z własną wysokością warstwy pozostają bez zmian."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Przeznaczony dla dyszy"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Średnica dyszy, dla której przeznaczony jest ten profil procesu. Jeśli wysokość warstwy jest dopasowana do dyszy, dotyczy ona tej dyszy, a pozostałe dysze drukują jej wielokrotność lub ułamek. 0 oznacza dyszę wariantu drukarki."
+
 msgid "Precise Z height"
 msgstr "Precyzyjna wysokość Z"
 
@@ -21010,6 +21207,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Odległość (mm) od dyszy do krawędzi karetki po stronie kolizji w osi X. Służy do obliczania szerokości pasa wykluczenia kolizji na każdej granicy X."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Odstęp kopii X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Szerokość (mm) pasa pozostawionego wolnego na granicy X strefy głównej w trybach kopii. Karetki zachowują odstęp podczas kopiowania, więc większość drukarek go nie potrzebuje."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Czas zmiany karetki"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Czas potrzebny, aby kontynuować narzędziem na drugiej karetce, w drukarkach z dwiema niezależnymi karetkami, z których jedna wymienia swoje narzędzia. Czas zmiany narzędzia liczy się wtedy tylko dla narzędzi, które trzeba pobrać ze stacji dokującej. Ustaw 0, aby używać czasu zmiany narzędzia przy każdej zmianie. Tylko do statystyk."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Odstęp dyszy Y"
 
@@ -21084,6 +21297,14 @@ msgstr "G-code trybów IDEX/IQEX"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "G-code lub wywołanie makra wstawiane na początku druku dla każdego trybu."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Wentylator karetki dodatkowej"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Nazwa wentylatora Klipper, który chłodzi części karetki dodatkowej. W trybie równoległym podąża za każdą prędkością ustawioną dla wentylatora chłodzącego części. Pozostaw puste, gdy firmware steruje oboma wentylatorami."
 
 msgid "Manual Filament Change"
 msgstr "Ręczna zmiana filamentu"
@@ -22890,6 +23111,22 @@ msgstr "G-code aktywnego trybu IDEX/IQEX"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Surowy szablon G-code dla aktywnego równoległego trybu druku IDEX/IQEX, po obliczeniu zmiennych. Zmienne globalne zdefiniowane tutaj przechodzą do machine_start_gcode."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Rodzaj aktywnego trybu IDEX/IQEX"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Co robi aktywny tryb IDEX/IQEX: 'primary', 'copy', 'mirror' lub 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Narzędzie dodatkowe IDEX/IQEX"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Indeks (liczony od zera) pierwszego narzędzia drukującego równolegle z narzędziem głównym aktywnego trybu IDEX/IQEX lub -1, jeśli takiego nie ma."
 
 msgid "Volume per extruder"
 msgstr "Objętość na extruder"
@@ -39436,14 +39673,3 @@ msgid ""
 msgstr ""
 "Unikaj odkształceń\n"
 "Czy wiesz, że podczas drukowania filamentami podatnymi na odkształcenia, takimi jak ABS, odpowiednie zwiększenie temperatury podgrzewanej płyty może zmniejszyć prawdopodobieństwo odkształceń?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Wyłącz tryb wazy i ustaw „Dolne warstwy powłoki” na wartość większą od zera, aby edytować grubość dolnej powłoki."
-
-# AI Translated
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Wyświetlane są jedynie drukarki ze zmienionymi profilami drukarki, filamentu i procesu."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Wyświetlane są tylko nazwy drukarek z ustawieniami użytkownika, wybrany zestaw zostanie wyeksportowany jako plik zip."

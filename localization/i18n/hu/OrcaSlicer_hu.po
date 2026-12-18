@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9183,6 +9183,88 @@ msgstr "G-code útvonal átfedés"
 msgid "Click for more."
 msgstr "Kattints a részletekért."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% perc"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% óra %2% perc"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Fúvóka-ellenőrzés: ennél a tálcánál egyik másik fúvóka sem éri meg."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "A kitöltés %1% mm-es fúvókával (%2%) nyomtatva kb. %3% időt takarít meg."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "%1% mm-es fúvókával (%2%), és csak a finom részleteket %3% mm-essel nyomtatva kb. %4% időt takarít meg."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "%1% mm-es fúvókával (%2%) nyomtatva kb. %3% időt takarít meg."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "A felület durvább lesz, %1% mm-es rétegekkel."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Finom részletek találhatók, például felirat vagy kis furatok, mondjuk %1% és %2% mm magasság között."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Egy %1% mm-es fúvóka (%2%) tisztábban nyomtatja őket, és kb. %3% többletidőt igényel."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Egy %1% mm-es fúvóka (%2%) tisztábban nyomtatja őket."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Ehhez a(z) %1% szerszámnak %2% mm-es fúvóka és ugyanaz a filament kell, mint a(z) %3% szerszámnak."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Ehhez a(z) %1% szerszámnak ugyanaz a filament kell, mint a(z) %2% szerszámnak."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Ehhez a(z) %1% szerszámnak %2% mm-es fúvóka kell."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "A folyamatbeállítás erre változik: „%1%”."
+
 msgid "Cut connectors"
 msgstr "Vágási csatlakozók"
 
@@ -9741,6 +9823,76 @@ msgstr "AMS (1 férőhely)"
 msgid "Not installed"
 msgstr "Nincs telepítve"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Kattints a fúvóka módosításához a nyomtatóbeállításokban"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Nyomtatási mód"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normál"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Másolat"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Tükör"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "A fejek egymás után nyomtatnak, mindegyik a saját filamentjével és fúvókájával."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Két fej egyszerre nyomtatja ugyanazt a tárgyat."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Két fej egyszerre nyomtatja a tárgyat és a tükörképét."
+
+# AI Translated
+msgid "Second head"
+msgstr "Második fej"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "%1% mm-es fúvóka: %2% mm-es rétegek, %3% mm-es vonalak"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(túl vastag, legfeljebb %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "A másolathoz és a tükörhöz a T%1% fúvókájával azonos fúvókájú második fej kell (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "A második fej egyszerre tükörképet nyomtat."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "A második fej egyszerre másolatot nyomtat."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Az olyan vonaltípusokhoz, mint a kitöltés, beállított filamentek itt nem érvényesek."
+
 msgid "Configuration incompatible"
 msgstr "Nem kompatibilis konfiguráció"
 
@@ -10141,6 +10293,20 @@ msgstr "Nem szeletelhető: egy objektum átfedésben van az IDEX/IQEX párhuzamo
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Nem szeletelhető: a törlőtorony átfedésben van az IDEX/IQEX párhuzamos nyomtatáshoz fenntartott területtel (egy másodlagos zónával, vagy a kocsik számára hagyott szabad sávval az elsődleges zónán belül)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Átváltva a(z) „%1%” folyamatbeállításra a használt %2% mm-es fúvókához."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "A(z) „%1%” folyamatbeállítás a használt %2% mm-es fúvókához készült."
+
+# AI Translated
+msgid "Switch"
+msgstr "Váltás"
 
 msgid "Another export job is running."
 msgstr "Egy másik exportálási feladat is fut."
@@ -10730,10 +10896,11 @@ msgstr "Háromszögek: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "A háló javításához használd a „Modell rögzítése” lehetőséget."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "%1%. tálca: a(z) %2%. filament (%3%) asztalhőmérséklete 0 ezen: %4%. A filamentbeállítások 0-t használnak a filamenthez nem illő asztalokra; ha nem szándékosan állítottad be, válassz másik asztalt."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11195,6 +11362,14 @@ msgstr "Ha engedélyezve van, az OrcaSlicer automatikusan újraszeletel minden s
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Másodpercben megadott késleltetés az automatikus szeletelés indulása előtt, hogy több módosítás összevonható legyen. A 0 azonnali szeletelést jelent."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Más fúvókák javaslata szeletelés után"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Olyan nyomtatókhoz, amelyek szerszámainak saját fúvókájuk van. Ha be van kapcsolva, az OrcaSlicer a háttérben ellenőrzi, hogy egy nagyobb fúvóka időt takarítana-e meg, vagy egy kisebb jobban nyomtatná-e a finom részleteket, és javaslatot mutat. A beleegyezésed nélkül semmi sem változik."
 
 msgid "Remove mixed temperature restriction"
 msgstr "Vegyes hőmérséklet korlátozás feloldása"
@@ -12728,10 +12903,6 @@ msgstr "Egyes filamentek nyomtatás közben extrudert válthatnak. A kézi K-ér
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "Ebben a fájlban szálhúzásra hajlamos filament található. A legjobb nyomtatási minőség érdekében javasoljuk a fúvókacsomósodás-észlelés Automatikus módra váltását."
-
-# AI Translated
-msgid "Switch"
-msgstr "Váltás"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15217,6 +15388,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "Filament változás extrudálási szerepkör G-code-ja"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Egy perem, szoknya vagy támasz belenyúlik egy IDEX/IQEX párhuzamos nyomtatáshoz fenntartott területbe, ahol a nyomtatófejek ütközhetnek. Vidd távolabb a tárgyakat ettől a területtől."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15664,6 +15839,12 @@ msgstr "A(z) %1% filament anyagáramlásának 0-nál nagyobbnak kell lennie."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Az IDEX/IQEX párhuzamos módok nem támogatják a kevert filamenteket. Állítsd ezt a tálcát elsődleges (Primary) módra."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "A(z) „%1%” IDEX/IQEX mód ugyanazokat a szerszámutakat nyomtatja T%2% (%3% mm-es fúvóka) és T%4% (%5% mm-es fúvóka) szerszámmal. Mindkettőnek azonos fúvókaátmérő kell."
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -18665,6 +18846,22 @@ msgstr "Nem nyomtat a megadott küszöbértéknél rövidebb hézagkitöltést. 
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "A hézagkitöltés nyomtatási sebessége. A hézagok vonalszélessége általában szabálytalan, ezért lassabban kell nyomtatni őket"
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Rétegmagasság igazítása a fúvókához"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Minden tárgyat a fúvókáihoz illő rétegekkel nyomtat. A rétegmagasság arra a fúvókára vonatkozik, amelyhez a folyamatbeállítás készült. A kisebb fúvókával nyomtatott tárgyak ennek egy törtrészét használják, a csak nagyobb fúvókákkal nyomtatott tárgyak pedig a legkisebb fúvóka rétegeinek legnagyobb hozzájuk illő többszörösét, hogy minden tárgy közös törlőtornyot használhasson. A külső falnál nagyobb fúvókával nyomtatott kitöltés több rétegen át összevonásra kerül. A saját rétegmagassággal rendelkező tárgyak és magassági tartományok változatlanok maradnak."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Fúvóka, amelyhez készült"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "A fúvókaátmérő, amelyhez ez a folyamatbeállítás készült. Ha a rétegmagasság a fúvókához igazodik, erre a fúvókára vonatkozik, a többi fúvóka pedig ennek többszörösét vagy törtrészét nyomtatja. A 0 a nyomtatóváltozat fúvókáját jelenti."
+
 msgid "Precise Z height"
 msgstr "Pontos Z-magasság"
 
@@ -20656,6 +20853,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "A fúvóka és a kocsi ütközési oldali széle közötti távolság (mm) X irányban. Az ütközés elleni kizárási sáv szélességének kiszámításához használatos minden X irányú határon."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Másolási távolság X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Az elsődleges zóna X határán szabadon hagyott sáv szélessége (mm) másolási módokban. A kocsik másolás közben tartják a távolságot, így a legtöbb nyomtatónak nincs rá szüksége."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Kocsiváltási idő"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "A másik kocsin lévő szerszámmal való folytatáshoz szükséges idő olyan nyomtatóknál, amelyeknek két független kocsija van, és az egyik cseréli a szerszámait. A szerszámcsere ideje ekkor csak a dokkból elhozandó szerszámokra számít. Állítsd 0-ra, hogy minden cserénél a szerszámcsere idejét használja. Csak statisztikához."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Fúvóka szabad távolsága Y"
 
@@ -20730,6 +20943,14 @@ msgstr "IDEX/IQEX mód G-code-ok"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "A nyomtatás kezdetén módonként beillesztendő G-code vagy makróhívás."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Másodlagos kocsi ventilátora"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "A másodlagos kocsi tárgyait hűtő Klipper-ventilátor neve. Párhuzamos módban követi a tárgyhűtő ventilátorhoz beállított minden sebességet. Hagyd üresen, ha a firmware mindkét ventilátort vezérli."
 
 msgid "Manual Filament Change"
 msgstr "Kézi filamentcsere"
@@ -22512,6 +22733,22 @@ msgstr "IDEX/IQEX aktív mód G-code-ja"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Az aktív IDEX/IQEX párhuzamos nyomtatási mód nyers G-code sablonja a helyőrzők kiértékelése után. Az itt definiált globális változók átkerülnek a machine_start_gcode-ba."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Aktív IDEX/IQEX mód fajtája"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Mit csinál az aktív IDEX/IQEX mód: 'primary', 'copy', 'mirror' vagy 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Másodlagos IDEX/IQEX szerszám"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Az aktív IDEX/IQEX mód elsődleges szerszámával párhuzamosan nyomtató első szerszám nullától számozott indexe, vagy -1, ha nincs ilyen."
 
 msgid "Volume per extruder"
 msgstr "Térfogat extruderenként"
@@ -39005,13 +39242,3 @@ msgid ""
 msgstr ""
 "Kunkorodás elkerülése\n"
 "Tudtad, hogy a kunkorodásra hajlamos anyagok (például ABS) nyomtatásakor az asztal hőmérsékletének növelése csökkentheti a kunkorodás valószínűségét?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Az „Alsó héj vastagság” szerkesztéséhez kapcsold ki a „Spirál (váza)” módot, és állítsd az „Alsó héj rétegek” értékét nullánál nagyobbra."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Csak azok a nyomtatók jelennek meg, amelyeknél változtak a nyomtató-, filament- és folyamatbeállítások."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Csak azok a nyomtatónevek jelennek meg, amelyekhez tartoznak felhasználói beállítások. A kiválasztott beállítások ZIP fájlként kerülnek exportálásra."

@@ -2130,7 +2130,13 @@ void Sidebar::priv::apply_tool_nozzle(size_t tool)
             plater->sidebar().update_dynamic_filament_list();
         }
     }
-    // Some process settings are only shown while the nozzles differ.
+    // Print presets can be made for some of the nozzles only, and some process settings are only shown while the nozzles differ.
+    bundle.update_compatible(PresetSelectCompatibleType::Never);
+    for (const Preset::Type type : { Preset::TYPE_PRINT, Preset::TYPE_FILAMENT }) {
+        plater->sidebar().update_presets(type);
+        if (Tab *tab = wxGetApp().get_tab(type))
+            tab->update_tab_ui();
+    }
     if (Tab *print_tab = wxGetApp().get_tab(Preset::TYPE_PRINT)) {
         print_tab->update();
         print_tab->update_visibility();
@@ -2138,6 +2144,31 @@ void Sidebar::priv::apply_tool_nozzle(size_t tool)
     plater->update_project_dirty_from_presets();
     bundle.export_selections(*wxGetApp().app_config);
     plater->on_config_change(bundle.full_config());
+}
+
+// The smallest nozzle printing the objects of the plate, 0 if there are none. Height ranges with a layer height of their own
+// do not count, unless their nozzle also prints a part; their layer heights go to `heights_in_ranges` by nozzle.
+static double smallest_nozzle_in_use(PartPlate &plate, const std::vector<double> &nozzles, std::map<double, double> *heights_in_ranges = nullptr)
+{
+    std::map<double, double>         ranges;
+    const std::vector<ModelObject *> objects = plate.get_objects_on_this_plate();
+    for (const ModelObject *object : objects)
+        for (const auto &[range, config] : object->layer_config_ranges)
+            if (config.has("layer_height") && config.has("extruder") && config.extruder() > 0 && size_t(config.extruder()) <= nozzles.size())
+                ranges[nozzles[config.extruder() - 1]] = config.opt_float("layer_height");
+    for (const ModelObject *object : objects)
+        for (const ModelVolume *volume : object->volumes)
+            if (const int extruder = volume->extruder_id(); extruder > 0 && size_t(extruder) <= nozzles.size())
+                ranges.erase(nozzles[extruder - 1]);
+    double smallest = 0.;
+    if (!objects.empty())
+        for (int extruder : plate.get_extruders())
+            if (extruder > 0 && size_t(extruder) <= nozzles.size() && ranges.count(nozzles[extruder - 1]) == 0 &&
+                (smallest == 0. || nozzles[extruder - 1] < smallest))
+                smallest = nozzles[extruder - 1];
+    if (heights_in_ranges != nullptr)
+        *heights_in_ranges = std::move(ranges);
+    return smallest;
 }
 
 void Sidebar::priv::update_nozzle_summary()
@@ -2155,34 +2186,45 @@ void Sidebar::priv::update_nozzle_summary()
     const auto                *max_heights  = printer.option<ConfigOptionFloats>("max_layer_height");
     const double               layer_height = process.opt_float("layer_height");
 
-    // The same reference as Print::layer_heights_by_nozzle(): the nozzle the profiles are made for, or a smaller one in use.
-    double reference = string_to_double_decimal_point(printer.opt_string("printer_variant"));
-    if (reference < EPSILON)
-        reference = *std::max_element(nozzles.begin(), nozzles.end());
+    // The same reference as Print::layer_heights_by_nozzle(): the nozzle the profile is made for, or a smaller one in use.
+    double profile_nozzle = process.opt_float("profile_nozzle_diameter");
+    if (profile_nozzle < EPSILON)
+        profile_nozzle = string_to_double_decimal_point(printer.opt_string("printer_variant"));
+    const bool profile_nozzle_known = profile_nozzle > EPSILON;
+    if (!profile_nozzle_known)
+        profile_nozzle = *std::max_element(nozzles.begin(), nozzles.end());
+    double reference = profile_nozzle;
     // Height ranges have a layer height of their own.
     std::map<double, double> heights_in_ranges;
-    if (PartPlate *plate = plater->get_partplate_list().get_curr_plate()) {
-        const std::vector<ModelObject *> objects = plate->get_objects_on_this_plate();
-        for (const ModelObject *object : objects)
-            for (const auto &[range, config] : object->layer_config_ranges)
-                if (config.has("layer_height") && config.has("extruder") && config.extruder() > 0 && size_t(config.extruder()) <= nozzles.size())
-                    heights_in_ranges[nozzles[config.extruder() - 1]] = config.opt_float("layer_height");
-        for (const ModelObject *object : objects)
-            for (const ModelVolume *volume : object->volumes)
-                if (const int extruder = volume->extruder_id(); extruder > 0 && size_t(extruder) <= nozzles.size())
-                    heights_in_ranges.erase(nozzles[extruder - 1]);
-        for (int extruder : plate->get_extruders())
-            if (extruder > 0 && size_t(extruder) <= nozzles.size() && heights_in_ranges.count(nozzles[extruder - 1]) == 0)
-                reference = std::min(reference, nozzles[extruder - 1]);
+    if (PartPlate *plate = plater->get_partplate_list().get_curr_plate())
+        if (const double smallest = smallest_nozzle_in_use(*plate, nozzles, &heights_in_ranges); smallest > 0.)
+            reference = std::min(reference, smallest);
+    // Without a nozzle the profile is made for, its layer height belongs to the smallest nozzle in use.
+    if (!profile_nozzle_known)
+        profile_nozzle = reference;
+
+    const auto *min_heights = printer.option<ConfigOptionFloats>("min_layer_height");
+    const auto  limits      = [&](size_t tool) {
+        return std::make_pair(min_heights != nullptr && !min_heights->empty() ? min_heights->get_at(tool) : 0.,
+                              max_heights != nullptr && !max_heights->empty() ? max_heights->get_at(tool) : 0.);
+    };
+    // The layers of the reference nozzle, which those of larger nozzles are multiples of.
+    double base_height = layer_height;
+    if (const auto tool = std::find_if(nozzles.begin(), nozzles.end(), [reference](double nozzle) { return std::abs(nozzle - reference) < EPSILON; });
+        tool != nozzles.end()) {
+        const auto [lowest, highest] = limits(size_t(tool - nozzles.begin()));
+        base_height                  = nozzle_layer_height(reference, profile_nozzle, layer_height, lowest, highest);
     }
 
     std::map<double, wxString> lines;
     for (size_t tool = 0; tool < nozzles.size(); ++tool) {
-        const double nozzle = nozzles[tool];
-        const double limit  = max_heights != nullptr && !max_heights->empty() ? max_heights->get_at(tool) : 0.;
-        const auto   range  = heights_in_ranges.find(nozzle);
-        const double height = range != heights_in_ranges.end() ? range->second :
-                              layer_height * (process.opt_bool("layer_height_by_nozzle") ? nozzle_layer_multiple(nozzle, reference, layer_height, limit) : 1);
+        const double nozzle         = nozzles[tool];
+        const auto [lowest, limit]  = limits(tool);
+        const auto   range          = heights_in_ranges.find(nozzle);
+        const double height         = range != heights_in_ranges.end()          ? range->second :
+                                      !process.opt_bool("layer_height_by_nozzle") ? layer_height :
+                                      nozzle > reference - EPSILON ? base_height * nozzle_layer_multiple(nozzle, reference, base_height, limit) :
+                                                                     nozzle_layer_height(nozzle, profile_nozzle, layer_height, lowest, limit);
         const double width  = Flow::new_from_config_width(frExternalPerimeter, *process.option<ConfigOptionFloatOrPercent>("outer_wall_line_width"),
                                                           float(nozzle), float(height)).width();
         // TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
@@ -7724,6 +7766,10 @@ struct Plater::priv
     BackgroundSlicingProcess    background_process;
     // Proposals for other nozzles, worked out after a plate is sliced.
     std::unique_ptr<NozzleAdvice> nozzle_advice;
+    // The smallest nozzle the objects printed with when the print preset was last matched to it, 0 before.
+    double process_nozzle { 0. };
+    // The print preset of a project that was just loaded stays.
+    bool   keep_project_process { false };
     bool suppressed_backround_processing_update { false };
 
     // TODO: A mechanism would be useful for blocking the plater interactions:
@@ -8031,6 +8077,7 @@ struct Plater::priv
     unsigned int update_background_process(bool force_validation = false, bool postpone_error_messages = false, bool switch_print = true);
     // Restart background processing thread based on a bitmask of UpdateBackgroundProcessReturnState.
     bool restart_background_process(unsigned int state);
+    void update_process_for_nozzles();
     // returns bit mask of UpdateBackgroundProcessReturnState
     unsigned int update_restart_background_process(bool force_scene_update, bool force_preview_update);
     void show_delayed_error_message() {
@@ -10064,6 +10111,7 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                             preset_bundle->load_config_model(filename.string(), std::move(config), file_version, &published_config);
                             if (config_loaded_out != nullptr)
                                 *config_loaded_out = true;
+                            keep_project_process = true;
 
                             // Mixed-filament definitions that collided with one of the
                             // receiver's real slots were relocated during the preset load.
@@ -11870,6 +11918,7 @@ unsigned int Plater::priv::update_background_process(bool force_validation, bool
         return_state |= UPDATE_BACKGROUND_PROCESS_REFRESH_SCENE;
     // The layers of a nozzle depend on the process and on the tools in use.
     if (printer_technology == ptFFF) {
+        update_process_for_nozzles();
         sidebar->update_nozzle_summary();
         sidebar->update_print_mode();
     }
@@ -12088,6 +12137,51 @@ unsigned int Plater::priv::update_background_process(bool force_validation, bool
 }
 
 // Restart background processing thread based on a bitmask of UpdateBackgroundProcessReturnState.
+// Orca: picks the print preset made for the smallest nozzle the objects of all plates print with once that changes, e.g. the
+// one for 0.8 mm nozzles when all objects move to a tool with a 0.8 mm nozzle. An unchanged system preset switches over,
+// a preset the user changed or made only gets a suggestion.
+void Plater::priv::update_process_for_nozzles()
+{
+    PresetBundle &bundle = *wxGetApp().preset_bundle;
+    if (!has_tool_nozzles(bundle))
+        return;
+    const std::vector<double> &nozzles = bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->values;
+    double                     nozzle  = 0.;
+    for (int index = 0; index < partplate_list.get_plate_count(); ++index)
+        if (const double smallest = smallest_nozzle_in_use(*partplate_list.get_plate(index), nozzles); smallest > 0. && (nozzle == 0. || smallest < nozzle))
+            nozzle = smallest;
+    if (nozzle == 0. || std::abs(nozzle - process_nozzle) < EPSILON)
+        return;
+    process_nozzle = nozzle;
+    if (std::exchange(keep_project_process, false))
+        return;
+    const std::string name = bundle.print_preset_for_nozzle(nozzle);
+    if (name.empty())
+        return;
+    const wxString label = from_u8(name);
+    const wxString size  = from_u8(get_diameter_string(float(nozzle)));
+    notification_manager->close_notification_of_type(NotificationType::ProcessForNozzle);
+    if (!automatic_print_preset(bundle, nozzle).empty()) {
+        wxGetApp().CallAfter([name]() {
+            if (Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINT))
+                tab->select_preset(name);
+        });
+        // TRN %1% is the name of a process preset, %2% a nozzle diameter in millimeters.
+        notification_manager->push_notification(NotificationType::ProcessForNozzle, NotificationManager::NotificationLevel::RegularNotificationLevel,
+                                                 into_u8(format_wxstr(_L("Switched to the process preset \"%1%\" for the %2% mm nozzle in use."), label, size)));
+    } else
+        // TRN %1% is the name of a process preset, %2% a nozzle diameter in millimeters.
+        notification_manager->push_notification(NotificationType::ProcessForNozzle, NotificationManager::NotificationLevel::RegularNotificationLevel,
+                                                 into_u8(format_wxstr(_L("The process preset \"%1%\" is made for the %2% mm nozzle in use."), label, size)),
+                                                 _u8L("Switch"), [name](wxEvtHandler *) {
+                                                     wxGetApp().CallAfter([name]() {
+                                                         if (Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINT))
+                                                             tab->select_preset(name);
+                                                     });
+                                                     return true;
+                                                 });
+}
+
 bool Plater::priv::restart_background_process(unsigned int state)
 {
     if (!m_worker.is_idle()) {

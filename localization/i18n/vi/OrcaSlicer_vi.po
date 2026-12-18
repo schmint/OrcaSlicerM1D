@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -9542,6 +9542,88 @@ msgstr "Đường dẫn G-code chồng lấp"
 msgid "Click for more."
 msgstr "Nhấn để xem thêm."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% phút"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% giờ %2% phút"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Kiểm tra đầu phun: không có đầu phun nào khác đáng dùng cho plate này."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "In infill bằng đầu phun %1% mm (%2%) tiết kiệm khoảng %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "In bằng đầu phun %1% mm (%2%), chỉ in các chi tiết nhỏ bằng %3% mm, tiết kiệm khoảng %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "In bằng đầu phun %1% mm (%2%) tiết kiệm khoảng %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Bề mặt sẽ thô hơn, với lớp %1% mm."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Phát hiện chi tiết nhỏ như chữ hoặc lỗ nhỏ, ví dụ ở độ cao từ %1% đến %2% mm."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Đầu phun %1% mm (%2%) in chúng sạch hơn và mất thêm khoảng %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Đầu phun %1% mm (%2%) in chúng sạch hơn."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Để làm vậy, %1% cần đầu phun %2% mm và cùng filament với %3%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Để làm vậy, %1% cần cùng filament với %2%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Để làm vậy, %1% cần đầu phun %2% mm."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "Preset process đổi thành \"%1%\"."
+
 msgid "Cut connectors"
 msgstr "Cắt connector"
 
@@ -10130,6 +10212,76 @@ msgstr "AMS(1 khe)"
 msgid "Not installed"
 msgstr "Chưa lắp"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Nhấp để thay đổi đầu phun trong cài đặt máy in"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Chế độ in"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Bình thường"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Sao chép"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Gương"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Các đầu in in lần lượt, mỗi đầu dùng filament và đầu phun riêng."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Hai đầu in cùng lúc in cùng một chi tiết."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Hai đầu in cùng lúc in chi tiết và ảnh đối xứng của nó."
+
+# AI Translated
+msgid "Second head"
+msgstr "Đầu in thứ hai"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "Đầu phun %1% mm: lớp %2% mm, đường %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(quá dày, tối đa %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Sao chép và gương cần một đầu in thứ hai có cùng đầu phun với T%1% (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Đầu in thứ hai đồng thời in một ảnh đối xứng."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Đầu in thứ hai đồng thời in một bản sao."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Filament được đặt cho các loại đường như infill không áp dụng ở đây."
+
 msgid "Configuration incompatible"
 msgstr "Cấu hình không tương thích"
 
@@ -10542,6 +10694,20 @@ msgstr "Không thể slice: một vật thể chồng lên khu vực dành riên
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Không thể slice: prime tower chồng lên khu vực dành riêng cho in song song IDEX/IQEX (một vùng phụ, hoặc một dải khoảng hở của xe trượt bên trong vùng chính)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Đã chuyển sang preset process \"%1%\" cho đầu phun %2% mm đang dùng."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "Preset process \"%1%\" được tạo cho đầu phun %2% mm đang dùng."
+
+# AI Translated
+msgid "Switch"
+msgstr "Chuyển"
 
 msgid "Another export job is running."
 msgstr "Một tác vụ xuất khác đang chạy."
@@ -11149,10 +11315,11 @@ msgstr "Tam giác: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Dùng \"Sửa mô hình\" để sửa lưới."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Plate %1%: filament %2% (%3%) có nhiệt độ bàn in bằng 0 trên %4%. Cài đặt sẵn filament dùng 0 cho các plate không phù hợp với filament; nếu bạn không cố ý đặt như vậy, hãy chọn plate khác."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11663,6 +11830,14 @@ msgstr "Nếu bật, OrcaSlicer sẽ tự động slice lại mỗi khi các cà
 # AI Translated
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Độ trễ tính bằng giây trước khi bắt đầu tự động slice, cho phép gộp nhiều lần chỉnh sửa. Đặt 0 để slice ngay lập tức."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Đề xuất đầu phun khác sau khi slice"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Dành cho máy in có các công cụ mang đầu phun riêng. Nếu bật, OrcaSlicer sẽ kiểm tra ngầm xem đầu phun lớn hơn có tiết kiệm thời gian hay đầu phun nhỏ hơn có in chi tiết nhỏ tốt hơn không, và hiển thị đề xuất. Không có gì thay đổi nếu không có sự đồng ý của bạn."
 
 # AI Translated
 msgid "Remove mixed temperature restriction"
@@ -13262,10 +13437,6 @@ msgstr "Một số filament có thể chuyển qua lại giữa các extruder tr
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "Trong file này có filament dễ tạo sợi tơ. Để có chất lượng in tốt nhất, chúng tôi khuyên bạn chuyển phát hiện vón cục đầu phun sang chế độ Tự động."
-
-# AI Translated
-msgid "Switch"
-msgstr "Chuyển"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15835,6 +16006,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "G-code đổi vai trò đùn (filament)"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Brim, viền hoặc support lấn vào vùng dành cho in song song IDEX/IQEX, nơi các đầu in có thể va chạm. Hãy di chuyển các vật thể ra xa vùng đó."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -16286,6 +16461,12 @@ msgstr "Tỷ lệ lưu lượng của filament %1% phải lớn hơn 0."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Filament pha trộn không được hỗ trợ trong các chế độ song song IDEX/IQEX. Hãy chuyển plate này sang chế độ Chính."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "Chế độ IDEX/IQEX \"%1%\" in cùng đường công cụ bằng T%2% (đầu phun %3% mm) và T%4% (đầu phun %5% mm). Cả hai cần cùng đường kính đầu phun."
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -19358,6 +19539,22 @@ msgstr "Không in lấp khe có độ dài nhỏ hơn ngưỡng được chỉ �
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Tốc độ của infill khe. Khe thường có độ rộng đường không đều và nên được in chậm hơn."
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Khớp chiều cao lớp với đầu phun"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "In mỗi vật thể với các lớp phù hợp với đầu phun của nó. Chiều cao lớp áp dụng cho đầu phun mà preset process được tạo cho. Vật thể in bằng đầu phun nhỏ hơn dùng một phần của nó, còn vật thể chỉ in bằng đầu phun lớn hơn dùng bội số lớn nhất phù hợp của lớp của đầu phun nhỏ nhất, để mọi vật thể có thể dùng chung một prime tower. Infill in bằng đầu phun lớn hơn thành ngoài được gộp qua nhiều lớp. Vật thể và khoảng chiều cao có chiều cao lớp riêng được giữ nguyên."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Dành cho đầu phun"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Đường kính đầu phun mà preset process này được tạo cho. Nếu chiều cao lớp được khớp với đầu phun, nó áp dụng cho đầu phun này, và các đầu phun khác in bội số hoặc một phần của nó. 0 nghĩa là đầu phun của biến thể máy in."
+
 msgid "Precise Z height"
 msgstr "Chiều cao Z chính xác"
 
@@ -21372,6 +21569,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Khoảng cách (mm) từ đầu phun đến mép xe trượt ở phía va chạm theo trục X. Dùng để tính độ rộng của dải loại trừ va chạm tại mỗi ranh giới X."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Khoảng hở sao chép X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Độ rộng (mm) của dải để trống ở biên X của vùng chính trong các chế độ sao chép. Các xe trượt giữ khoảng cách khi sao chép, nên hầu hết máy in không cần."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Thời gian chuyển xe trượt"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Thời gian để tiếp tục với công cụ trên xe trượt kia, dành cho máy in có hai xe trượt độc lập, trong đó một xe thay công cụ của nó. Khi đó thời gian đổi công cụ chỉ tính cho các công cụ phải lấy từ dock. Đặt 0 để dùng thời gian đổi công cụ cho mọi lần thay. Chỉ dùng cho thống kê."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Khoảng hở đầu phun Y"
 
@@ -21446,6 +21659,14 @@ msgstr "G-code của chế độ IDEX/IQEX"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "G-code hoặc lệnh gọi macro để chèn vào khi bắt đầu in cho từng chế độ."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Quạt xe trượt phụ"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Tên quạt Klipper làm mát các chi tiết của xe trượt phụ. Trong chế độ song song, nó theo mọi tốc độ được đặt cho quạt làm mát phần. Để trống khi firmware điều khiển cả hai quạt."
 
 msgid "Manual Filament Change"
 msgstr "Thay filament thủ công"
@@ -23247,6 +23468,22 @@ msgstr "G-code của chế độ hoạt động IDEX/IQEX"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Mẫu G-code thô của chế độ in song song IDEX/IQEX đang hoạt động, sau khi đánh giá trình giữ chỗ. Các biến toàn cục được định nghĩa ở đây được truyền vào machine_start_gcode."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Loại chế độ IDEX/IQEX đang hoạt động"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Chế độ IDEX/IQEX đang hoạt động làm gì: 'primary', 'copy', 'mirror' hoặc 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Công cụ IDEX/IQEX phụ"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Chỉ số dựa trên không của công cụ đầu tiên in song song với công cụ chính của chế độ IDEX/IQEX đang hoạt động, hoặc -1 nếu không có."
 
 msgid "Volume per extruder"
 msgstr "Khối lượng trên mỗi extruder"
@@ -39777,13 +40014,3 @@ msgid ""
 msgstr ""
 "Tránh cong vênh\n"
 "Bạn có biết rằng khi in vật liệu dễ cong vênh như ABS, tăng nhiệt độ bàn nóng một cách thích hợp có thể giảm xác suất cong vênh không?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Tắt chế độ bình xoắn ốc và đặt số lớp vỏ dưới lớn hơn 0 để chỉnh sửa độ dày vỏ dưới."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Chỉ hiển thị tên máy in có thay đổi đối với cài đặt sẵn máy in, filament và quy trình."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Chỉ tên máy in có cài đặt sẵn máy in người dùng sẽ được hiển thị, và mỗi cài đặt sẵn bạn chọn sẽ được xuất dưới dạng zip."

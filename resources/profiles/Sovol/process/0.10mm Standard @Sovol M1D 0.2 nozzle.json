@@ -5,6 +5,7 @@
     "from": "system",
     "setting_id": "JzE98KBPf96onZYN",
     "instantiation": "true",
+    "profile_nozzle_diameter": "0.2",
     "accel_to_decel_enable": "0",
     "accel_to_decel_factor": "50%",
     "align_infill_direction_to_model": "1",
@@ -31,7 +32,6 @@
     "brim_width": "0",
     "calib_flowrate_topinfill_special_order": "0",
     "combine_brims": "0",
-    "compatible_printers_condition": "",
     "counterbore_hole_bridging": "none",
     "default_acceleration": "6000",
     "default_jerk": "0",
@@ -378,7 +378,6 @@
     "zaa_enabled": "0",
     "zaa_min_z": "0.05",
     "zaa_minimize_perimeter_height": "35",
-    "compatible_printers": [
-        "Sovol M1D 0.2 nozzle"
-    ]
+    "compatible_printers": [],
+    "compatible_printers_condition": "printer_model == \"Sovol M1D\" and (nozzle_diameter[0]==0.2 or nozzle_diameter[1]==0.2 or nozzle_diameter[2]==0.2 or nozzle_diameter[3]==0.2 or nozzle_diameter[4]==0.2 or nozzle_diameter[5]==0.2 or nozzle_diameter[6]==0.2)"
 }

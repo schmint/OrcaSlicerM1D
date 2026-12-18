@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -9120,6 +9120,88 @@ msgstr "เส้นทาง G-code ทับซ้อนกัน"
 msgid "Click for more."
 msgstr "คลิกเพื่อดูเพิ่มเติม"
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% นาที"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% ชม. %2% นาที"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "ตรวจสอบหัวฉีด: ไม่มีหัวฉีดอื่นที่คุ้มค่าสำหรับเพลตนี้"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "การพิมพ์ไส้ในด้วยหัวฉีด %1% mm (%2%) ช่วยประหยัดเวลาได้ประมาณ %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "การพิมพ์ด้วยหัวฉีด %1% mm (%2%) และพิมพ์เฉพาะรายละเอียดเล็กๆ ด้วย %3% mm ช่วยประหยัดเวลาได้ประมาณ %4%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "การพิมพ์ด้วยหัวฉีด %1% mm (%2%) ช่วยประหยัดเวลาได้ประมาณ %3%"
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "พื้นผิวจะหยาบขึ้น เพราะใช้เลเยอร์ %1% mm"
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "พบรายละเอียดเล็กๆ เช่น ตัวอักษรหรือรูขนาดเล็ก ตัวอย่างเช่นที่ความสูงระหว่าง %1% ถึง %2% mm"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "หัวฉีด %1% mm (%2%) พิมพ์ส่วนเหล่านี้ได้เรียบร้อยกว่า และใช้เวลานานขึ้นประมาณ %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "หัวฉีด %1% mm (%2%) พิมพ์ส่วนเหล่านี้ได้เรียบร้อยกว่า"
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "สำหรับการนี้ %1% ต้องใช้หัวฉีด %2% mm และเส้นพลาสติกเดียวกับ %3%"
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "สำหรับการนี้ %1% ต้องใช้เส้นพลาสติกเดียวกับ %2%"
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "สำหรับการนี้ %1% ต้องใช้หัวฉีด %2% mm"
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "พรีเซ็ตกระบวนการจะเปลี่ยนเป็น \"%1%\""
+
 msgid "Cut connectors"
 msgstr "ตัดขั้วต่อ"
 
@@ -9681,6 +9763,76 @@ msgstr "AMS(1 ช่อง)"
 msgid "Not installed"
 msgstr "ไม่ได้ติดตั้ง"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "คลิกเพื่อเปลี่ยนหัวฉีดในการตั้งค่าเครื่องพิมพ์"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "โหมดการพิมพ์"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "ปกติ"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "สำเนา"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "กระจกเงา"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "หัวพิมพ์จะพิมพ์ทีละหัว แต่ละหัวใช้เส้นพลาสติกและหัวฉีดของตัวเอง"
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "หัวพิมพ์สองหัวพิมพ์ชิ้นส่วนเดียวกันพร้อมกัน"
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "หัวพิมพ์สองหัวพิมพ์ชิ้นส่วนและภาพสะท้อนของชิ้นส่วนพร้อมกัน"
+
+# AI Translated
+msgid "Second head"
+msgstr "หัวพิมพ์ที่สอง"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "หัวฉีด %1% mm: เลเยอร์ %2% mm, เส้น %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(หนาเกินไป สูงสุด %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "โหมดสำเนาและกระจกเงาต้องใช้หัวพิมพ์ที่สองที่มีหัวฉีดเดียวกับ T%1% (%2% mm)"
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "หัวพิมพ์ที่สองจะพิมพ์ภาพสะท้อนในเวลาเดียวกัน"
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "หัวพิมพ์ที่สองจะพิมพ์สำเนาในเวลาเดียวกัน"
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "เส้นพลาสติกที่ตั้งไว้สำหรับประเภทเส้น เช่น ไส้ใน จะไม่มีผลที่นี่"
+
 msgid "Configuration incompatible"
 msgstr "การกำหนดค่าเข้ากันไม่ได้"
 
@@ -10074,6 +10226,20 @@ msgstr "ไม่สามารถสไลซ์ได้: มีวัตถ�
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "ไม่สามารถสไลซ์ได้: Prime Tower ทับซ้อนพื้นที่ที่สงวนไว้สำหรับการพิมพ์แบบขนาน IDEX/IQEX (โซนรอง หรือแถบระยะเว้นของแคร่ภายในโซนหลัก)"
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "สลับไปใช้พรีเซ็ตกระบวนการ \"%1%\" สำหรับหัวฉีด %2% mm ที่ใช้อยู่แล้ว"
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "พรีเซ็ตกระบวนการ \"%1%\" สร้างขึ้นสำหรับหัวฉีด %2% mm ที่ใช้อยู่"
+
+# AI Translated
+msgid "Switch"
+msgstr "สลับ"
 
 msgid "Another export job is running."
 msgstr "งานส่งออกอื่นกำลังทำงานอยู่"
@@ -10658,10 +10824,11 @@ msgstr "สามเหลี่ยม: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "ใช้ \"Fix Model\" เพื่อซ่อมแซมตาข่าย"
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "เพลต %1%: เส้นพลาสติก %2% (%3%) มีอุณหภูมิฐานพิมพ์เป็น 0 บน %4% พรีเซ็ตเส้นพลาสติกใช้ 0 สำหรับเพลตที่ไม่เหมาะกับเส้นพลาสติกนั้น หากคุณไม่ได้ตั้งค่านี้โดยตั้งใจ ให้เลือกเพลตอื่น"
 
 # AI Translated
 #, c-format, boost-format
@@ -11124,6 +11291,14 @@ msgstr "หากเปิดใช้งาน OrcaSlicer จะแบ่งส
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "หน่วงเวลาเป็นวินาทีก่อนที่การแบ่งส่วนอัตโนมัติจะเริ่มขึ้น ทำให้สามารถจัดกลุ่มการแก้ไขได้หลายรายการ ใช้ 0 เพื่อสไลซ์ทันที"
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "แนะนำหัวฉีดอื่นหลังสไลซ์"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "สำหรับเครื่องพิมพ์ที่เครื่องมือแต่ละตัวมีหัวฉีดของตัวเอง หากเปิดใช้งาน OrcaSlicer จะตรวจสอบเบื้องหลังว่าหัวฉีดที่ใหญ่กว่าจะช่วยประหยัดเวลา หรือหัวฉีดที่เล็กกว่าจะพิมพ์รายละเอียดเล็กๆ ได้ดีกว่าหรือไม่ แล้วแสดงคำแนะนำ จะไม่มีการเปลี่ยนแปลงใดๆ หากไม่ได้รับความยินยอมจากคุณ"
 
 msgid "Remove mixed temperature restriction"
 msgstr "ลบข้อจำกัดอุณหภูมิแบบผสม"
@@ -12638,10 +12813,6 @@ msgstr "เส้นพลาสติกบางส่วนอาจสลั
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "มีเส้นพลาสติกที่มีแนวโน้มเกิดเส้นใยในไฟล์นี้ เพื่อคุณภาพงานพิมพ์ที่ดีที่สุด เราแนะนำให้สลับการตรวจจับการจับตัวของหัวฉีดเป็นโหมด Auto"
-
-# AI Translated
-msgid "Switch"
-msgstr "สลับ"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15106,6 +15277,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "เส้นพลาสติกเปลี่ยนประเภทการพิมพ์ G-code"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "ขอบยึดชิ้นงาน เส้นล้อมชิ้นงาน หรือส่วนรองรับ ยื่นเข้าไปในพื้นที่ที่สงวนไว้สำหรับการพิมพ์แบบขนาน IDEX/IQEX ซึ่งหัวพิมพ์อาจชนกันได้ ให้ย้ายวัตถุออกห่างจากพื้นที่นั้น"
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15554,6 +15729,12 @@ msgstr "อัตราส่วนการไหลของเส้นพล
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "โหมดขนาน IDEX/IQEX ไม่รองรับเส้นพลาสติกผสม สลับเพลตนี้เป็นโหมดหลัก (Primary)"
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "โหมด IDEX/IQEX \"%1%\" พิมพ์เส้นทางเครื่องมือเดียวกันด้วย T%2% (หัวฉีด %3% mm) และ T%4% (หัวฉีด %5% mm) ทั้งสองต้องใช้เส้นผ่านศูนย์กลางหัวฉีดเท่ากัน"
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -18614,6 +18795,22 @@ msgstr "อย่าพิมพ์การเติมช่องว่าง
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "ความเร็วของการเติมช่องว่าง Gap มักจะมีความกว้างของเส้นไม่สม่ำเสมอ และควรพิมพ์ให้ช้าลง"
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "ปรับความสูงเลเยอร์ตามหัวฉีด"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "พิมพ์วัตถุแต่ละชิ้นด้วยเลเยอร์ที่เหมาะกับหัวฉีดของวัตถุนั้น ความสูงเลเยอร์ใช้กับหัวฉีดที่พรีเซ็ตกระบวนการสร้างขึ้นมา วัตถุที่พิมพ์ด้วยหัวฉีดที่เล็กกว่าจะใช้เศษส่วนของค่านี้ และวัตถุที่พิมพ์ด้วยหัวฉีดที่ใหญ่กว่าเท่านั้นจะใช้พหุคูณที่มากที่สุดของเลเยอร์ของหัวฉีดที่เล็กที่สุดที่เหมาะกับวัตถุนั้น เพื่อให้วัตถุทั้งหมดใช้ Prime Tower ร่วมกันได้ ไส้ในที่พิมพ์ด้วยหัวฉีดที่ใหญ่กว่าผนังด้านนอกจะถูกรวมพิมพ์ครั้งเดียวสำหรับหลายเลเยอร์ วัตถุและช่วงความสูงที่มีความสูงเลเยอร์ของตัวเองจะไม่เปลี่ยนแปลง"
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "หัวฉีดเป้าหมาย"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "เส้นผ่านศูนย์กลางหัวฉีดที่พรีเซ็ตกระบวนการนี้สร้างขึ้นมา หากปรับความสูงเลเยอร์ตามหัวฉีด ค่านี้จะใช้กับหัวฉีดนี้ และหัวฉีดอื่นจะพิมพ์เป็นพหุคูณหรือเศษส่วนของค่านี้ 0 หมายถึงหัวฉีดของรุ่นย่อยเครื่องพิมพ์"
+
 msgid "Precise Z height"
 msgstr "ความสูง Z ที่แม่นยำ"
 
@@ -20622,6 +20819,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "ระยะ (มม.) จากหัวฉีดถึงขอบแคร่ด้านที่อาจเกิดการชนในแนว X ใช้คำนวณความกว้างของแถบกันชนที่แต่ละขอบเขต X"
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "ระยะเว้นการคัดลอก X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "ความกว้าง (mm) ของแถบที่เว้นว่างไว้ที่ขอบ X ของโซนหลักในโหมดสำเนา แคร่จะรักษาระยะห่างระหว่างพิมพ์สำเนา เครื่องพิมพ์ส่วนใหญ่จึงไม่จำเป็นต้องใช้"
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "เวลาสลับแคร่"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "เวลาที่ใช้ในการพิมพ์ต่อด้วยเครื่องมือบนแคร่อีกตัว สำหรับเครื่องพิมพ์ที่มีแคร่อิสระสองตัวซึ่งตัวหนึ่งเปลี่ยนเครื่องมือของตัวเองได้ ในกรณีนี้เวลาเปลี่ยนเครื่องมือจะนับเฉพาะเครื่องมือที่ต้องไปหยิบจากแท่นเก็บ ตั้งเป็น 0 เพื่อใช้เวลาเปลี่ยนเครื่องมือสำหรับทุกการเปลี่ยน ใช้สำหรับสถิติเท่านั้น"
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "ระยะเว้นหัวฉีด Y"
 
@@ -20696,6 +20909,14 @@ msgstr "G-code ของโหมด IDEX/IQEX"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "G-code หรือการเรียกมาโครที่จะแทรกเมื่อเริ่มพิมพ์สำหรับแต่ละโหมด"
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "พัดลมแคร่รอง"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "ชื่อพัดลม Klipper ที่ระบายความร้อนชิ้นงานของแคร่รอง ในโหมดขนาน พัดลมนี้จะตามทุกความเร็วที่ตั้งไว้สำหรับพัดลมระบายความร้อนบางส่วน เว้นว่างไว้หากเฟิร์มแวร์ควบคุมพัดลมทั้งสองตัว"
 
 msgid "Manual Filament Change"
 msgstr "การเปลี่ยนเส้นพลาสติกด้วยตนเอง"
@@ -22490,6 +22711,22 @@ msgstr "G-code ของโหมด IDEX/IQEX ที่ใช้งานอย
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "เทมเพลต G-code ดิบของโหมดการพิมพ์แบบขนาน IDEX/IQEX ที่ใช้งานอยู่ หลังการประเมินตัวยึดตำแหน่ง ตัวแปรส่วนกลางที่กำหนดที่นี่จะส่งต่อไปยัง machine_start_gcode"
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "ชนิดของโหมด IDEX/IQEX ที่ใช้งานอยู่"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "สิ่งที่โหมด IDEX/IQEX ที่ใช้งานอยู่ทำ: 'primary', 'copy', 'mirror' หรือ 'custom'"
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "เครื่องมือ IDEX/IQEX รอง"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "ดัชนีแบบเริ่มจากศูนย์ของเครื่องมือตัวแรกที่พิมพ์ขนานกับเครื่องมือหลักของโหมด IDEX/IQEX ที่ใช้งานอยู่ หรือ -1 หากไม่มี"
 
 msgid "Volume per extruder"
 msgstr "ปริมาณต่อชุดดันเส้น"
@@ -38802,13 +39039,3 @@ msgid ""
 msgstr ""
 "หลีกเลี่ยงการบิดเบี้ยว\n"
 "คุณรู้หรือไม่ว่าเมื่อพิมพ์วัสดุที่มีแนวโน้มที่จะเกิดการบิดเบี้ยว เช่น ABS การเพิ่มอุณหภูมิฐานพิมพ์อย่างเหมาะสมสามารถลดความน่าจะเป็นของการบิดเบี้ยวได้"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "ปิดใช้งานโหมดแจกันเกลียว และตั้งค่าเลเยอร์ผนังด้านล่างให้มากกว่าศูนย์เพื่อแก้ไขความหนาผนังด้านล่าง"
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "แสดงเฉพาะชื่อเครื่องพิมพ์ที่มีการเปลี่ยนแปลงเครื่องพิมพ์ เส้นพลาสติก และการตั้งค่าล่วงหน้าของกระบวนการ"
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "เฉพาะชื่อเครื่องพิมพ์ที่มีการตั้งค่าเครื่องพิมพ์ล่วงหน้าของผู้ใช้เท่านั้นที่จะแสดง และการตั้งค่าล่วงหน้าแต่ละรายการที่คุณเลือกจะถูกส่งออกเป็นไฟล์ ZIP"

@@ -786,7 +786,13 @@ void ConfigManipulation::toggle_print_fff_options(DynamicPrintConfig *config, in
         const auto &printer_cfg = preset_bundle->printers.get_edited_preset().config;
         const auto &nozzles     = printer_cfg.option<ConfigOptionFloats>("nozzle_diameter")->values;
         const auto [min_nozzle, max_nozzle] = std::minmax_element(nozzles.begin(), nozzles.end());
-        toggle_line("layer_height_by_nozzle", *max_nozzle - *min_nozzle > EPSILON);
+        // A profile made for another nozzle than all of the printer's adapts to them as well.
+        const auto *profile_nozzle = config->option<ConfigOptionFloat>("profile_nozzle_diameter");
+        const bool  by_nozzle      = *max_nozzle - *min_nozzle > EPSILON ||
+                                     (profile_nozzle != nullptr && profile_nozzle->value > 0. && std::abs(profile_nozzle->value - *max_nozzle) > EPSILON);
+        toggle_line("layer_height_by_nozzle", by_nozzle);
+        toggle_line("profile_nozzle_diameter", by_nozzle);
+        toggle_field("profile_nozzle_diameter", config->opt_bool("layer_height_by_nozzle"));
         const auto *belt_opt = printer_cfg.option<ConfigOptionBool>("belt_printer");
         if (belt_opt)
             is_belt_printer = belt_opt->value;

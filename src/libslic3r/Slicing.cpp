@@ -249,6 +249,24 @@ int nozzle_layer_multiple(double nozzle, double reference_nozzle, double layer_h
     return std::max(1, std::min(int(nozzle / reference_nozzle + EPSILON), int(max_layer_height / layer_height + EPSILON)));
 }
 
+double nozzle_layer_height(double nozzle, double profile_nozzle, double layer_height, double min_layer_height, double max_layer_height)
+{
+    if (profile_nozzle < EPSILON || layer_height < EPSILON || nozzle > profile_nozzle - EPSILON)
+        return layer_height * nozzle_layer_multiple(nozzle, profile_nozzle, layer_height, max_layer_height);
+    if (max_layer_height <= 0.)
+        max_layer_height = 0.75 * nozzle;
+    const double target = layer_height * nozzle / profile_nozzle;
+    double       best   = 0.;
+    for (int divisor = 1; layer_height / divisor >= std::max(min_layer_height, 0.01) - EPSILON; ++ divisor) {
+        const double height = layer_height / divisor;
+        // The thicker one of two that are as near.
+        if (height <= max_layer_height + EPSILON && (best == 0. || std::abs(height - target) < std::abs(best - target) - EPSILON))
+            best = height;
+    }
+    // Rather thinner than the nozzle allows than thicker.
+    return best > 0. ? best : layer_height / std::ceil(layer_height / max_layer_height - EPSILON);
+}
+
 // Orca: Fills the gaps between the height ranges with the regular layer height and starts a range of thinner layers at the
 // bottom of the thick layer that would reach into it.
 static std::vector<std::pair<t_layer_height_range, coordf_t>> end_thick_layers_before_thin_ranges(

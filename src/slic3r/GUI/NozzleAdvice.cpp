@@ -18,6 +18,7 @@
 #include <boost/system/error_code.hpp>
 #include <boost/thread/thread.hpp>
 
+#include <wx/numformatter.h>
 #include <wx/string.h>
 
 #include "libslic3r/AppConfig.hpp"
@@ -67,6 +68,14 @@ bool has_tool_nozzles(PresetBundle &bundle)
     return diameter != nullptr && diameter->size() > 1 && !bundle.is_bbl_vendor() && !config.opt_bool("single_extruder_multi_material");
 }
 
+std::string automatic_print_preset(PresetBundle &bundle, double nozzle)
+{
+    const Preset &selected = bundle.prints.get_edited_preset();
+    if (!selected.is_system || bundle.prints.current_is_dirty())
+        return {};
+    return bundle.print_preset_for_nozzle(nozzle);
+}
+
 namespace {
 
 // A tool for a proposal and what it still lacks.
@@ -83,6 +92,7 @@ struct Advice
     Tool           tool;
     double         seconds { 0. }; // print time of the plate with this proposal
     double         object_layer_height { 0. };
+    std::string    print_preset; // the print preset the proposal switches to, see update_process_for_nozzles() of the plater
     bool           shown { false };
 };
 
@@ -159,11 +169,15 @@ std::pair<double, double> layer_height_limits(PresetBundle &bundle, double nozzl
     return { 0.2 * nozzle, 0.75 * nozzle };
 }
 
-// The configuration the plate would be sliced with after equipping the tool. The presets are only changed meanwhile.
-DynamicPrintConfig config_with_tool(PresetBundle &bundle, PartPlate &plate, const Tool &tool, double nozzle, int main)
+// The configuration the plate would be sliced with after equipping the tool. If the objects come to print with `nozzle`
+// only, the print preset made for it takes over, which goes to `print_preset`. The presets are only changed meanwhile.
+DynamicPrintConfig config_with_tool(PresetBundle &bundle, PartPlate &plate, const Tool &tool, double nozzle, int main, bool objects_move,
+                                    std::string &print_preset)
 {
     DynamicPrintConfig            &printer          = bundle.printers.get_edited_preset().config;
+    DynamicPrintConfig            &process          = bundle.prints.get_edited_preset().config;
     const DynamicPrintConfig       printer_backup   = printer;
+    const DynamicPrintConfig       process_backup   = process;
     const std::vector<std::string> filaments_backup = bundle.filament_presets;
 
     if (tool.needs_nozzle) {
@@ -178,6 +192,11 @@ DynamicPrintConfig config_with_tool(PresetBundle &bundle, PartPlate &plate, cons
         filament = bundle.filament_presets[main - 1];
     if (tool.needs_nozzle || tool.needs_filament)
         filament = bundle.filament_preset_for_nozzle(filament, nozzle);
+    print_preset.clear();
+    if (objects_move)
+        print_preset = automatic_print_preset(bundle, nozzle);
+    if (const Preset *preset = print_preset.empty() ? nullptr : bundle.prints.find_preset(print_preset))
+        process = preset->config;
 
     std::vector<int>       filament_maps = plate.get_real_filament_maps(bundle.project_config);
     std::vector<int>       volume_maps   = plate.get_filament_volume_maps();
@@ -187,6 +206,7 @@ DynamicPrintConfig config_with_tool(PresetBundle &bundle, PartPlate &plate, cons
     config.apply(*plate.config());
 
     printer                 = printer_backup;
+    process                 = process_backup;
     bundle.filament_presets = filaments_backup;
     return config;
 }
@@ -202,6 +222,9 @@ wxString duration_text(double seconds)
 }
 
 wxString diameter_text(double diameter) { return from_u8(format("%1%", std::round(diameter * 100.) / 100.)); }
+
+// Heights in the same format as the nozzle summary of the sidebar.
+wxString height_text(double height, int precision) { return wxNumberFormatter::ToString(height, precision); }
 
 } // namespace
 
@@ -251,6 +274,7 @@ struct NozzleAdvice::Run
     Vec3d                            plate_origin { Vec3d::Zero() };
     int                              main_filament { 0 };
     double                           main_nozzle { 0. };
+    double                           layer_height { 0. }; // of the objects, made for the main nozzle
     double                           seconds { 0. }; // print time without any change
     std::vector<ObjectCrossSections> objects;
 
@@ -296,7 +320,6 @@ void NozzleAdvice::start(PartPlate &plate, const GCodeProcessorResult &result)
     if (!wxGetApp().app_config->get_bool("suggest_nozzles") || !has_tool_nozzles(bundle) || plate.fff_print() == nullptr)
         return;
     const Print              &print   = *plate.fff_print();
-    const DynamicPrintConfig &process = bundle.prints.get_edited_preset().config;
     if (print.objects().empty() || !print.is_step_done(psGCodeExport) || print.config().spiral_mode.value || print.config().print_sequence == PrintSequence::ByObject)
         return;
     // Two heads printing at the same time need the same nozzle.
@@ -322,7 +345,8 @@ void NozzleAdvice::start(PartPlate &plate, const GCodeProcessorResult &result)
         if (std::none_of(run->objects.begin(), run->objects.end(), [id](const ObjectCrossSections &known) { return known.object_id == id; }))
             run->objects.push_back(object_cross_sections(*object));
     }
-    run->main_nozzle = print.config().nozzle_diameter.get_at(run->main_filament - 1);
+    run->main_nozzle  = print.config().nozzle_diameter.get_at(run->main_filament - 1);
+    run->layer_height = print.objects().front()->config().layer_height.value;
 
     const std::vector<double> sizes = nozzle_sizes(bundle);
     // A nozzle that is mounted already and loaded with the same material comes first, then the largest one.
@@ -349,7 +373,7 @@ void NozzleAdvice::start(PartPlate &plate, const GCodeProcessorResult &result)
         for (const GCodeProcessorResult::MoveVertex &move : result.moves)
             if (move.type == EMoveType::Extrude && move.extrusion_role == erInternalInfill)
                 infill_seconds += move.time[size_t(PrintEstimatedStatistics::ETimeMode::Normal)];
-        const double layer_height   = process.opt_float("layer_height");
+        const double layer_height   = run->layer_height;
         const double infill_height  = nozzle_layer_multiple(larger, run->main_nozzle, layer_height, layer_height_limits(bundle, larger).second) * layer_height;
         // Both tools stay mounted on their own carriages, or they are fetched from the dock every time.
         const ToolChangeTimes changes(print.config());
@@ -391,7 +415,7 @@ void NozzleAdvice::start(PartPlate &plate, const GCodeProcessorResult &result)
         [this]() {
             PresetBundle &bundle       = *wxGetApp().preset_bundle;
             Run          &run          = *m_run;
-            const double  layer_height = bundle.prints.get_edited_preset().config.opt_float("layer_height");
+            const double  layer_height = run.layer_height;
             const double  first_layer  = bundle.prints.get_edited_preset().config.opt_float("initial_layer_print_height");
 
             auto propose = [&](NozzleProposal::Kind kind, double nozzle, const std::vector<FineDetails> *details) {
@@ -461,7 +485,7 @@ void NozzleAdvice::next_trial()
         return;
     }
 
-    const Advice &advice = run.advices[run.current];
+    Advice       &advice = run.advices[run.current];
     PartPlate    *plate  = m_plater->get_partplate_list().get_plate(run.plate_index);
     if (plate == nullptr)
         return;
@@ -472,7 +496,8 @@ void NozzleAdvice::next_trial()
     run.trial->set_status_silent();
     run.trial->set_plate_index(run.plate_index);
     run.trial->set_plate_origin(run.plate_origin);
-    run.trial->apply(model, config_with_tool(*wxGetApp().preset_bundle, *plate, advice.tool, advice.proposal.nozzle_diameter, run.main_filament));
+    run.trial->apply(model, config_with_tool(*wxGetApp().preset_bundle, *plate, advice.tool, advice.proposal.nozzle_diameter, run.main_filament,
+                                             advice.proposal.kind == NozzleProposal::Kind::CoarseObjects, advice.print_preset));
 
     m_run->in_background(
         [run = m_run.get()]() {
@@ -503,7 +528,6 @@ void NozzleAdvice::finish_trial()
         BOOST_LOG_TRIVIAL(info) << "Nozzle advice: proposal " << int(advice.proposal.kind) << " with " << advice.proposal.nozzle_diameter << " mm takes "
                                 << advice.seconds << " s instead of " << run.seconds << " s";
 
-        PresetBundle  &bundle = *wxGetApp().preset_bundle;
         const wxString nozzle = diameter_text(advice.proposal.nozzle_diameter);
         const wxString tool   = wxString::Format("T%d", advice.tool.filament);
         wxString       text;
@@ -526,14 +550,14 @@ void NozzleAdvice::finish_trial()
                 // TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
                 text = format_wxstr(_L("Printing with a %1% mm nozzle (%2%) saves about %3%."), nozzle, tool, duration_text(saved));
             // TRN %1% is a layer height in millimeters.
-            text += "\n" + format_wxstr(_L("The surface gets coarser, with layers of %1% mm."), diameter_text(advice.object_layer_height));
+            text += "\n" + format_wxstr(_L("The surface gets coarser, with layers of %1% mm."), height_text(advice.object_layer_height, 2));
             break;
         }
         case NozzleProposal::Kind::FineDetails: {
             const t_layer_height_range &range = advice.proposal.objects.front().detail_ranges.front();
             // TRN %1% and %2% are heights above the print bed in millimeters.
             text = format_wxstr(_L("Fine details such as lettering or small holes found, for example between %1% and %2% mm height."),
-                                from_u8(format("%.1f", range.first)), from_u8(format("%.1f", range.second)));
+                                height_text(range.first, 1), height_text(range.second, 1));
             text += "\n";
             if (saved < 0.)
                 // TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
@@ -546,19 +570,20 @@ void NozzleAdvice::finish_trial()
         }
 
         if (!text.empty()) {
-            if (advice.tool.needs_filament) {
-                const std::string &filament = bundle.filament_presets[run.main_filament - 1];
-                const Preset      *preset   = bundle.filaments.find_preset(filament);
-                text += "\n";
-                if (advice.tool.needs_nozzle)
-                    // TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the name of a filament.
-                    text += format_wxstr(_L("%1% needs a %2% mm nozzle and the filament %3% for it."), tool, nozzle, preset && !preset->alias.empty() ? preset->alias : filament);
-                else
-                    // TRN %1% is a tool such as T2 and %2% the name of a filament.
-                    text += format_wxstr(_L("%1% needs the filament %2% for it."), tool, preset && !preset->alias.empty() ? preset->alias : filament);
-            } else if (advice.tool.needs_nozzle)
+            // Applying copies the filament and its color from the main tool, in the variant for the nozzle.
+            const wxString main_tool = wxString::Format("T%d", run.main_filament);
+            if (advice.tool.needs_filament && advice.tool.needs_nozzle)
+                // TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+                text += "\n" + format_wxstr(_L("%1% needs a %2% mm nozzle and the same filament as %3% for it."), tool, nozzle, main_tool);
+            else if (advice.tool.needs_filament)
+                // TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+                text += "\n" + format_wxstr(_L("%1% needs the same filament as %2% for it."), tool, main_tool);
+            else if (advice.tool.needs_nozzle)
                 // TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
                 text += "\n" + format_wxstr(_L("%1% needs a %2% mm nozzle for it."), tool, nozzle);
+            if (!advice.print_preset.empty())
+                // TRN %1% is the name of a process preset.
+                text += "\n" + format_wxstr(_L("The process preset changes to \"%1%\"."), from_u8(advice.print_preset));
             advice.shown = true;
             m_notifications.push_nozzle_advice_notification(into_u8(text), _u8L("Apply"), [this, index = run.current](wxEvtHandler *) {
                 // Accepting closes the notification that is just being drawn.

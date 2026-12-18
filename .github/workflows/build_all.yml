@@ -241,6 +241,54 @@ jobs:
         run: |
           chmod +x validator-bin/OrcaSlicer_profile_validator
           ./validator-bin/OrcaSlicer_profile_validator -p "${{ github.workspace }}/resources/profiles" -s -l 2
+  # M1D fork: put the Windows portable builds of a release/m1d-* branch on a draft
+  # pre-release, so a beta is published from GitHub by hand. The zip holds an empty
+  # data_dir folder, which keeps the beta's settings apart from an installed OrcaSlicer.
+  m1d_beta_draft:
+    name: M1D beta draft release
+    needs: [build_windows, unit_tests_windows_x64]
+    if: ${{ !cancelled() && needs.unit_tests_windows_x64.result == 'success' && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/m1d-') && github.repository != 'OrcaSlicer/OrcaSlicer' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Download Windows portable builds
+        uses: actions/download-artifact@v8
+        with:
+          pattern: OrcaSlicer_Windows_V*_portable
+          path: artifacts
+      - name: Upload to the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ver=$(grep 'set(SoftFever_VERSION' version.inc | cut -d '"' -f2)
+          prefix="v${ver}-m1d-beta."
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | [.tag_name, (.draft|tostring)] | @tsv')
+          # Reuse the open draft; otherwise number the next beta after the published ones.
+          tag=$(printf '%s\n' "$releases" | awk -F'\t' -v p="$prefix" 'index($1, p) == 1 && $2 == "true" {print $1; exit}')
+          if [ -z "$tag" ]; then
+            n=$(printf '%s\n' "$releases" | awk -F'\t' -v p="$prefix" 'index($1, p) == 1 {c++} END {print c + 1}')
+            tag="${prefix}${n}"
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --prerelease --target "$GITHUB_SHA" \
+              --title "OrcaSlicer M1D ${ver} beta ${n} (untested)" --notes "Draft: release notes follow."
+          else
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
+          fi
+          files=()
+          for dir in artifacts/OrcaSlicer_Windows_V*_portable; do
+            arch=$(basename "$dir" | sed -E 's/.*_(x64|arm64)_portable$/\1/')
+            name="OrcaSlicer_${tag#v}_Windows_${arch}_portable"
+            mkdir -p "pkg/$name/data_dir"
+            cp -a "$dir/." "pkg/$name/"
+            (cd pkg && zip -qr "../$name.zip" "$name")
+            files+=("$name.zip")
+          done
+          [ ${#files[@]} -gt 0 ] || { echo "::error::No Windows portable build found."; exit 1; }
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber "${files[@]}"
+          echo "Draft release $tag: ${files[*]}"
   publish_test_results:
     name: Publish Test Results
     needs: [unit_tests_linux_x86_64, unit_tests_linux_aarch64, unit_tests_windows_x64, unit_tests_windows_arm64, unit_tests_macos_arm64, unit_tests_flatpak_x86_64, unit_tests_flatpak_aarch64]

@@ -129,6 +129,9 @@ static_assert(IsTriviallyCopyable<SlicingParameters>::value, "SlicingParameters 
 // Orca: how many layers of `layer_height`, made for `reference_nozzle`, a larger nozzle combines into one of its own.
 // Without a limit of its own the nozzle prints layers up to three quarters of its diameter. At least 1.
 int nozzle_layer_multiple(double nozzle, double reference_nozzle, double layer_height, double max_layer_height);
+// Orca: the layer height of a nozzle under a profile made for another one, so that the layers of both line up: the
+// multiple above for a larger nozzle, for a smaller one the fraction nearest to the layer height scaled to the nozzle.
+double nozzle_layer_height(double nozzle, double profile_nozzle, double layer_height, double min_layer_height, double max_layer_height);
 
 // The two slicing parameters lead to the same layering as long as the variable layer thickness is not in action.
 inline bool equal_layering(const SlicingParameters &sp1, const SlicingParameters &sp2)

@@ -506,6 +506,10 @@ public:
     // made for a nozzle of `nozzle_diameter`. Vendor profiles name such presets "<material> @0.8 nozzle" next to
     // "<material>", which serves every diameter without a preset of its own. Returns `name` if there is none.
     std::string                 filament_preset_for_nozzle(const std::string &name, double nozzle_diameter) const;
+    // Orca: the system print preset made for a nozzle of `nozzle_diameter` (see profile_nozzle_diameter) that comes
+    // nearest to the edited one, with its layer height scaled to that nozzle. Empty if the edited preset is made for
+    // that nozzle already, or if there is none that suits the edited printer.
+    std::string                 print_preset_for_nozzle(double nozzle_diameter) const;
     Preset *                    get_similar_printer_preset(std::string printer_model, std::string printer_variant);
 
     PresetCollection            prints;

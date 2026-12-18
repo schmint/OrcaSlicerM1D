@@ -1071,6 +1071,37 @@ TEST_CASE("Installed slot filaments keep their slots when selections reload", "[
     CHECK(restarted.filament_presets == slots);
 }
 
+TEST_CASE("A print preset for another nozzle is the one nearest to the selected preset", "[Preset][Bundle]")
+{
+    PresetBundle bundle;
+    Preset&      printer = add_inmemory_preset(bundle.printers, "Test Printer");
+    printer.config.option<ConfigOptionFloats>("nozzle_diameter")->values = {0.4, 0.8};
+    bundle.printers.select_preset_by_name("Test Printer", true);
+    const auto add_print = [&bundle](const std::string& name, double nozzle, double layer_height, const std::string& condition = {}) {
+        Preset& preset   = add_inmemory_preset(bundle.prints, name);
+        preset.is_system = true;
+        preset.config.set("profile_nozzle_diameter", nozzle);
+        preset.config.set("layer_height", layer_height);
+        preset.config.set("compatible_printers_condition", condition);
+    };
+    add_print("0.20mm Standard @Test 0.4 nozzle", 0.4, 0.2);
+    add_print("0.20mm Strength @Test 0.4 nozzle", 0.4, 0.2);
+    add_print("0.40mm Standard @Test 0.8 nozzle", 0.8, 0.4);
+    add_print("0.40mm Strength @Test 0.8 nozzle", 0.8, 0.4);
+    add_print("0.56mm Standard @Test 0.8 nozzle", 0.8, 0.56);
+    add_print("0.30mm Standard @Test 0.6 nozzle", 0.6, 0.3, "nozzle_diameter[0]==0.6 or nozzle_diameter[1]==0.6");
+
+    bundle.prints.select_preset_by_name("0.20mm Strength @Test 0.4 nozzle", true);
+    // The layer height scales with the nozzle, and the kind stays.
+    CHECK(bundle.print_preset_for_nozzle(0.8) == "0.40mm Strength @Test 0.8 nozzle");
+    // Already made for the nozzle.
+    CHECK(bundle.print_preset_for_nozzle(0.4).empty());
+    // The printer has no 0.6 mm nozzle.
+    CHECK(bundle.print_preset_for_nozzle(0.6).empty());
+    bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->values = {0.4, 0.6};
+    CHECK(bundle.print_preset_for_nozzle(0.6) == "0.30mm Standard @Test 0.6 nozzle");
+}
+
 TEST_CASE("Filament slots of a tool changer load with presets for the nozzles of their tools", "[Preset][Bundle]")
 {
     PresetBundle bundle;

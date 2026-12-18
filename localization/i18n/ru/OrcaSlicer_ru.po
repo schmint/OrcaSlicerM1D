@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -8930,6 +8930,88 @@ msgstr "Перекрытие пути G-кода"
 msgid "Click for more."
 msgstr "Нажмите для подробностей."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% мин"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% ч %2% мин"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Проверка сопел: для этого стола никакое другое сопло не выгодно."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Печать заполнения соплом %1% мм (%2%) экономит около %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "Печать соплом %1% мм (%2%), а мелких деталей — соплом %3% мм экономит около %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Печать соплом %1% мм (%2%) экономит около %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Поверхность станет грубее, со слоями %1% мм."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Найдены мелкие детали, например надписи или маленькие отверстия, скажем на высоте от %1% до %2% мм."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Сопло %1% мм (%2%) напечатает их чище, но это займёт примерно на %3% дольше."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Сопло %1% мм (%2%) напечатает их чище."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Для этого %1% нужно сопло %2% мм и тот же материал, что у %3%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Для этого %1% нужен тот же материал, что у %2%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Для этого %1% нужно сопло %2% мм."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "Профиль процесса меняется на «%1%»."
+
 msgid "Cut connectors"
 msgstr "Вырезанные соединения"
 
@@ -9438,6 +9520,76 @@ msgstr "AMS (1 слот)"
 msgid "Not installed"
 msgstr "Не подключена"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Нажмите, чтобы изменить сопло в настройках принтера"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Режим печати"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Обычный"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Копия"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Зеркало"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Головы печатают одна за другой, каждая своим материалом и соплом."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Две головы одновременно печатают одну и ту же часть."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Две головы одновременно печатают часть и её зеркальное отражение."
+
+# AI Translated
+msgid "Second head"
+msgstr "Вторая голова"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "Сопло %1% мм: слои %2% мм, линии %3% мм"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(слишком толстый, не более %1% мм)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Для копии и зеркала нужна вторая голова с тем же соплом, что у T%1% (%2% мм)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Вторая голова одновременно печатает зеркальное отражение."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Вторая голова одновременно печатает копию."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Материалы, заданные для типов линий, например для заполнения, здесь не применяются."
+
 msgid "Configuration incompatible"
 msgstr "Несовместимый профиль"
 
@@ -9825,6 +9977,19 @@ msgstr "Внимание: модель пересекает область пе�
 
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Внимание: черновая башня пересекает область печати другой головы в режиме IMEX (или не обеспечивает требуемый отступ от неё). Нарезка невозможна."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Выбран профиль процесса «%1%» для используемого сопла %2% мм."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "Профиль процесса «%1%» предназначен для используемого сопла %2% мм."
+
+msgid "Switch"
+msgstr "Переключить"
 
 msgid "Another export job is running."
 msgstr "Уже идёт другой процесс экспорта."
@@ -10389,10 +10554,11 @@ msgstr "Треугольников: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Используйте «Восстановить» для исправления сетки."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Стол %1%: материал %2% (%3%) имеет температуру стола 0 на %4%. Профили материалов используют 0 для столов, не подходящих материалу; если вы не задали это намеренно, выберите другой стол."
 
 # AI Translated
 # Needs human review: Reordered so the placeholders follow the English order (plate, bed type, filament number, filament name); check the wording.
@@ -10841,6 +11007,14 @@ msgstr "Автоматически запускать нарезку при вн
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Ожидание перед запуском нарезки, позволяет вносить несколько изменений подряд. 0 – запускать без ожидания."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Предлагать другие сопла после нарезки"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Для принтеров, инструменты которых имеют собственные сопла. Если включено, OrcaSlicer в фоне проверяет, сэкономит ли время сопло большего диаметра или напечатает ли сопло меньшего диаметра мелкие детали лучше, и показывает предложение. Без вашего согласия ничего не меняется."
 
 msgid "Remove mixed temperature restriction"
 msgstr "Игнорировать перепад температур"
@@ -12285,9 +12459,6 @@ msgstr "Некоторые материалы могут переключать�
 
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "В текущем проекте есть материал, склонный к образованию паутины. Во избежание проблем с качеством рекомендуется включить автоматический режим обнаружения налипаний на сопло."
-
-msgid "Switch"
-msgstr "Переключить"
 
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
 msgstr "Если «Калибровка динамики потока» установлена в «Авто/Вкл», система будет использовать значение ручной калибровки или значение по умолчанию и пропустит процесс калибровки. Ручную калибровку TPU можно выполнить на странице «Калибровка»."
@@ -14704,6 +14875,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "G-код при смене типа линии с этим материалом"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Кайма, юбка или поддержка заходит в область, зарезервированную для параллельной печати IMEX, где печатающие головы могут столкнуться. Отодвиньте объекты дальше от этой области."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15132,6 +15307,12 @@ msgstr "Коэффициент потока материала %1% не може
 
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Смешивание цветов не поддерживается в режимах IMEX. Требуется основной режим."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "Режим IMEX «%1%» печатает одни и те же траектории инструментом T%2% (сопло %3% мм) и T%4% (сопло %5% мм). Обоим нужен одинаковый диаметр сопла."
 
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
 #, boost-format
@@ -18143,6 +18324,22 @@ msgstr "Пропускать щели короче указанного поро
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Скорость заполнения щелей. Для надёжного заполнения рекомендуется печатать медленнее, поскольку ширина таких мест зачастую непостоянна и требует быстрого изменения потока."
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Подбирать высоту слоя под сопло"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Печатает каждый объект слоями, подходящими для его сопел. Высота слоя относится к соплу, для которого предназначен профиль процесса. Объекты, печатаемые соплом меньшего диаметра, используют её долю, а объекты, печатаемые только соплами большего диаметра, — наибольшее подходящее им кратное слоёв самого маленького сопла, чтобы все объекты могли использовать общую черновую башню. Заполнение, печатаемое соплом большего диаметра, чем внешние периметры, объединяется на несколько слоёв. Объекты и диапазоны высот с собственной высотой слоя не изменяются."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Предназначен для сопла"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Диаметр сопла, для которого предназначен этот профиль процесса. Если высота слоя подбирается под сопло, она относится к этому соплу, а остальные сопла печатают её кратное или долю. 0 означает сопло варианта принтера."
+
 msgid "Precise Z height"
 msgstr "Точная высота по Z"
 
@@ -20166,6 +20363,22 @@ msgstr "Отступ от сопла по X"
 msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. Used to calculate the width of the collision exclusion strip at each X boundary."
 msgstr "Расстояние (мм) от оси сопла до края головы со стороны возможного столкновения с другой головой на оси X. Требуется для исключения столкновений между соседними головами."
 
+# AI Translated
+msgid "Copy Clearance X"
+msgstr "Зазор копии по X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Ширина (мм) полосы, оставляемой свободной на границе X основной зоны в режимах копии. Каретки при копировании держат дистанцию, поэтому большинству принтеров зазор не нужен."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Время смены каретки"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Время, нужное, чтобы продолжить печать инструментом на другой каретке, для принтеров с двумя независимыми каретками, одна из которых меняет свои инструменты. Время смены инструмента тогда учитывается только для инструментов, которые нужно забрать из дока. Укажите 0, чтобы использовать время смены инструмента для каждой смены. Только для статистики."
+
 msgid "Nozzle Clearance Y"
 msgstr "Отступ от сопла по Y"
 
@@ -20225,6 +20438,14 @@ msgstr "G-код режима IMEX"
 
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "Команды G-кода или вызовы макросов, вставляемые в начале печати для каждого режима."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Вентилятор дополнительной каретки"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Имя вентилятора Klipper, охлаждающего печатаемые детали дополнительной каретки. В параллельном режиме он повторяет каждую скорость, заданную для вентилятора обдува модели. Оставьте пустым, если прошивка управляет обоими вентиляторами."
 
 msgid "Manual Filament Change"
 msgstr "Ручная смена прутка"
@@ -22024,6 +22245,23 @@ msgstr "G-код текущего режима IMEX"
 
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Готовый фрагмент G-кода для выбранного режима IMEX после вычисления переменных. Глобальные переменные, определённые здесь, передаются в machine_start_gcode."
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different placeholder: the kind of the mode, not its index; follows the human wording of the neighbouring entries
+msgid "IDEX/IQEX active mode kind"
+msgstr "Тип текущего режима IMEX"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Что делает активный режим IMEX: 'primary', 'copy', 'mirror' или 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Дополнительный инструмент IMEX"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Индекс (начинается с нуля) первого инструмента, печатающего параллельно с основным инструментом активного режима IMEX, или -1, если такого нет."
 
 msgid "Volume per extruder"
 msgstr "Объём для каждого экструдера"
@@ -38382,13 +38620,3 @@ msgid ""
 msgstr ""
 "Предотвращение коробления материала\n"
 "Знаете ли вы, что при печати материалами, склонными к короблению, таких как ABS, повышение температуры подогреваемого стола может снизить эту вероятность?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Отключите режим вазы и задайте для «Сплошных слоёв снизу» значение больше нуля, чтобы изменить толщину оболочки снизу."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Будут отображаться только изменённые профили принтеров, материалов и настроек печати."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Будут отображаться только изменённые профили принтеров. Все они будут экспортированы в единый zip-файл."

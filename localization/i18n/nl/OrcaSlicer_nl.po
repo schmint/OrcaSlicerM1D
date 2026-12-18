@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9805,6 +9805,88 @@ msgid "Click for more."
 msgstr "Klik voor meer informatie."
 
 # AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% min"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% u %2% min"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Mondstukcontrole: geen ander mondstuk is de moeite waard voor dit printbed."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "De vulling printen met een mondstuk van %1% mm (%2%) bespaart ongeveer %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "Printen met een mondstuk van %1% mm (%2%) en alleen de fijne details met %3% mm bespaart ongeveer %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Printen met een mondstuk van %1% mm (%2%) bespaart ongeveer %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Het oppervlak wordt grover, met lagen van %1% mm."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Fijne details gevonden, zoals tekst of kleine gaten, bijvoorbeeld tussen %1% en %2% mm hoogte."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "Een mondstuk van %1% mm (%2%) print ze netter en duurt ongeveer %3% langer."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "Een mondstuk van %1% mm (%2%) print ze netter."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Daarvoor heeft %1% een mondstuk van %2% mm en hetzelfde filament als %3% nodig."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Daarvoor heeft %1% hetzelfde filament als %2% nodig."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Daarvoor heeft %1% een mondstuk van %2% mm nodig."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "De procesvoorinstelling wordt “%1%”."
+
+# AI Translated
 msgid "Cut connectors"
 msgstr "Snijverbindingsstukken"
 
@@ -10405,6 +10487,76 @@ msgstr "AMS(1 slot)"
 msgid "Not installed"
 msgstr "Niet geïnstalleerd"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Klik om het mondstuk te wijzigen in de printerinstellingen"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Printmodus"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Normaal"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopie"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Spiegel"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "De printkoppen printen na elkaar, elk met een eigen filament en mondstuk."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Twee printkoppen printen tegelijk hetzelfde onderdeel."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Twee printkoppen printen tegelijk het onderdeel en zijn spiegelbeeld."
+
+# AI Translated
+msgid "Second head"
+msgstr "Tweede printkop"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "Mondstuk %1% mm: lagen %2% mm, lijnen %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(te dik, hoogstens %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopie en spiegel hebben een tweede printkop nodig met hetzelfde mondstuk als T%1% (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "De tweede printkop print tegelijk een spiegelbeeld."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "De tweede printkop print tegelijk een kopie."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Filamenten die voor lijntypes zoals vulling zijn ingesteld, gelden hier niet."
+
 msgid "Configuration incompatible"
 msgstr "De configuratie is niet geschikt"
 
@@ -10833,6 +10985,20 @@ msgstr "Kan niet slicen: een object overlapt een gebied dat is gereserveerd voor
 # Needs human review: Prime tower glossary cell is unsettled (Prime toren / Afveegblok); used 'prime toren' as in other AI entries
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Kan niet slicen: de prime toren overlapt een gebied dat is gereserveerd voor IDEX/IQEX-parallel printen (een secundaire zone, of een vrijloopstrook voor de wagen binnen de primaire zone)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Overgeschakeld naar procesvoorinstelling “%1%” voor het gebruikte mondstuk van %2% mm."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "Procesvoorinstelling “%1%” is gemaakt voor het gebruikte mondstuk van %2% mm."
+
+# AI Translated
+msgid "Switch"
+msgstr "Wisselen"
 
 msgid "Another export job is running."
 msgstr "Er is reeds een export taak actief."
@@ -11455,10 +11621,11 @@ msgstr "Driehoeken: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Gebruik \"Repareer model\" om de mesh te repareren."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Printbed %1%: filament %2% (%3%) heeft een bedtemperatuur van 0 op de %4%. Filamentvoorinstellingen gebruiken 0 voor printbedden die niet bij het filament passen; als je dit niet bewust hebt ingesteld, kies dan een ander printbed."
 
 # AI Translated
 #, c-format, boost-format
@@ -11970,6 +12137,14 @@ msgstr "Indien ingeschakeld slicet OrcaSlicer automatisch opnieuw wanneer sliceg
 # AI Translated
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Vertraging in seconden voordat het automatisch slicen begint, zodat meerdere bewerkingen kunnen worden gegroepeerd. Gebruik 0 om direct te slicen."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Na het slicen andere mondstukken voorstellen"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Voor printers waarvan de tools een eigen mondstuk hebben. Indien ingeschakeld controleert OrcaSlicer op de achtergrond of een groter mondstuk tijd zou besparen of een kleiner mondstuk fijne details beter zou printen, en toont een voorstel. Zonder jouw toestemming wordt niets gewijzigd."
 
 # AI Translated
 msgid "Remove mixed temperature restriction"
@@ -13578,10 +13753,6 @@ msgstr "Sommige filamenten kunnen tijdens het printen tussen extruders wisselen.
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "Dit bestand bevat filament dat gevoelig is voor draadvorming. Voor de beste printkwaliteit raden we aan de klontdetectie op het mondstuk op de automatische modus te zetten."
-
-# AI Translated
-msgid "Switch"
-msgstr "Wisselen"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -16213,6 +16384,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "Filament-G-code bij wijzigen van extrusietype"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Een rand, skirt of ondersteuning reikt tot in een gebied dat gereserveerd is voor IDEX/IQEX parallel printen, waar de printkoppen kunnen botsen. Zet de objecten verder van dat gebied af."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -16679,6 +16854,12 @@ msgstr "De flow verhouding van filament %1% moet groter zijn dan 0."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Gemengde filamenten worden niet ondersteund in parallelle IDEX/IQEX-modi. Zet dit printbed in de modus Primair."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "IDEX/IQEX-modus “%1%” print dezelfde toolpaths met T%2% (mondstuk %3% mm) en T%4% (mondstuk %5% mm). Beide hebben dezelfde mondstukdiameter nodig."
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Tool (printer)": this entry uses "gereedschap"; align it once the term is settled.
@@ -19975,6 +20156,22 @@ msgid "This is the speed for gap infill. Gaps usually have irregular line width 
 msgstr "Dit is de snelheid voor het opvullen van gaten. Tussenruimtes hebben meestal een onregelmatige lijndikte en moeten daarom langzamer worden afgedrukt."
 
 # AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Laaghoogte aanpassen aan mondstuk"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Print elk object met lagen die bij zijn mondstukken passen. De laaghoogte geldt voor het mondstuk waarvoor de procesvoorinstelling is gemaakt. Objecten die een kleiner mondstuk print, gebruiken een fractie ervan, en objecten die alleen grotere mondstukken printen het grootste passende veelvoud van de lagen van het kleinste mondstuk, zodat alle objecten een prime toren kunnen delen. Vulling die een groter mondstuk dan de buitenste wand print, wordt over meerdere lagen gecombineerd. Objecten en hoogtebereiken met een eigen laaghoogte blijven ongewijzigd."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Gemaakt voor mondstuk"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "De mondstukdiameter waarvoor deze procesvoorinstelling is gemaakt. Als de laaghoogte aan het mondstuk wordt aangepast, geldt ze voor dit mondstuk, en de andere mondstukken printen een veelvoud of een fractie ervan. 0 betekent het mondstuk van de printervariant."
+
+# AI Translated
 msgid "Precise Z height"
 msgstr "Precieze Z-hoogte"
 
@@ -22168,6 +22365,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Afstand (mm) van het mondstuk tot de rand van de wagen aan de botszijde in X. Wordt gebruikt om de breedte van de uitsluitingsstrook tegen botsingen bij elke X-grens te berekenen."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Kopieerafstand X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Breedte (mm) van de strook die in kopieermodi vrij blijft aan de X-grens van de primaire zone. De wagens houden tijdens het kopiëren afstand, dus de meeste printers hebben die niet nodig."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Wagenwisseltijd"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Tijd om verder te gaan met de tool op de andere wagen, voor printers met twee onafhankelijke wagens waarvan één zijn tools wisselt. De toolwisseltijd telt dan alleen voor tools die uit het dock moeten worden gehaald. Stel 0 in om de toolwisseltijd voor elke wissel te gebruiken. Alleen voor statistieken."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Vrije ruimte mondstuk Y"
 
@@ -22244,6 +22457,14 @@ msgstr "G-codes IDEX/IQEX-modus"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "G-code of macro-aanroep die voor elke modus bij de start van de print wordt ingevoegd."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Ventilator secundaire wagen"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Naam van de Klipper-ventilator die de onderdelen van de secundaire wagen koelt. In een parallelle modus volgt hij elke snelheid die voor de printkop ventilator is ingesteld. Laat leeg als de firmware beide ventilatoren aanstuurt."
 
 # AI Translated
 msgid "Manual Filament Change"
@@ -24213,6 +24434,22 @@ msgstr "G-code van de actieve IDEX/IQEX-modus"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "De ruwe G-code-sjabloon van de modus voor de actieve parallelle IDEX/IQEX-printmodus, na evaluatie van de plaatshouders. Globale variabelen die hier worden gedefinieerd, stromen door naar machine_start_gcode."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Soort actieve IDEX/IQEX-modus"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Wat de actieve IDEX/IQEX-modus doet: 'primary', 'copy', 'mirror' of 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "Secundaire IDEX/IQEX-tool"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Nulgebaseerde index van de eerste tool die parallel print met de primaire tool van de actieve IDEX/IQEX-modus, of -1 als er geen is."
 
 # AI Translated
 msgid "Volume per extruder"
@@ -41026,13 +41263,3 @@ msgid ""
 msgstr ""
 "Kromtrekken voorkomen\n"
 "Wist je dat bij het printen van materialen die gevoelig zijn voor kromtrekken, zoals ABS, een juiste verhoging van de temperatuur van het warmtebed de kans op kromtrekken kan verkleinen?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Schakel 'Spiraalvaas' uit en stel 'Aantal bodemlagen' in op meer dan nul om 'Bodemdikte' te wijzigen."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Alleen printers met wijzigingen in printer-, filament- en proces presets worden weergegeven."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Alleen printernamen met gebruikersprinter presets worden weergegeven en elke preset die je kiest, wordt als zip geëxporteerd."

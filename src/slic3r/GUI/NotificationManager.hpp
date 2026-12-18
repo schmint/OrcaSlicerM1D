@@ -199,6 +199,8 @@ enum class NotificationType
     OrcaPluginCapabilityUnavailableError,
     // Orca: proposal to print a part of the plate with another nozzle of a tool changer, with a link to apply it.
     NozzleAdvice,
+    // Orca: the print profile was matched to the nozzle the objects print with, or could be.
+    ProcessForNozzle,
     NotificationTypeCount
 
 };

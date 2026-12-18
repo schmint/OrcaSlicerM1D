@@ -10,6 +10,7 @@
 #include "libslic3r/Model.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
+#include "libslic3r/Slicing.hpp"
 
 #include "test_helpers.hpp"
 
@@ -321,6 +322,51 @@ TEST_CASE("The layer height of the profile belongs to the nozzle the profile is 
     model.objects.front()->config.set("extruder", 2);
     print.apply(model, config);
     CHECK(print.objects().front()->config().layer_height.value == Catch::Approx(expected));
+}
+
+TEST_CASE("A profile made for a larger nozzle gives smaller nozzles a fraction of its layer height", "[MixedNozzles][LayerHeight]")
+{
+    // A profile for the 0.8 mm nozzle, on a printer variant for 0.4 mm.
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "layer_height_by_nozzle", "1" },
+                                    { "layer_height", "0.4" },
+                                    { "initial_layer_print_height", "0.4" },
+                                    { "profile_nozzle_diameter", "0.8" },
+                                    { "outer_wall_filament_id", "0" },
+                                    { "inner_wall_filament_id", "0" },
+                                    { "internal_solid_filament_id", "0" },
+                                    { "top_surface_filament_id", "0" },
+                                    { "bottom_surface_filament_id", "0" },
+                                    { "sparse_infill_filament_id", "0" } });
+    config.option<ConfigOptionString>("printer_variant", true)->value = "0.4";
+    // The tools of the first and of the second object.
+    const auto [first, second, first_height, second_height] =
+        GENERATE(table<int, int, double, double>({ { 2, 2, 0.4, 0.4 }, { 1, 1, 0.2, 0.2 }, { 1, 2, 0.2, 0.4 } }));
+    CAPTURE(first, second);
+    Print print;
+    Model model;
+    init_print({ cube(20), cube(20) }, print, model, config);
+    model.objects[0]->config.set("extruder", first);
+    model.objects[1]->config.set("extruder", second);
+    print.apply(model, config);
+    CHECK(print.objects()[0]->config().layer_height.value == Catch::Approx(first_height));
+    CHECK(print.objects()[1]->config().layer_height.value == Catch::Approx(second_height));
+}
+
+TEST_CASE("The layer height of a nozzle follows the profile made for another one", "[MixedNozzles][LayerHeight]")
+{
+    // Larger nozzles print multiples, as far as their limits allow.
+    CHECK(nozzle_layer_height(0.8, 0.4, 0.2, 0.16, 0.56) == Catch::Approx(0.4));
+    CHECK(nozzle_layer_height(0.8, 0.4, 0.3, 0.16, 0.56) == Catch::Approx(0.3));
+    CHECK(nozzle_layer_height(0.4, 0.4, 0.2, 0.08, 0.32) == Catch::Approx(0.2));
+    // Smaller ones the fraction nearest to the layer height scaled to them.
+    CHECK(nozzle_layer_height(0.4, 0.8, 0.4, 0.08, 0.32) == Catch::Approx(0.2));
+    CHECK(nozzle_layer_height(0.2, 0.8, 0.4, 0.04, 0.16) == Catch::Approx(0.1));
+    CHECK(nozzle_layer_height(0.2, 0.4, 0.28, 0.04, 0.16) == Catch::Approx(0.14));
+    // Of two that are as near, the thicker one.
+    CHECK(nozzle_layer_height(0.6, 0.8, 0.4, 0.12, 0.42) == Catch::Approx(0.4));
+    // Never thicker than the nozzle allows.
+    CHECK(nozzle_layer_height(0.4, 0.8, 0.56, 0.3, 0.32) == Catch::Approx(0.28));
 }
 
 TEST_CASE("A fine nozzle prints a height range of an otherwise coarse object", "[MixedNozzles][LayerHeight]")

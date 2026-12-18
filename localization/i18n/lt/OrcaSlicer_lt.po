@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-18 08:00+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -9197,6 +9197,88 @@ msgstr "G-code trajektorijų persidengimas"
 msgid "Click for more."
 msgstr "Spustelėkite, kad sužinotumėte daugiau."
 
+# AI Translated
+#. TRN A duration in minutes.
+#, boost-format
+msgid "%1% min"
+msgstr "%1% min"
+
+# AI Translated
+#. TRN A duration in hours and minutes.
+#, boost-format
+msgid "%1% h %2% min"
+msgstr "%1% val. %2% min"
+
+# AI Translated
+msgid "Nozzle check: no other nozzle is worth it for this plate."
+msgstr "Purkštukų patikra: šiai plokštei joks kitas purkštukas neapsimoka."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing the infill with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Spausdinant užpildą %1% mm purkštuku (%2%) sutaupoma apie %3%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2, %3% the nozzle diameter for the details and %4% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) and only the fine details with %3% mm saves about %4%."
+msgstr "Spausdinant %1% mm purkštuku (%2%), o tik smulkias detales %3% mm purkštuku, sutaupoma apie %4%."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T2 and %3% a duration.
+#, boost-format
+msgid "Printing with a %1% mm nozzle (%2%) saves about %3%."
+msgstr "Spausdinant %1% mm purkštuku (%2%) sutaupoma apie %3%."
+
+# AI Translated
+#. TRN %1% is a layer height in millimeters.
+#, boost-format
+msgid "The surface gets coarser, with layers of %1% mm."
+msgstr "Paviršius tampa šiurkštesnis, su %1% mm sluoksniais."
+
+# AI Translated
+#. TRN %1% and %2% are heights above the print bed in millimeters.
+#, boost-format
+msgid "Fine details such as lettering or small holes found, for example between %1% and %2% mm height."
+msgstr "Rastos smulkios detalės, pvz., užrašai ar mažos skylės, pavyzdžiui, tarp %1% ir %2% mm aukščio."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3 and %3% a duration.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly and takes about %3% longer."
+msgstr "%1% mm purkštukas (%2%) jas atspausdina švariau, bet tai užtrunka apie %3% ilgiau."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters, %2% a tool such as T3.
+#, boost-format
+msgid "A %1% mm nozzle (%2%) prints them more cleanly."
+msgstr "%1% mm purkštukas (%2%) jas atspausdina švariau."
+
+# AI Translated
+#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgstr "Tam %1% reikia %2% mm purkštuko ir tos pačios gijos kaip %3%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
+#, boost-format
+msgid "%1% needs the same filament as %2% for it."
+msgstr "Tam %1% reikia tos pačios gijos kaip %2%."
+
+# AI Translated
+#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% needs a %2% mm nozzle for it."
+msgstr "Tam %1% reikia %2% mm purkštuko."
+
+# AI Translated
+#. TRN %1% is the name of a process preset.
+#, boost-format
+msgid "The process preset changes to \"%1%\"."
+msgstr "Proceso profilis keičiamas į „%1%“."
+
 msgid "Cut connectors"
 msgstr "Pjūvio kaiščiai"
 
@@ -9756,6 +9838,76 @@ msgstr "AMS (1 lizdas)"
 msgid "Not installed"
 msgstr "Neįdiegta"
 
+# AI Translated
+msgid "Click to change the nozzle in the printer settings"
+msgstr "Spustelėkite, norėdami pakeisti purkštuką spausdintuvo nustatymuose"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
+msgid "Print mode"
+msgstr "Spausdinimo režimas"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Normal"
+msgstr "Įprastas"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Copy"
+msgstr "Kopija"
+
+# AI Translated
+msgctxt "Print mode"
+msgid "Mirror"
+msgstr "Veidrodis"
+
+# AI Translated
+msgid "The heads print one after the other, each with its own filament and nozzle."
+msgstr "Galvutės spausdina viena po kitos, kiekviena su savo gija ir purkštuku."
+
+# AI Translated
+msgid "Two heads print the same part at the same time."
+msgstr "Dvi galvutės vienu metu spausdina tą pačią dalį."
+
+# AI Translated
+msgid "Two heads print the part and its mirror image at the same time."
+msgstr "Dvi galvutės vienu metu spausdina dalį ir jos veidrodinį atvaizdą."
+
+# AI Translated
+msgid "Second head"
+msgstr "Antra galvutė"
+
+# AI Translated
+#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+#, boost-format
+msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgstr "%1% mm purkštukas: sluoksniai %2% mm, linijos %3% mm"
+
+# AI Translated
+#. TRN %1%: the thickest layer the nozzle prints, in millimeters
+#, boost-format
+msgid "(too thick, at most %1% mm)"
+msgstr "(per storas, ne daugiau kaip %1% mm)"
+
+# AI Translated
+#. TRN %1%: number of the first head, %2%: its nozzle diameter in millimeters
+#, boost-format
+msgid "Copy and mirror need a second head with the same nozzle as T%1% (%2% mm)."
+msgstr "Kopijai ir veidrodžiui reikia antros galvutės su tokiu pat purkštuku kaip T%1% (%2% mm)."
+
+# AI Translated
+msgid "The second head prints a mirror image at the same time."
+msgstr "Antra galvutė vienu metu spausdina veidrodinį atvaizdą."
+
+# AI Translated
+msgid "The second head prints a copy at the same time."
+msgstr "Antra galvutė vienu metu spausdina kopiją."
+
+# AI Translated
+msgid "Filaments set for features such as infill do not apply here."
+msgstr "Gijos, nustatytos linijų tipams, pvz., užpildui, čia netaikomos."
+
 msgid "Configuration incompatible"
 msgstr "Nesuderinama konfigūracija"
 
@@ -10153,6 +10305,20 @@ msgstr "Neįmanoma sluoksniuoti: objektas užeina ant srities, rezervuotos IDEX/
 # AI Translated
 msgid "Cannot slice: the prime tower overlaps an area reserved for IDEX/IQEX parallel printing (a secondary zone, or a carriage clearance strip inside the primary zone)."
 msgstr "Neįmanoma sluoksniuoti: valymo bokštas užeina ant srities, rezervuotos IDEX/IQEX lygiagrečiam spausdinimui (antrinės zonos arba vežimėlio prošvaisos juostos pagrindinėje zonoje)."
+
+# AI Translated
+#, boost-format
+msgid "Switched to the process preset \"%1%\" for the %2% mm nozzle in use."
+msgstr "Perjungta į proceso profilį „%1%“ naudojamam %2% mm purkštukui."
+
+# AI Translated
+#, boost-format
+msgid "The process preset \"%1%\" is made for the %2% mm nozzle in use."
+msgstr "Proceso profilis „%1%“ skirtas naudojamam %2% mm purkštukui."
+
+# AI Translated
+msgid "Switch"
+msgstr "Perjungti"
 
 msgid "Another export job is running."
 msgstr "Vyksta kitas eksportavimo procesas."
@@ -10741,10 +10907,11 @@ msgstr "Trikampių: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Naudokite funkciją „Sutaisyti modelį“, kad pataisytumėte dalį."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Plokštė %1%: gijos %2% (%3%) pagrindo temperatūra ant %4% yra 0. Gijų profiliai naudoja 0 pagrindams, kurie gijai netinka; jei to nenustatėte tyčia, pasirinkite kitą pagrindą."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -11198,6 +11365,14 @@ msgstr "Jei įjungta, „OrcaSlicer“ automatiškai supjaustys (re-slice) model
 
 msgid "Delay in seconds before auto slicing starts, allowing multiple edits to be grouped. Use 0 to slice immediately."
 msgstr "Delsiama sekundėmis prieš pradedant automatinį sluoksniavimą, kad būtų galima sugrupuoti kelis pakeitimus. Įveskite 0, jei norite sluoksniuoti iš karto."
+
+# AI Translated
+msgid "Suggest other nozzles after slicing"
+msgstr "Po sluoksniavimo siūlyti kitus purkštukus"
+
+# AI Translated
+msgid "For printers whose tools have nozzles of their own. If enabled, OrcaSlicer checks in the background whether a larger nozzle would save time or a smaller one would print fine details better, and shows a suggestion. Nothing is changed without your consent."
+msgstr "Spausdintuvams, kurių įrankiai turi savo purkštukus. Įjungus OrcaSlicer fone patikrina, ar didesnis purkštukas sutaupytų laiko, ar mažesnis geriau atspausdintų smulkias detales, ir parodo pasiūlymą. Be jūsų sutikimo niekas nekeičiama."
 
 msgid "Remove mixed temperature restriction"
 msgstr "Pašalinti mišrios temperatūros ribojimą"
@@ -12707,10 +12882,6 @@ msgstr "Kai kurios gijos spausdinimo metu gali persijungti tarp ekstruderių. Ra
 # AI Translated
 msgid "There is stringing-prone filament in this file. For best print quality, we recommend switching nozzle clumping detection to Auto mode."
 msgstr "Šiame faile yra prie siūlų linkusios gijos. Geriausiai spausdinimo kokybei rekomenduojame perjungti purkštuko apsivėlimo aptikimą į automatinį režimą."
-
-# AI Translated
-msgid "Switch"
-msgstr "Perjungti"
 
 # AI Translated
 msgid "If 'Dynamic Flow Calibration' is set to Auto/On, the system will use the manual calibration value or the default value and skip the flow calibration process. You can perform a manual flow calibration for TPU filament on the 'Calibration' page."
@@ -15172,6 +15343,10 @@ msgid "Filament change extrusion role G-code"
 msgstr "Gijos ekstruzijos vaidmens keitimo G-code"
 
 # AI Translated
+msgid "A brim, skirt or support reaches into an area reserved for IDEX/IQEX parallel printing, where the print heads could collide. Move the objects further away from that area."
+msgstr "Kraštas, apvadas ar atrama patenka į sritį, rezervuotą IDEX/IQEX lygiagrečiam spausdinimui, kur spausdinimo galvutės galėtų susidurti. Patraukite objektus toliau nuo tos srities."
+
+# AI Translated
 #. TRN %1% is a file path.
 #, boost-format
 msgid ""
@@ -15618,6 +15793,12 @@ msgstr "Gijos %1% srauto santykis turi būti didesnis už 0."
 # AI Translated
 msgid "Mixed filaments are not supported in IDEX/IQEX parallel modes. Switch this plate to Primary mode."
 msgstr "Mišrios gijos IDEX/IQEX lygiagrečiuose režimuose nepalaikomos. Perjunkite šią plokštę į režimą „Pagrindinis“."
+
+# AI Translated
+#. TRN %1% is the IDEX/IQEX mode name, %2% and %4% are tool numbers, %3% and %5% nozzle diameters in millimeters.
+#, boost-format
+msgid "IDEX/IQEX mode \"%1%\" prints the same toolpaths with T%2% (%3% mm nozzle) and T%4% (%5% mm nozzle). Both need the same nozzle diameter."
+msgstr "IDEX/IQEX režimas „%1%“ spausdina tas pačias įrankio trajektorijas su T%2% (%3% mm purkštukas) ir T%4% (%5% mm purkštukas). Abiem reikia vienodo purkštuko skersmens."
 
 # AI Translated
 #. TRN %1% is the IDEX/IQEX mode name, %2% the tool number.
@@ -18589,6 +18770,22 @@ msgstr "Nespausdinti tarpų užpildymo, kurio ilgis mažesnis už nurodytą rib�
 msgid "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly."
 msgstr "Tarpų užpildo greitis. Tarpai paprastai būna netaisyklingo linijos pločio, todėl juos reikėtų spausdinti lėčiau."
 
+# AI Translated
+msgid "Match layer height to nozzle"
+msgstr "Pritaikyti sluoksnio aukštį purkštukui"
+
+# AI Translated
+msgid "Prints each object with layers that suit its nozzles. The layer height applies to the nozzle the process preset is made for. Objects printed by a smaller nozzle use a fraction of it, and objects printed only by larger nozzles the largest multiple of the smallest nozzle's layers that suits them, so that all objects can share a prime tower. Infill printed by a larger nozzle than the outer wall is combined over several layers. Objects and height ranges with a layer height of their own are left unchanged."
+msgstr "Kiekvieną objektą spausdina sluoksniais, tinkančiais jo purkštukams. Sluoksnio aukštis taikomas purkštukui, kuriam skirtas proceso profilis. Objektai, kuriuos spausdina mažesnis purkštukas, naudoja jo dalį, o objektai, kuriuos spausdina tik didesni purkštukai, – didžiausią jiems tinkantį mažiausio purkštuko sluoksnių kartotinį, kad visi objektai galėtų naudoti bendrą valymo bokštą. Užpildas, kurį spausdina didesnis purkštukas nei išorinę sienelę, sujungiamas per kelis sluoksnius. Objektai ir aukščio intervalai su savo sluoksnio aukščiu lieka nepakeisti."
+
+# AI Translated
+msgid "Made for nozzle"
+msgstr "Skirta purkštukui"
+
+# AI Translated
+msgid "The nozzle diameter this process preset is made for. If the layer height is matched to the nozzle, it applies to this nozzle, and the other nozzles print a multiple or a fraction of it. 0 means the nozzle of the printer variant."
+msgstr "Purkštuko skersmuo, kuriam skirtas šis proceso profilis. Jei sluoksnio aukštis pritaikomas purkštukui, jis taikomas šiam purkštukui, o kiti purkštukai spausdina jo kartotinį arba dalį. 0 reiškia spausdintuvo varianto purkštuką."
+
 msgid "Precise Z height"
 msgstr "Tikslus Z aukštis"
 
@@ -20566,6 +20763,22 @@ msgid "Distance (mm) from the nozzle to the collision-side carriage edge in X. U
 msgstr "Atstumas (mm) nuo purkštuko iki vežimėlio krašto susidūrimo pusėje pagal X. Naudojamas susidūrimų draudžiamosios juostos pločiui ties kiekviena X riba apskaičiuoti."
 
 # AI Translated
+msgid "Copy Clearance X"
+msgstr "Kopijos tarpas X"
+
+# AI Translated
+msgid "Width (mm) of the strip kept free at the X boundary of the primary zone in copy modes. The carriages keep their distance while copying, so most printers need none."
+msgstr "Juostos, paliekamos laisvos ties pagrindinės zonos X riba kopijavimo režimuose, plotis (mm). Vežimėliai kopijuodami išlaiko atstumą, todėl daugumai spausdintuvų jo nereikia."
+
+# AI Translated
+msgid "Carriage switch time"
+msgstr "Vežimėlio perjungimo laikas"
+
+# AI Translated
+msgid "Time taken to continue with the tool on the other carriage, for printers with two independent carriages of which one exchanges its tools. The tool change time then only counts for tools that have to be fetched from the dock. Set it to 0 to use the tool change time for every change. For statistics only."
+msgstr "Laikas, reikalingas tęsti su įrankiu kitame vežimėlyje, spausdintuvams su dviem nepriklausomais vežimėliais, iš kurių vienas keičia savo įrankius. Tada įrankio keitimo laikas skaičiuojamas tik įrankiams, kuriuos reikia paimti iš doko. Nustatykite 0, kad įrankio keitimo laikas būtų naudojamas kiekvienam keitimui. Tik statistikai."
+
+# AI Translated
 msgid "Nozzle Clearance Y"
 msgstr "Purkštuko prošvaisa Y"
 
@@ -20640,6 +20853,14 @@ msgstr "IDEX/IQEX režimų G-code"
 # AI Translated
 msgid "G-code or macro call to inject at print start for each mode."
 msgstr "G-code arba makrokomandos iškvietimas, įterpiamas kiekvieno režimo spausdinimo pradžioje."
+
+# AI Translated
+msgid "Secondary Carriage Fan"
+msgstr "Antrinio vežimėlio ventiliatorius"
+
+# AI Translated
+msgid "Name of the Klipper fan that cools the parts of the secondary carriage. In a parallel mode it follows every speed set for the part cooling fan. Leave it empty when the firmware drives both fans."
+msgstr "Klipper ventiliatoriaus, aušinančio antrinio vežimėlio dalis, pavadinimas. Lygiagrečiame režime jis seka kiekvieną dalies aušinimo ventiliatoriui nustatytą greitį. Palikite tuščią, kai programinė aparatinė įranga valdo abu ventiliatorius."
 
 msgid "Manual Filament Change"
 msgstr "Rankinis gijų keitimas"
@@ -22425,6 +22646,22 @@ msgstr "Aktyvaus IDEX/IQEX režimo G-code"
 # AI Translated
 msgid "The raw mode G-code template for the active IDEX/IQEX parallel print mode, after placeholder evaluation. Globals defined here flow into machine_start_gcode."
 msgstr "Aktyvaus IDEX/IQEX lygiagretaus spausdinimo režimo neapdorotas režimo G-code šablonas po kintamųjų įvertinimo. Čia apibrėžti visuotiniai kintamieji perduodami į machine_start_gcode."
+
+# AI Translated
+msgid "IDEX/IQEX active mode kind"
+msgstr "Aktyvaus IDEX/IQEX režimo tipas"
+
+# AI Translated
+msgid "What the active IDEX/IQEX mode does: 'primary', 'copy', 'mirror' or 'custom'."
+msgstr "Ką daro aktyvus IDEX/IQEX režimas: 'primary', 'copy', 'mirror' arba 'custom'."
+
+# AI Translated
+msgid "IDEX/IQEX secondary tool"
+msgstr "IDEX/IQEX antrinis įrankis"
+
+# AI Translated
+msgid "Zero-based index of the first tool that prints in parallel with the primary tool of the active IDEX/IQEX mode, or -1 if there is none."
+msgstr "Pirmojo įrankio, spausdinančio lygiagrečiai su aktyvaus IDEX/IQEX režimo pagrindiniu įrankiu, indeksas (skaičiuojamas nuo nulio) arba -1, jei tokio nėra."
 
 msgid "Volume per extruder"
 msgstr "Vieno ekstruderio tūris"
@@ -38842,13 +39079,3 @@ msgid ""
 msgstr ""
 "Venkite deformacijų (warping)\n"
 "Ar žinojote, kad spausdinant medžiagas, kurios yra linkusios trauktis ir riestis (pvz., ABS), tinkamas kaitinamojo pagrindo temperatūros padidinimas gali sumažinti deformacijų (warping) tikimybę?"
-
-# AI Translated
-#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-#~ msgstr "Išjunkite spiralinės vazos režimą ir nustatykite apatinio apvalkalo sluoksnių skaičių didesnį už nulį, kad galėtumėte keisti apatinio apvalkalo storį."
-
-#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-#~ msgstr "Rodomi tik tie spausdintuvai, kurių spausdintuvo, kaitinamojo siūlo ir proceso išankstinių nustatymų (angl. *presets*) pakeitimai buvo atlikti."
-
-#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-#~ msgstr "Bus rodomi tik tie spausdintuvų pavadinimai, kurie turi naudotojo sukurtų profilių, o kiekvienas pasirinktas profilis bus eksportuotas kaip ZIP failas."
