@@ -10,6 +10,7 @@
 #include "Point.hpp"
 #include "libslic3r.h"
 #include "Slicing.hpp"
+#include "NozzleProcessSettings.hpp"
 #include "SlicingAdaptive.hpp"
 #include "PrintConfig.hpp"
 #include "Model.hpp"
@@ -267,8 +268,29 @@ double layer_height_fraction(double layer_height, double target, double min_laye
         if (height <= max_layer_height + EPSILON && (best == 0. || std::abs(height - target) < std::abs(best - target) - EPSILON))
             best = height;
     }
+
     // Rather thinner than the nozzle allows than thicker.
     return best > 0. ? best : layer_height / std::ceil(layer_height / max_layer_height - EPSILON);
+}
+
+// Orca: here rather than in NozzleProcessSettings.cpp, which tools that read presets link without the slicing code.
+double NozzleProcessSettings::base_layer_height(double reference, double profile_nozzle, double layer_height, double min_layer_height,
+                                                double max_layer_height) const
+{
+    const double own = this->layer_height(reference);
+    if (own <= 0. || reference > profile_nozzle - EPSILON || layer_height < EPSILON)
+        return nozzle_layer_height(reference, profile_nozzle, layer_height, min_layer_height, max_layer_height);
+    return layer_height_fraction(layer_height, own, min_layer_height, max_layer_height > 0. ? max_layer_height : 0.75 * reference);
+}
+
+int NozzleProcessSettings::layer_multiple(double nozzle, double reference, double base_height, double max_layer_height) const
+{
+    const double own = this->layer_height(nozzle);
+    if (own <= 0. || base_height < EPSILON || std::abs(nozzle - reference) < EPSILON)
+        return nozzle_layer_multiple(nozzle, reference, base_height, max_layer_height);
+    if (max_layer_height <= 0.)
+        max_layer_height = 0.75 * nozzle;
+    return std::max(1, int(std::min(own, max_layer_height) / base_height + EPSILON));
 }
 
 // Orca: Fills the gaps between the height ranges with the regular layer height and starts a range of thinner layers at the

@@ -7,7 +7,6 @@
 
 #include "Config.hpp"
 #include "LocalesUtils.hpp"
-#include "Slicing.hpp"
 #include "libslic3r.h"
 
 namespace Slic3r {
@@ -90,25 +89,6 @@ double NozzleProcessSettings::layer_height(double diameter) const
 {
     const DynamicPrintConfig *config = for_nozzle(diameter);
     return config != nullptr && config->has("layer_height") ? config->opt_float("layer_height") : 0.;
-}
-
-double NozzleProcessSettings::base_layer_height(double reference, double profile_nozzle, double layer_height, double min_layer_height,
-                                                double max_layer_height) const
-{
-    const double own = this->layer_height(reference);
-    if (own <= 0. || reference > profile_nozzle - EPSILON || layer_height < EPSILON)
-        return nozzle_layer_height(reference, profile_nozzle, layer_height, min_layer_height, max_layer_height);
-    return layer_height_fraction(layer_height, own, min_layer_height, max_layer_height > 0. ? max_layer_height : 0.75 * reference);
-}
-
-int NozzleProcessSettings::layer_multiple(double nozzle, double reference, double base_height, double max_layer_height) const
-{
-    const double own = this->layer_height(nozzle);
-    if (own <= 0. || base_height < EPSILON || std::abs(nozzle - reference) < EPSILON)
-        return nozzle_layer_multiple(nozzle, reference, base_height, max_layer_height);
-    if (max_layer_height <= 0.)
-        max_layer_height = 0.75 * nozzle;
-    return std::max(1, int(std::min(own, max_layer_height) / base_height + EPSILON));
 }
 
 // The diameter of an entry of nozzle_process_presets, which starts with it.
