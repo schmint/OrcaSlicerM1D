@@ -395,6 +395,7 @@ TEST_CASE("Only fetching a tool from the dock takes the tool change time on an I
     FullPrintConfig config = make_config(0., 0., 7.);
     config.gcode_flavor.value = gcfKlipper;
     config.nozzle_diameter.values = { 0.4, 0.4, 0.4 };
+    config.nozzle_volume.values = { 0., 0., 0. };
     config.filament_diameter.values = { 1.75, 1.75, 1.75 };
     config.filament_map.values = { 1, 2, 3 };
     config.is_imex.value = true;
