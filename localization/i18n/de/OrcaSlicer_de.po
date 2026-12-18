@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Heiko Liebscher <hliebschergmail.com>\n"
 "Language-Team: \n"
@@ -6576,6 +6576,7 @@ msgid "Actual speed profile"
 msgstr "Aktuelles Geschwindigkeitsprofil"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatisch"
 
@@ -9115,6 +9116,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
+msgid "Nozzle"
+msgstr "Düse"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: %2%-mm-Düse, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Welches Werkzeug bekommt die %1%-mm-Düse?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Wählen Sie das Werkzeug, in das Sie die Düse einbauen oder in dem sie bereits steckt. Es erhält dasselbe Filament wie %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Düsen geprüft: Für diese Platte lohnt sich keine andere Düse."
@@ -9162,10 +9184,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Eine %1%-mm-Düse (%2%) druckt sie sauberer."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "%1% braucht dafür eine %2%-mm-Düse und dasselbe Filament wie %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Noch kein Werkzeug hat eine %1%-mm-Düse. Beim Anwenden wählen Sie das Werkzeug dafür."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9174,16 +9196,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "%1% braucht dafür dasselbe Filament wie %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "%1% braucht dafür eine %2%-mm-Düse."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Das Prozessprofil wechselt zu „%1%“."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1%-mm-Düse"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Das Prozessprofil für die Linien, die diese Düse druckt: ihre Linienbreiten und Geschwindigkeiten sowie die Schichthöhe, die sie anstrebt."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatisch (%1%)"
 
 msgid "Cut connectors"
 msgstr "Schnittstellenverbindungen"
@@ -9745,10 +9776,6 @@ msgid "Not installed"
 msgstr "Nicht installiert"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Klicken, um die Düse in den Druckereinstellungen zu ändern"
-
-# AI Translated
 msgid "Print mode"
 msgstr "Druckmodus"
 
@@ -9784,10 +9811,20 @@ msgid "Second head"
 msgstr "Zweiter Kopf"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Linke Düse"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Rechte Düse"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Düse %1% mm: Schicht %2% mm, Linie %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Schicht %1% mm, Linie %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9857,9 +9894,6 @@ msgstr "Klicken Sie hier, um das Profil zu bearbeiten"
 msgid "Variant"
 msgstr "Variante"
 
-msgid "Nozzle"
-msgstr "Düse"
-
 msgid "Project Filaments"
 msgstr "Projektfilamente"
 
@@ -9908,6 +9942,10 @@ msgstr "Das Mischfilament enthält ungültige oder nicht zusammenpassende Kompon
 
 msgid "Search plate, object and part."
 msgstr "Suche Platte, Objekt und Teil."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Klicken, um die Düse dieses Werkzeugs zu ändern"
 
 # AI Translated
 msgid "Pellets"

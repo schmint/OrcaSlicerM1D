@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -6735,6 +6735,7 @@ msgid "Actual speed profile"
 msgstr "实际速度曲线"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "自动"
 
@@ -9349,6 +9350,27 @@ msgstr "%1% 分钟"
 msgid "%1% h %2% min"
 msgstr "%1% 小时 %2% 分钟"
 
+msgid "Nozzle"
+msgstr "喷嘴"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%：%2% mm 喷嘴，%3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "哪个工具头安装 %1% mm 喷嘴？"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "请选择您要安装该喷嘴的工具头，或已装有该喷嘴的工具头。它将使用与 %1% 相同的耗材丝。"
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "喷嘴检查：对此盘而言，没有其他更划算的喷嘴。"
@@ -9396,10 +9418,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "%1% mm 喷嘴（%2%）能打印得更干净。"
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "为此，%1% 需要 %2% mm 喷嘴以及与 %3% 相同的耗材丝。"
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "尚无工具头装有 %1% mm 喷嘴。应用时，您可以为它选择工具头。"
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9408,16 +9430,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "为此，%1% 需要与 %2% 相同的耗材丝。"
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "为此，%1% 需要 %2% mm 喷嘴。"
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "工艺预设将改为“%1%”。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm 喷嘴"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "此喷嘴所打印线条的工艺预设：线宽和速度，以及目标层高。"
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "自动（%1%）"
 
 msgid "Cut connectors"
 msgstr "切割连接件"
@@ -9972,10 +10003,6 @@ msgid "Not installed"
 msgstr "未安装"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "点击以在打印机设置中更改喷嘴"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "打印模式"
@@ -10012,10 +10039,20 @@ msgid "Second head"
 msgstr "第二打印头"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "左喷嘴"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "右喷嘴"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "喷嘴 %1% mm：层高 %2% mm，线宽 %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "层高 %1% mm，线宽 %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -10086,9 +10123,6 @@ msgstr "点击编辑预设"
 msgid "Variant"
 msgstr "变种"
 
-msgid "Nozzle"
-msgstr "喷嘴"
-
 msgid "Project Filaments"
 msgstr "项目耗材丝"
 
@@ -10143,6 +10177,10 @@ msgstr "混合耗材丝的组分无效或不匹配。请重新编辑受影响的
 # Needs human review: Rewrote a person's translation: Object-list search hint; the list holds plates, objects and parts, and object is 对象 by catalog convention (模型 is the Model sense).
 msgid "Search plate, object and part."
 msgstr "搜索盘、对象和零件。"
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "点击以更改此工具头的喷嘴"
 
 msgid "Pellets"
 msgstr "颗粒"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -6493,6 +6493,7 @@ msgstr "Скорость: "
 msgid "Actual speed profile"
 msgstr "график расчётной скорости"
 
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Авто"
 
@@ -8942,6 +8943,27 @@ msgstr "%1% мин"
 msgid "%1% h %2% min"
 msgstr "%1% ч %2% мин"
 
+msgid "Nozzle"
+msgstr "Сопло"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: сопло %2% мм, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Какой инструмент получит сопло %1% мм?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Выберите инструмент, на который устанавливаете сопло, или тот, на котором оно уже стоит. Он получит тот же материал, что и %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Проверка сопел: для этого стола никакое другое сопло не выгодно."
@@ -8989,10 +9011,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Сопло %1% мм (%2%) напечатает их чище."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Для этого %1% нужно сопло %2% мм и тот же материал, что у %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Ни у одного инструмента пока нет сопла %1% мм. При применении вы выберете для него инструмент."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9001,16 +9023,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Для этого %1% нужен тот же материал, что у %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Для этого %1% нужно сопло %2% мм."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Профиль процесса меняется на «%1%»."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Сопло %1% мм"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Профиль процесса для линий, которые печатает это сопло: их ширина и скорость, а также целевая высота слоя."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Авто (%1%)"
 
 msgid "Cut connectors"
 msgstr "Вырезанные соединения"
@@ -9521,10 +9552,6 @@ msgid "Not installed"
 msgstr "Не подключена"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Нажмите, чтобы изменить сопло в настройках принтера"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Режим печати"
@@ -9561,10 +9588,22 @@ msgid "Second head"
 msgstr "Вторая голова"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+# Needs human review: Rewrote a person's translation: Different sense: the nozzle of a tool changer head; the glossary renders nozzle as сопло, the existing entry says extruder
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Левое сопло"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different sense: the nozzle of a tool changer head; the glossary renders nozzle as сопло, the existing entry says extruder
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Правое сопло"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Сопло %1% мм: слои %2% мм, линии %3% мм"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Слои %1% мм, линии %2% мм"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9633,9 +9672,6 @@ msgstr "Изменить профиль"
 msgid "Variant"
 msgstr "Вариант"
 
-msgid "Nozzle"
-msgstr "Сопло"
-
 msgid "Project Filaments"
 msgstr "Материалы проекта"
 
@@ -9678,6 +9714,10 @@ msgstr "Компоненты смешанного цвета несовмест�
 
 msgid "Search plate, object and part."
 msgstr "Поиск стола, модели или части..."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Нажмите, чтобы изменить сопло этого инструмента"
 
 msgid "Pellets"
 msgstr "Гранулы"

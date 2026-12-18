@@ -37,6 +37,7 @@
 #include "libslic3r/LocalesUtils.hpp"
 #include "libslic3r/FlushVolCalc.hpp"
 #include "libslic3r/Slicing.hpp"
+#include "libslic3r/NozzleProcessSettings.hpp"
 #include "libslic3r/Point.hpp"
 #include "libslic3r/GCode/GCodeProcessor.hpp"
 #include "libslic3r/Technologies.hpp"
@@ -249,6 +250,7 @@
 #include "InstanceCheck.hpp"
 #include "NotificationManager.hpp"
 #include "NozzleAdvice.hpp"
+#include "NozzleProcessPanel.hpp"
 #include "PresetComboBoxes.hpp"
 #include "MsgDialog.hpp"
 #include "Widgets/MultiNozzleSync.hpp"           // NozzleOption, tryPopUpMultiNozzleDialog, setExtruderNozzleCount
@@ -806,7 +808,6 @@ struct ExtruderGroup : StaticBox
 
     std::vector<NozzleRow> rows;                  // rows[0] always exists, one row per extruder when multi
     size_t                 nozzle_row_count = 0;  // rows currently shown
-    Label *                summary          = nullptr; // how each nozzle diameter prints, see SetSummary()
     wxBoxSizer *           row_columns[2]   = {}; // row i is dealt into column i % 2
     int                    group_index      = -1; // ctor index, the extruder a single-row group edits
 
@@ -815,12 +816,7 @@ struct ExtruderGroup : StaticBox
     size_t NozzleRowCount() const { return nozzle_row_count; }
     // Nozzle diameter readout of the shown rows, one value per extruder. A listing card cannot edit
     // it: the diameter belongs to the machine variant the printer preset selects, not to the extruder.
-    // Clicking a row of a tool changer opens the settings of its nozzle, which are per tool.
-    void   SetRowDiameters(const std::vector<double> &diameters, bool clickable = false);
-    // Tells below the rows how the nozzles print, hidden when empty.
-    void   SetSummary(const wxString &text);
-    std::function<void(size_t)> on_row_clicked;
-    bool                        rows_clickable = false;
+    void   SetRowDiameters(const std::vector<double> &diameters);
 
     NozzleRow create_nozzle_row();
     // Widths the prefix and diameter labels of the visible rows so that the flow combos of a column
@@ -862,7 +858,6 @@ struct ExtruderGroup : StaticBox
             row.diameter_label->SetFont(NozzleRow::diameter_font());
             row.flow->Rescale();
         }
-        summary->SetFont(Label::Body_11);
         update_row_widths();
         for (int i = 0; i < 4; ++i)
             ams[i]->msw_rescale();
@@ -1067,6 +1062,14 @@ struct Sidebar::priv
     bool switch_diameter_to(const wxString &diameter);
     // Adapts the settings of a tool to its nozzle: the layer height limits and the filament preset of its slot.
     void apply_tool_nozzle(size_t tool);
+    // Orca: the nozzle of each tool next to its filament, and the filaments of a tool changer with two carriages
+    // in the groups of the left and the right head.
+    std::vector<Label *> filament_nozzles; // by filament combo
+    Label               *head_labels[2] = {};
+    void                 arrange_filament_combos();
+    void                 update_filament_nozzles();
+    void                 show_nozzle_menu(size_t combo);
+    void                 remove_filament_row(PlaterPresetComboBox *combo);
     // Shows which layers and lines each nozzle of a tool changer prints.
     void update_nozzle_summary();
     // Shows the print mode of the current plate, for printers that let the second carriage pick its tool.
@@ -1196,7 +1199,8 @@ void Sidebar::priv::layout_printer(bool isBBL, bool isDual)
         // are flow variants to choose, extruders of different diameters, or tools whose nozzles can be picked
         // one by one; otherwise the box says it all.
         panel_nozzle_dia->Show(true);
-        extruder_single_sizer->Show(has_flow_variant || (multi_extruder_rows && (mixed_diameters || has_tool_nozzles(preset_bundle))));
+        // The nozzles of a tool changer are shown next to the filaments of their tools instead.
+        extruder_single_sizer->Show(has_flow_variant || (multi_extruder_rows && mixed_diameters && !has_tool_nozzles(preset_bundle)));
         single_extruder->SetNozzleRowCount(multi_extruder_rows ? size_t(extruder_count) : 1);
     } else {
         panel_nozzle_dia->Show(false);
@@ -1726,10 +1730,6 @@ ExtruderGroup::ExtruderGroup(wxWindow * parent, int index, wxString const &title
         rows_sizer->Add(column, 1, wxEXPAND | wxLEFT , FromDIP(5));
     }
     vsizer->Add(rows_sizer, 0, wxEXPAND | wxRIGHT, FromDIP(5));
-    summary = new Label(this, Label::Body_11);
-    summary->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#6B6B6B")));
-    summary->Hide();
-    vsizer->Add(summary, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(5));
     sizer = vsizer; // the floating filament-switch icon positions itself against this card
     SetSizer(vsizer);
     SetNozzleRowCount(1);
@@ -1752,13 +1752,6 @@ ExtruderGroup::NozzleRow ExtruderGroup::create_nozzle_row()
     row.diameter_label = new Label(this, NozzleRow::diameter_font());
     row.diameter_label->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#363636")));
     row.diameter_label->Hide();
-
-    for (Label *label : {row.prefix, row.diameter_label})
-        label->Bind(wxEVT_LEFT_UP, [this, row_index](wxMouseEvent &evt) {
-            evt.Skip();
-            if (rows_clickable && on_row_clicked)
-                CallAfter([this, row_index]() { on_row_clicked(row_index); });
-        });
 
     auto combo_flow = new ComboBox(this, wxID_ANY, wxString(""), wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
     combo_flow->GetDropDown().SetUseContentWidth(true);
@@ -1811,31 +1804,16 @@ void ExtruderGroup::update_row_widths()
     }
 }
 
-void ExtruderGroup::SetRowDiameters(const std::vector<double> &diameters, bool clickable)
+void ExtruderGroup::SetRowDiameters(const std::vector<double> &diameters)
 {
-    rows_clickable = clickable;
     for (size_t i = 0; i < std::min(nozzle_row_count, diameters.size()); ++i) {
         // Spelled like the calibration dialogs spell a nozzle diameter, "0.4 mm".
         const wxString text = from_u8(get_diameter_string(diameters[i]));
-        rows[i].diameter_label->SetLabelText(clickable ? text + " mm" : text);
-        for (Label *label : {rows[i].prefix, rows[i].diameter_label}) {
-            label->SetToolTip(clickable ? _L("Click to change the nozzle in the printer settings") : text + " mm");
-            label->SetCursor(clickable ? wxCursor(wxCURSOR_HAND) : wxNullCursor);
-        }
+        rows[i].diameter_label->SetLabelText(text);
+        rows[i].diameter_label->SetToolTip(text + " mm");
     }
     update_row_widths();
     Layout();
-}
-
-void ExtruderGroup::SetSummary(const wxString &text)
-{
-    if (summary->IsShown() == !text.empty() && summary->GetLabelText() == text)
-        return;
-    summary->SetLabelText(text);
-    summary->Show(!text.empty());
-    Layout();
-    for (wxWindow *window = GetParent(); window != nullptr && window != wxGetTopLevelParent(this); window = window->GetParent())
-        window->Layout();
 }
 
 PrintModeGroup::PrintModeGroup(wxWindow *parent) : StaticBox(parent)
@@ -2144,6 +2122,140 @@ void Sidebar::priv::apply_tool_nozzle(size_t tool)
     plater->update_project_dirty_from_presets();
     bundle.export_selections(*wxGetApp().app_config);
     plater->on_config_change(bundle.full_config());
+    update_filament_nozzles();
+}
+
+void Sidebar::priv::remove_filament_row(PlaterPresetComboBox *combo)
+{
+    if (wxSizer *row = combo->GetContainingSizer())
+        for (size_t column = 0; column < 2; ++column)
+            if (sizer_filaments->GetItem(column)->GetSizer()->Remove(row))
+                break;
+    combo->Destroy();
+    if (!filament_nozzles.empty()) {
+        filament_nozzles.back()->Destroy();
+        filament_nozzles.pop_back();
+    }
+}
+
+void Sidebar::priv::arrange_filament_combos()
+{
+    wxSizer *columns[2] = { sizer_filaments->GetItem(size_t(0))->GetSizer(), sizer_filaments->GetItem(1)->GetSizer() };
+    for (wxSizer *column : columns)
+        for (int i = int(column->GetItemCount()) - 1; i >= 0; --i) {
+            if (column->GetItem(size_t(i))->IsSpacer())
+                column->Remove(i);
+            else
+                column->Detach(i);
+        }
+    for (Label *label : head_labels)
+        if (label != nullptr)
+            label->Hide();
+
+    // A tool changer with two carriages lists the filaments of the head that keeps its tool apart from those of the
+    // head that fetches them from the dock.
+    PresetBundle         &bundle = *wxGetApp().preset_bundle;
+    const ToolChangeTimes changes(bundle.printers.get_edited_preset().config);
+    std::vector<PlaterPresetComboBox *> groups[2];
+    for (PlaterPresetComboBox *combo : combos_filament)
+        groups[changes.exchanged(combo->get_filament_idx()) ? 1 : 0].push_back(combo);
+    const bool by_head = has_tool_nozzles(bundle) && !groups[0].empty() && !groups[1].empty();
+    if (!by_head) {
+        groups[0] = combos_filament;
+        groups[1].clear();
+    }
+
+    const auto add_row = [&](size_t column, PlaterPresetComboBox *combo) {
+        wxSizer *row = combo->GetContainingSizer();
+        // The margin before the left column, see init_filament_combo().
+        if (wxSizerItem *margin = row->GetItem(size_t(0)); margin != nullptr && margin->IsSpacer())
+            margin->AssignSpacer(wxSize(column == 0 ? plater->FromDIP(12) : 0, 0));
+        columns[column]->Add(row, 1, wxEXPAND);
+    };
+    for (size_t group = 0; group < 2; ++group) {
+        if (groups[group].empty())
+            continue;
+        if (by_head) {
+            if (head_labels[group] == nullptr) {
+                head_labels[group] = new Label(m_panel_filament_content, Label::Body_12.Bold(),
+                                               group == 0 ? _L_CONTEXT("Left nozzle", "Tool changer head") : _L_CONTEXT("Right nozzle", "Tool changer head"));
+                head_labels[group]->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#363636")));
+            }
+            Label    *label = head_labels[group];
+            const int top   = plater->FromDIP(group == 0 ? 2 : 6);
+            label->Show();
+            columns[0]->AddSpacer(top);
+            columns[0]->Add(label, 0, wxLEFT, plater->FromDIP(12));
+            columns[1]->AddSpacer(top + label->GetBestSize().y);
+        }
+        for (size_t i = 0; i < groups[group].size(); ++i)
+            add_row(i % 2, groups[group][i]);
+        if (groups[group].size() > 1 && groups[group].size() % 2 == 1)
+            columns[1]->AddStretchSpacer(1);
+        else if (groups[group].size() == 1 && by_head)
+            columns[1]->AddStretchSpacer(1);
+    }
+    m_panel_filament_content->Layout();
+}
+
+void Sidebar::priv::update_filament_nozzles()
+{
+    PresetBundle              &bundle  = *wxGetApp().preset_bundle;
+    const auto                *option  = bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter");
+    const bool                 shown   = option != nullptr && has_tool_nozzles(bundle);
+    for (size_t i = 0; i < std::min(filament_nozzles.size(), combos_filament.size()); ++i) {
+        const int  tool = combos_filament[i]->get_filament_idx();
+        const bool show = shown && tool >= 0 && size_t(tool) < option->size();
+        if (show)
+            filament_nozzles[i]->SetLabelText(from_u8(get_diameter_string(float(option->values[size_t(tool)]))) + " mm");
+        filament_nozzles[i]->Show(show);
+    }
+    arrange_filament_combos();
+}
+
+void Sidebar::priv::show_nozzle_menu(size_t combo)
+{
+    PresetBundle &bundle = *wxGetApp().preset_bundle;
+    if (combo >= combos_filament.size() || combo >= filament_nozzles.size())
+        return;
+    const int   tool   = combos_filament[combo]->get_filament_idx();
+    const auto *option = bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter");
+    if (option == nullptr || tool < 0 || size_t(tool) >= option->size())
+        return;
+
+    // The diameters the printer model comes with.
+    const std::string   model = bundle.printers.get_edited_preset().config.opt_string("printer_model");
+    std::vector<double> sizes;
+    for (const Preset &preset : bundle.printers)
+        if (preset.is_system && !model.empty() && preset.config.opt_string("printer_model") == model)
+            if (const double size = string_to_double_decimal_point(preset.config.opt_string("printer_variant")); size > 0. &&
+                std::none_of(sizes.begin(), sizes.end(), [size](double known) { return std::abs(known - size) < EPSILON; }))
+                sizes.push_back(size);
+    std::sort(sizes.begin(), sizes.end());
+
+    wxMenu menu;
+    for (double size : sizes) {
+        // TRN %1% is a nozzle diameter in millimeters.
+        wxMenuItem *item = menu.AppendRadioItem(wxID_ANY, format_wxstr(_L("%1% mm nozzle"), get_diameter_string(float(size))));
+        item->Check(std::abs(option->values[size_t(tool)] - size) < EPSILON);
+        menu.Bind(wxEVT_MENU, [this, tool, size](wxCommandEvent &) {
+            Tab *printer_tab = wxGetApp().get_tab(Preset::TYPE_PRINTER);
+            if (printer_tab == nullptr)
+                return;
+            DynamicPrintConfig printer = wxGetApp().preset_bundle->printers.get_edited_preset().config;
+            printer.option<ConfigOptionFloats>("nozzle_diameter")->values[size_t(tool)] = size;
+            printer_tab->load_config(printer);
+            plater->sidebar().on_tool_nozzle_changed(size_t(tool));
+        }, item->GetId());
+    }
+    menu.AppendSeparator();
+    wxMenuItem *settings = menu.Append(wxID_ANY, _L("Printer settings"));
+    menu.Bind(wxEVT_MENU, [this, tool](wxCommandEvent &) {
+        plater->sidebar().jump_to_option("nozzle_diameter#" + std::to_string(tool), Preset::TYPE_PRINTER, L"Extruder " + std::to_wstring(tool + 1));
+    }, settings->GetId());
+
+    Label *anchor = filament_nozzles[combo];
+    anchor->PopupMenu(&menu, 0, anchor->GetSize().y);
 }
 
 // The smallest nozzle printing the objects of the plate, 0 if there are none. Height ranges with a layer height of their own
@@ -2173,11 +2285,12 @@ static double smallest_nozzle_in_use(PartPlate &plate, const std::vector<double>
 
 void Sidebar::priv::update_nozzle_summary()
 {
-    PresetBundle &bundle = *wxGetApp().preset_bundle;
-    if (single_extruder == nullptr)
+    NozzleProcessPanel *panel  = NozzleProcessPanel::get();
+    PresetBundle       &bundle = *wxGetApp().preset_bundle;
+    if (panel == nullptr)
         return;
-    if (single_extruder->NozzleRowCount() < 2 || !has_tool_nozzles(bundle)) {
-        single_extruder->SetSummary({});
+    if (!has_tool_nozzles(bundle)) {
+        panel->update({});
         return;
     }
     const DynamicPrintConfig  &printer      = bundle.printers.get_edited_preset().config;
@@ -2203,6 +2316,13 @@ void Sidebar::priv::update_nozzle_summary()
     if (!profile_nozzle_known)
         profile_nozzle = reference;
 
+    // The process presets of the other nozzles, as the print gets them.
+    NozzleProcessSettings settings;
+    settings.filament_nozzles = nozzles;
+    for (double nozzle : bundle.further_nozzles())
+        if (const Preset *preset = bundle.prints.find_preset(bundle.process_preset_for_nozzle(nozzle)); preset != nullptr)
+            settings.nozzles.push_back({ nozzle, preset->config });
+
     const auto *min_heights = printer.option<ConfigOptionFloats>("min_layer_height");
     const auto  limits      = [&](size_t tool) {
         return std::make_pair(min_heights != nullptr && !min_heights->empty() ? min_heights->get_at(tool) : 0.,
@@ -2213,7 +2333,7 @@ void Sidebar::priv::update_nozzle_summary()
     if (const auto tool = std::find_if(nozzles.begin(), nozzles.end(), [reference](double nozzle) { return std::abs(nozzle - reference) < EPSILON; });
         tool != nozzles.end()) {
         const auto [lowest, highest] = limits(size_t(tool - nozzles.begin()));
-        base_height                  = nozzle_layer_height(reference, profile_nozzle, layer_height, lowest, highest);
+        base_height                  = settings.base_layer_height(reference, profile_nozzle, layer_height, lowest, highest);
     }
 
     std::map<double, wxString> lines;
@@ -2223,21 +2343,19 @@ void Sidebar::priv::update_nozzle_summary()
         const auto   range          = heights_in_ranges.find(nozzle);
         const double height         = range != heights_in_ranges.end()          ? range->second :
                                       !process.opt_bool("layer_height_by_nozzle") ? layer_height :
-                                      nozzle > reference - EPSILON ? base_height * nozzle_layer_multiple(nozzle, reference, base_height, limit) :
+                                      nozzle > reference - EPSILON ? base_height * settings.layer_multiple(nozzle, reference, base_height, limit) :
                                                                      nozzle_layer_height(nozzle, profile_nozzle, layer_height, lowest, limit);
-        const double width  = Flow::new_from_config_width(frExternalPerimeter, *process.option<ConfigOptionFloatOrPercent>("outer_wall_line_width"),
-                                                          float(nozzle), float(height)).width();
-        // TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
-        lines[nozzle] = format_wxstr(_L("%1% mm nozzle: layers %2% mm, lines %3% mm"), get_diameter_string(float(nozzle)),
-                                     wxNumberFormatter::ToString(height, 2), wxNumberFormatter::ToString(width, 2));
+        const DynamicPrintConfig *own   = settings.for_nozzle(nozzle);
+        const auto               *width_option = (own != nullptr && own->has("outer_wall_line_width") ? *own : process)
+                                                     .option<ConfigOptionFloatOrPercent>("outer_wall_line_width");
+        const double width = Flow::new_from_config_width(frExternalPerimeter, *width_option, float(nozzle), float(height)).width();
+        // TRN %1%: layer height, %2%: line width, both in millimeters
+        lines[nozzle] = format_wxstr(_L("Layers %1% mm, lines %2% mm"), wxNumberFormatter::ToString(height, 2), wxNumberFormatter::ToString(width, 2));
         if (limit > 0. && height > limit + EPSILON)
             // TRN %1%: the thickest layer the nozzle prints, in millimeters
             lines[nozzle] += " " + format_wxstr(_L("(too thick, at most %1% mm)"), wxNumberFormatter::ToString(limit, 2));
     }
-    wxString text;
-    for (const auto &line : lines)
-        text += (text.empty() ? wxString() : wxString("\n")) + line.second;
-    single_extruder->SetSummary(text);
+    panel->update(lines);
 }
 
 // The modes between which the print mode card chooses, empty when the printer has only one second head.
@@ -3693,9 +3811,6 @@ Sidebar::Sidebar(Plater *parent)
         p->left_extruder->combo_diameter->Bind(wxEVT_COMBOBOX, switch_diameter);
         p->right_extruder->combo_diameter->Bind(wxEVT_COMBOBOX, switch_diameter);
         p->single_extruder->combo_diameter->Bind(wxEVT_COMBOBOX, switch_diameter);
-        p->single_extruder->on_row_clicked = [this](size_t tool) {
-            jump_to_option("nozzle_diameter#" + std::to_string(tool), Preset::TYPE_PRINTER, L"Extruder " + std::to_wstring(tool + 1));
-        };
 
         p->vsizer_printer = new wxBoxSizer(wxVERTICAL);
         p->layout_printer(true, true);
@@ -3865,6 +3980,7 @@ Sidebar::Sidebar(Plater *parent)
 
     /* first filament item */
     init_filament_combo(&p->combos_filament[0], 0);
+    p->arrange_filament_combos();
 
     //bSizer_filament_content->Add(p->sizer_filaments, 1, wxALIGN_CENTER | wxALL);
     wxSizer *sizer_filaments2 = new wxBoxSizer(wxVERTICAL);
@@ -4160,13 +4276,24 @@ void Sidebar::init_filament_combo(PlaterPresetComboBox **combo, const int filame
     auto combo_and_btn_sizer = new wxBoxSizer(wxHORIZONTAL);
 
     // BBS:  filament double columns
-
-    // int em = wxGetApp().em_unit();
-    if ((filament_idx % 2) == 0) // Dont add right column item. this one create equal spacing on left, right & middle
-        combo_and_btn_sizer->AddSpacer(FromDIP((filament_idx % 2) == 0 ? 12 : 3)); // Content Margin
+    // The left column keeps a margin before its rows, which arrange_filament_combos() sizes by the column of the row.
+    combo_and_btn_sizer->AddSpacer(0);
 
     (*combo)->clr_picker->SetLabel(wxString::Format("%d", filament_idx + 1));
     combo_and_btn_sizer->Add((*combo)->clr_picker, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(SidebarProps::ElementSpacing()) - FromDIP(2)); // ElementSpacing - 2 (from combo box))
+    // Orca: the nozzle of the tool the filament feeds, see update_filament_nozzles().
+    auto *nozzle = new Label(p->m_panel_filament_content, Label::Body_11);
+    nozzle->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#363636")));
+    nozzle->SetCursor(wxCursor(wxCURSOR_HAND));
+    nozzle->SetToolTip(_L("Click to change the nozzle of this tool"));
+    nozzle->Hide();
+    const size_t combo_index = p->filament_nozzles.size();
+    nozzle->Bind(wxEVT_LEFT_UP, [this, combo_index](wxMouseEvent &evt) {
+        evt.Skip();
+        CallAfter([this, combo_index]() { p->show_nozzle_menu(combo_index); });
+    });
+    p->filament_nozzles.push_back(nozzle);
+    combo_and_btn_sizer->Add(nozzle, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(4));
     combo_and_btn_sizer->Add(*combo, 1, wxALL | wxEXPAND, FromDIP(2))->SetMinSize({-1, 30 * wxGetApp().em_unit() / 10}); // ORCA ensure height matches with PlaterPresetComboBox
 
     /* BBS hide del_btn
@@ -4214,15 +4341,8 @@ void Sidebar::init_filament_combo(PlaterPresetComboBox **combo, const int filame
 
     combo_and_btn_sizer->AddSpacer(FromDIP(SidebarProps::ContentMargin()));
 
-    // BBS:  filament double columns
-    auto side = filament_idx % 2;
-    auto /***/sizer_filaments = this->p->sizer_filaments->GetItem(side)->GetSizer();
-    if (side == 1 && filament_idx > 1) sizer_filaments->Remove(filament_idx / 2);
-    sizer_filaments->Add(combo_and_btn_sizer, 1, wxEXPAND);
-    if (side == 0 && filament_idx > 0) {
-        sizer_filaments = this->p->sizer_filaments->GetItem(1)->GetSizer();
-        sizer_filaments->AddStretchSpacer(1);
-    }
+    // BBS:  filament double columns. arrange_filament_combos() puts the row in its place.
+    this->p->sizer_filaments->GetItem(size_t(0))->GetSizer()->Add(combo_and_btn_sizer, 1, wxEXPAND);
 }
 
 void Sidebar::remove_unused_filament_combos(const size_t current_extruder_count)
@@ -4230,25 +4350,10 @@ void Sidebar::remove_unused_filament_combos(const size_t current_extruder_count)
     if (current_extruder_count >= p->combos_filament.size())
         return;
     while (p->combos_filament.size() > current_extruder_count) {
-        const int last = p->combos_filament.size() - 1;
-        auto sizer_filaments = this->p->sizer_filaments->GetItem(last % 2)->GetSizer();
-        sizer_filaments->Remove(last / 2);
-        (*p->combos_filament[last]).Destroy();
+        p->remove_filament_row(p->combos_filament.back());
         p->combos_filament.pop_back();
     }
-    // BBS:  filament double columns
-    auto sizer_filaments0 = this->p->sizer_filaments->GetItem((size_t)0)->GetSizer();
-    auto sizer_filaments1 = this->p->sizer_filaments->GetItem(1)->GetSizer();
-    if (current_extruder_count < 2) {
-        sizer_filaments1->Clear();
-    } else {
-        size_t c0 = sizer_filaments0->GetChildren().GetCount();
-        size_t c1 = sizer_filaments1->GetChildren().GetCount();
-        if (c0 < c1)
-            sizer_filaments1->Remove(c1 - 1);
-        else if (c0 > c1)
-            sizer_filaments1->AddStretchSpacer(1);
-    }
+    p->arrange_filament_combos();
 }
 
 void Sidebar::update_all_preset_comboboxes()
@@ -4422,6 +4527,8 @@ void Sidebar::update_presets(Preset::Type preset_type)
         if (print_tab) {
             print_tab->get_combo_box()->update();
         }
+        // The process presets of the further nozzles follow the selected one.
+        p->update_nozzle_summary();
         break;
         }
     case Preset::TYPE_SLA_PRINT:
@@ -4573,8 +4680,9 @@ void Sidebar::update_presets(Preset::Type preset_type)
                 update_extruder_diameter(0, *p->single_extruder);
             // The card reads the nozzles out. The variant box above is what switches the machine, and the
             // extruder page of the printer settings what changes the nozzle of a single tool.
-            p->single_extruder->SetRowDiameters(nozzle_diameter->values, multi_extruder_rows && has_tool_nozzles(preset_bundle));
+            p->single_extruder->SetRowDiameters(nozzle_diameter->values);
             p->update_nozzle_summary();
+            p->update_filament_nozzles();
             p->update_print_mode();
             if (multi_extruder_rows) {
                 // The hidden left/right cards keep mirroring the first extruders' diameters: the
@@ -4759,8 +4867,8 @@ void Sidebar::recalc_filament_scroll_sizes()
         return;
 
     // Same preferred-row budget the physical list uses, so both lists cap consistently.
-    auto left_sizer  = p->sizer_filaments->GetItem((size_t) 0)->GetSizer();
-    auto combo_sizer = left_sizer->GetItem((size_t) 0)->GetSizer();
+    // The first rows of the columns may be the titles of the heads.
+    auto combo_sizer = p->combos_filament.empty() ? nullptr : p->combos_filament.front()->GetContainingSizer();
     const int row_h  = combo_sizer ? combo_sizer->GetSize().GetHeight() : 0;
     int preferred_rows = std::ceil(0.5 * std::stoi(wxGetApp().app_config->get("filaments_area_preferred_count")));
     const int max_h = (row_h > 0) ? preferred_rows * row_h : -1;
@@ -5916,8 +6024,8 @@ void Sidebar::update_filaments_area_height()
 // ORCA
 {
     // ORCA use a height with user preference
-    auto left_sizer          = p->sizer_filaments->GetItem((size_t) 0)->GetSizer();
-    auto combo_sizer         = left_sizer->GetItem((size_t) 0)->GetSizer();
+    // The first rows of the columns may be the titles of the heads.
+    auto combo_sizer         = p->combos_filament.front()->GetContainingSizer();
     int  preferred_rows      = std::ceil(0.5 * std::stoi(wxGetApp().app_config->get("filaments_area_preferred_count")));
     auto height_with_borders = combo_sizer->GetSize().GetHeight(); // gets height from sizer instead static numbers
     p->m_panel_filament_content->SetMaxSize(wxSize{-1, preferred_rows * height_with_borders});
@@ -6235,8 +6343,10 @@ void Sidebar::on_filament_count_change(size_t num_filaments)
         ++i;
     }
 
-    // remove unused choices if any
+    // remove unused choices if any, and put the new ones in place
     remove_unused_filament_combos(num_physical);
+    p->arrange_filament_combos();
+    p->update_filament_nozzles();
 
     show_SEMM_buttons(); // ORCA
 
@@ -6263,29 +6373,9 @@ void Sidebar::on_filaments_delete(size_t filament_id)
         wxWindowUpdateLocker noUpdates_scrolled_panel(this);
 
         // delete UI item
-        {
-            const int last            = p->combos_filament.size() - 1;
-            auto      sizer_filaments = this->p->sizer_filaments->GetItem(last % 2)->GetSizer();
-            sizer_filaments->Remove(last / 2);
-
-            PlaterPresetComboBox* to_delete_combox = p->combos_filament[filament_id];
-            (*p->combos_filament[last]).Destroy();
-            p->combos_filament.pop_back();
-
-            // BBS:  filament double columns
-            auto sizer_filaments0 = this->p->sizer_filaments->GetItem((size_t) 0)->GetSizer();
-            auto sizer_filaments1 = this->p->sizer_filaments->GetItem(1)->GetSizer();
-            if (p->combos_filament.size() < 2) {
-                sizer_filaments1->Clear();
-            } else {
-                size_t c0 = sizer_filaments0->GetChildren().GetCount();
-                size_t c1 = sizer_filaments1->GetChildren().GetCount();
-                if (c0 < c1)
-                    sizer_filaments1->Remove(c1 - 1);
-                else if (c0 > c1)
-                    sizer_filaments1->AddStretchSpacer(1);
-            }
-        }
+        p->remove_filament_row(p->combos_filament.back());
+        p->combos_filament.pop_back();
+        p->arrange_filament_combos();
 
         show_SEMM_buttons(); // ORCA
 

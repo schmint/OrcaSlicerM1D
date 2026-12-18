@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6621,6 +6621,7 @@ msgid "Actual speed profile"
 msgstr "Profilo di velocità effettivo"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatico"
 
@@ -9165,6 +9166,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
+msgid "Nozzle"
+msgstr "Ugello"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: ugello da %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Quale testina riceve l'ugello da %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Scegli la testina su cui monti l'ugello, o quella che lo ha già. Riceve lo stesso filamento di %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Controllo ugelli: nessun altro ugello conviene per questo piatto."
@@ -9212,10 +9234,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Un ugello da %1% mm (%2%) li stampa in modo più pulito."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Per questo %1% ha bisogno di un ugello da %2% mm e dello stesso filamento di %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Nessuna testina ha ancora un ugello da %1% mm. Applicando, scegli la testina per esso."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9224,16 +9246,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Per questo %1% ha bisogno dello stesso filamento di %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Per questo %1% ha bisogno di un ugello da %2% mm."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Il profilo processo diventa «%1%»."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Ugello da %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Il profilo processo per le linee che stampa questo ugello: larghezze di linea e velocità, e l'altezza strato a cui mira."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatico (%1%)"
 
 msgid "Cut connectors"
 msgstr "Taglia connettori"
@@ -9794,10 +9825,6 @@ msgid "Not installed"
 msgstr "Non installato"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Clicca per cambiare l'ugello nelle impostazioni della stampante"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Modalità di stampa"
@@ -9834,10 +9861,20 @@ msgid "Second head"
 msgstr "Seconda testa"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Ugello sinistro"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Ugello destro"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Ugello da %1% mm: strati da %2% mm, linee da %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Strati da %1% mm, linee da %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9907,9 +9944,6 @@ msgstr "Clicca per modificare il profilo"
 msgid "Variant"
 msgstr "Variante"
 
-msgid "Nozzle"
-msgstr "Ugello"
-
 msgid "Project Filaments"
 msgstr "Filamenti del progetto"
 
@@ -9958,6 +9992,10 @@ msgstr "Il filamento misto ha componenti non validi o incoerenti. Modificare nuo
 
 msgid "Search plate, object and part."
 msgstr "Cerca piatto, oggetto e parte."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Clicca per cambiare l'ugello di questa testina"
 
 msgid "Pellets"
 msgstr "Granuli"

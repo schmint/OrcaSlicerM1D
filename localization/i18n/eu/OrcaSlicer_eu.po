@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -6488,6 +6488,7 @@ msgid "Actual speed profile"
 msgstr "Benetako abiadura-profila"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatikoa"
 
@@ -9006,6 +9007,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
+msgid "Nozzle"
+msgstr "Pita"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: %2% mm-ko pita, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Zein tresnak jasotzen du %1% mm-ko pita?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Aukeratu pita muntatzen duzun tresna, edo dagoeneko daukana. %1%(e)k duen filamentu bera jasotzen du."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Piten egiaztapena: beste pitarik ez da komeni plaka honetarako."
@@ -9053,10 +9075,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "%1% mm-ko pita batek (%2%) garbiago inprimatzen ditu."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Horretarako, %1%(e)k %2% mm-ko pita bat eta %3%(e)k duen filamentu bera behar ditu."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Oraindik ez du tresnarik %1% mm-ko pitarik. Aplikatzean, haren tresna aukeratzen duzu."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9065,16 +9087,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Horretarako, %1%(e)k %2%(e)k duen filamentu bera behar du."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Horretarako, %1%(e)k %2% mm-ko pita bat behar du."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Prozesuaren aurrezarpena «%1%» bihurtzen da."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm-ko pita"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Pita honek inprimatzen dituen lerroetarako prozesuaren aurrezarpena: lerro-zabalerak eta abiadurak, eta helburu duen geruza-altuera."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatikoa (%1%)"
 
 msgid "Cut connectors"
 msgstr "Ebaki konektoreak"
@@ -9633,10 +9664,6 @@ msgid "Not installed"
 msgstr "Instalatu gabe"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Egin klik pita inprimagailuaren ezarpenetan aldatzeko"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Inprimatze modua"
@@ -9673,10 +9700,20 @@ msgid "Second head"
 msgstr "Bigarren burua"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Ezkerreko pita"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Eskuineko pita"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "%1% mm-ko pita: %2% mm-ko geruzak, %3% mm-ko lerroak"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "%1% mm-ko geruzak, %2% mm-ko lerroak"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9744,9 +9781,6 @@ msgstr "Egin klik aurrezarpena editatzeko"
 msgid "Variant"
 msgstr "Aldaera"
 
-msgid "Nozzle"
-msgstr "Pita"
-
 msgid "Project Filaments"
 msgstr "Proiektuko filamentuak"
 
@@ -9794,6 +9828,10 @@ msgstr "Filamentu nahasiak baliogabeko edo bat ez datozen osagaiak ditu. Editatu
 
 msgid "Search plate, object and part."
 msgstr "Bilatu plaka, objektua eta pieza."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Egin klik tresna honen pita aldatzeko"
 
 msgid "Pellets"
 msgstr "Pelletak"

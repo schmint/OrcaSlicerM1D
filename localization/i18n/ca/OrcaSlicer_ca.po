@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6706,6 +6706,7 @@ msgid "Actual speed profile"
 msgstr "Perfil de velocitat real"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automàtic"
 
@@ -9264,6 +9265,28 @@ msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
 # AI Translated
+msgid "Nozzle"
+msgstr "Broquet"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: broquet de %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Quina eina rep el broquet de %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Trieu l'eina on munteu el broquet, o la que ja el té. Rep el mateix filament que %1%."
+
+# AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Comprovació de broquets: cap altre broquet no surt a compte per a aquesta placa."
 
@@ -9310,10 +9333,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Un broquet de %1% mm (%2%) els imprimeix més nets."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Per a això, %1% necessita un broquet de %2% mm i el mateix filament que %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Cap eina no té encara un broquet de %1% mm. En aplicar, trieu l'eina per a ell."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9322,16 +9345,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Per a això, %1% necessita el mateix filament que %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Per a això, %1% necessita un broquet de %2% mm."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "El perfil de processament canvia a «%1%»."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Broquet de %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "El perfil de processament per a les línies que imprimeix aquest broquet: les amplades de línia i les velocitats, i l'alçada de capa a la qual aspira."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automàtic (%1%)"
 
 msgid "Cut connectors"
 msgstr "Connectors de tall"
@@ -9895,10 +9927,6 @@ msgid "Not installed"
 msgstr "No instal·lat"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Feu clic per canviar el broquet a la configuració de la impressora"
-
-# AI Translated
 msgid "Print mode"
 msgstr "Mode d'impressió"
 
@@ -9934,10 +9962,20 @@ msgid "Second head"
 msgstr "Segon capçal"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Broquet esquerre"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Broquet dret"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Broquet de %1% mm: capes de %2% mm, línies de %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Capes de %1% mm, línies de %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -10007,10 +10045,6 @@ msgstr "Feu clic per editar el perfil"
 msgid "Variant"
 msgstr "Variant"
 
-# AI Translated
-msgid "Nozzle"
-msgstr "Broquet"
-
 msgid "Project Filaments"
 msgstr "Filaments del projecte"
 
@@ -10059,6 +10093,10 @@ msgstr "El filament mixt té components no vàlids o incoherents. Torneu a edita
 
 msgid "Search plate, object and part."
 msgstr "Cercar placa, objecte i peça."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Feu clic per canviar el broquet d'aquesta eina"
 
 # AI Translated
 msgid "Pellets"

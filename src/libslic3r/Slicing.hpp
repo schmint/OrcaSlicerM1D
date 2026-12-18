@@ -132,6 +132,8 @@ int nozzle_layer_multiple(double nozzle, double reference_nozzle, double layer_h
 // Orca: the layer height of a nozzle under a profile made for another one, so that the layers of both line up: the
 // multiple above for a larger nozzle, for a smaller one the fraction nearest to the layer height scaled to the nozzle.
 double nozzle_layer_height(double nozzle, double profile_nozzle, double layer_height, double min_layer_height, double max_layer_height);
+// Orca: the fraction of `layer_height` nearest to `target` that the limits allow, the thicker one of two that are as near.
+double layer_height_fraction(double layer_height, double target, double min_layer_height, double max_layer_height);
 
 // The two slicing parameters lead to the same layering as long as the variable layer thickness is not in action.
 inline bool equal_layering(const SlicingParameters &sp1, const SlicingParameters &sp2)

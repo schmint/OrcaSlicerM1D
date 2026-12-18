@@ -18,7 +18,12 @@
 #include <boost/system/error_code.hpp>
 #include <boost/thread/thread.hpp>
 
+#include <wx/colour.h>
+#include <wx/dialog.h>
+#include <wx/event.h>
+#include <wx/gdicmn.h>
 #include <wx/numformatter.h>
+#include <wx/sizer.h>
 #include <wx/string.h>
 
 #include "libslic3r/AppConfig.hpp"
@@ -46,11 +51,16 @@
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "GUI_ObjectList.hpp"
+#include "GUI_Utils.hpp"
 #include "I18N.hpp"
 #include "NotificationManager.hpp"
 #include "PartPlate.hpp"
 #include "Plater.hpp"
 #include "Tab.hpp"
+#include "Widgets/Button.hpp"
+#include "Widgets/DialogButtons.hpp"
+#include "Widgets/Label.hpp"
+#include "Widgets/RadioGroup.hpp"
 #include "format.hpp"
 
 namespace Slic3r { namespace GUI {
@@ -126,24 +136,36 @@ std::string filament_color(const PresetBundle &bundle, int filament)
 
 // The tool to print with a nozzle of this size next to the tool `main`. Takes the one that is ready for it, otherwise one
 // the plate does not use. The color only matters for what can be seen of the print.
+// What `filament` lacks to print with `nozzle` in place of `main`. `visible` asks for the color as well.
+Tool make_tool(PresetBundle &bundle, int filament, double nozzle, int main, bool visible)
+{
+    const std::vector<double> &nozzles = bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->values;
+    Tool                       tool { filament };
+    tool.needs_nozzle   = std::abs(nozzles[filament - 1] - nozzle) > EPSILON;
+    tool.needs_filament = filament_type(bundle, filament) != filament_type(bundle, main) ||
+                          (visible && filament_color(bundle, filament) != filament_color(bundle, main));
+    return tool;
+}
+
+int tool_count(PresetBundle &bundle)
+{
+    return int(std::min(bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->size(), bundle.filament_presets.size()));
+}
+
 std::optional<Tool> find_tool(PresetBundle &bundle, double nozzle, int main, bool visible)
 {
-    const DynamicPrintConfig  &printer = bundle.printers.get_edited_preset().config;
-    const std::vector<double> &nozzles = printer.option<ConfigOptionFloats>("nozzle_diameter")->values;
-    const ToolChangeTimes      changes(printer);
+    const ToolChangeTimes changes(bundle.printers.get_edited_preset().config);
 
     std::optional<Tool> best;
     int                 best_rank = -1;
-    for (int filament = 1; filament <= int(std::min(nozzles.size(), bundle.filament_presets.size())); ++filament) {
+    for (int filament = 1; filament <= tool_count(bundle); ++filament) {
         if (filament == main)
             continue;
-        Tool tool { filament };
-        tool.needs_nozzle   = std::abs(nozzles[filament - 1] - nozzle) > EPSILON;
-        tool.needs_filament = filament_type(bundle, filament) != filament_type(bundle, main) ||
-                              (visible && filament_color(bundle, filament) != filament_color(bundle, main));
-        // Switching between the carriages of an IDEX is faster than exchanging the tool of one of them.
-        const int rank = (tool.needs_nozzle || tool.needs_filament ? 0 : 8) + (changes.same_carriage(filament - 1, main - 1) ? 0 : 4) +
-                         (tool.needs_nozzle ? 0 : 2) + (tool.needs_filament ? 0 : 1);
+        const Tool tool = make_tool(bundle, filament, nozzle, main, visible);
+        // A nozzle mounted already spares the user the exchange. Switching between the carriages of an IDEX is faster
+        // than exchanging the tool of one of them.
+        const int rank = (tool.needs_nozzle || tool.needs_filament ? 0 : 8) + (tool.needs_nozzle ? 0 : 4) +
+                         (changes.same_carriage(filament - 1, main - 1) ? 0 : 2) + (tool.needs_filament ? 0 : 1);
         if (rank > best_rank) {
             best_rank = rank;
             best      = tool;
@@ -226,6 +248,69 @@ wxString diameter_text(double diameter) { return from_u8(format("%1%", std::roun
 // Heights in the same format as the nozzle summary of the sidebar.
 wxString height_text(double height, int precision) { return wxNumberFormatter::ToString(height, precision); }
 
+// Asks which tool a nozzle that none of them has goes into, or is in already without the printer settings knowing.
+class ToolForNozzleDialog : public DPIDialog
+{
+public:
+    ToolForNozzleDialog(wxWindow *parent, PresetBundle &bundle, double nozzle, int main, int proposed)
+        : DPIDialog(parent, wxID_ANY, _L("Nozzle"), wxDefaultPosition, wxDefaultSize, wxCAPTION | wxCLOSE_BOX)
+    {
+        SetBackgroundColour(*wxWHITE);
+        SetFont(Label::Body_14);
+
+        const std::vector<double> &nozzles = bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->values;
+        std::vector<wxString>      labels;
+        for (int filament = 1; filament <= tool_count(bundle); ++filament) {
+            if (filament == main)
+                continue;
+            m_tools.push_back(filament);
+            // TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+            labels.push_back(format_wxstr(_L("%1%: %2% mm nozzle, %3%"), wxString::Format("T%d", filament), diameter_text(nozzles[filament - 1]),
+                                          from_u8(bundle.filament_presets[filament - 1])));
+        }
+
+        auto *sizer   = new wxBoxSizer(wxVERTICAL);
+        // TRN %1% is a nozzle diameter in millimeters.
+        auto *heading = new Label(this, format_wxstr(_L("Which tool gets the %1% mm nozzle?"), diameter_text(nozzle)));
+        heading->SetFont(Label::Head_14);
+        sizer->Add(heading, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
+        // TRN %1% is the tool the plate prints with, such as T1.
+        auto *hint = new Label(this, format_wxstr(_L("Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."),
+                                                  wxString::Format("T%d", main)),
+                               LB_AUTO_WRAP);
+        hint->SetMaxSize(wxSize(FromDIP(420), -1));
+        sizer->Add(hint, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
+
+        m_choice = new RadioGroup(this, labels, wxVERTICAL);
+        const auto proposed_it = std::find(m_tools.begin(), m_tools.end(), proposed);
+        m_choice->SetSelection(proposed_it == m_tools.end() ? 0 : int(proposed_it - m_tools.begin()));
+        sizer->Add(m_choice, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
+
+        auto *buttons = new DialogButtons(this, { "OK", "Cancel" });
+        buttons->GetOK()->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { EndModal(wxID_OK); });
+        buttons->GetCANCEL()->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { EndModal(wxID_CANCEL); });
+        sizer->Add(buttons, 0, wxEXPAND | wxTOP, FromDIP(10));
+
+        SetSizerAndFit(sizer);
+        CenterOnParent();
+        wxGetApp().UpdateDlgDarkUI(this);
+    }
+
+    // The one based filament slot of the chosen tool.
+    int tool() const { return m_tools.empty() ? 0 : m_tools[size_t(std::max(0, m_choice->GetSelection()))]; }
+
+protected:
+    void on_dpi_changed(const wxRect &) override
+    {
+        GetSizer()->SetSizeHints(this);
+        Refresh();
+    }
+
+private:
+    RadioGroup      *m_choice { nullptr };
+    std::vector<int> m_tools;
+};
+
 } // namespace
 
 struct NozzleAdvice::Run
@@ -281,7 +366,7 @@ struct NozzleAdvice::Run
     // Nozzle sizes to try, 0 if the proposal is out of the question.
     double                           coarse_infill_nozzle { 0. };
     double                           coarse_objects_nozzle { 0. };
-    std::vector<double>              fine_nozzles; // from large to small
+    std::vector<double>              fine_nozzles; // the mounted ones first, each from large to small
     double                           fine_nozzle { 0. };
     std::vector<FineDetails>         coarse_details; // of each object, for the nozzle coarse_objects_nozzle
     std::vector<FineDetails>         fine_details;   // of each object, for the current nozzle
@@ -349,23 +434,30 @@ void NozzleAdvice::start(PartPlate &plate, const GCodeProcessorResult &result)
     run->layer_height = print.objects().front()->config().layer_height.value;
 
     const std::vector<double> sizes = nozzle_sizes(bundle);
-    // A nozzle that is mounted already and loaded with the same material comes first, then the largest one.
+    const auto                mounted = [&bundle, &run](double size) {
+        const std::optional<Tool> tool = find_tool(bundle, size, run->main_filament, false);
+        return tool && !tool->needs_nozzle;
+    };
+    // A nozzle that is mounted already comes first, even more so if it is loaded with the same material, then the
+    // largest one.
     double larger      = 0.;
     int    larger_tool = 0;
-    bool   ready       = false;
+    int    larger_rank = -1;
     for (double size : sizes)
-        if (size > run->main_nozzle + EPSILON) {
-            const std::optional<Tool> tool       = find_tool(bundle, size, run->main_filament, false);
-            const bool                size_ready = tool && !tool->needs_nozzle && !tool->needs_filament;
-            if (tool && (size_ready || !ready)) {
-                larger      = size;
-                larger_tool = tool->filament;
-                ready       = size_ready;
+        if (size > run->main_nozzle + EPSILON)
+            if (const std::optional<Tool> tool = find_tool(bundle, size, run->main_filament, false)) {
+                const int rank = (tool->needs_nozzle ? 0 : 2) + (tool->needs_filament ? 0 : 1);
+                if (rank >= larger_rank) {
+                    larger      = size;
+                    larger_tool = tool->filament;
+                    larger_rank = rank;
+                }
             }
-        }
-    for (auto size = sizes.rbegin(); size != sizes.rend(); ++size)
-        if (*size < run->main_nozzle - EPSILON)
-            run->fine_nozzles.push_back(*size);
+    // The mounted nozzles are tried first, each group from large to small.
+    for (bool mounted_group : { true, false })
+        for (auto size = sizes.rbegin(); size != sizes.rend(); ++size)
+            if (*size < run->main_nozzle - EPSILON && mounted(*size) == mounted_group)
+                run->fine_nozzles.push_back(*size);
 
     if (larger > 0. && run->seconds > MIN_SAVED_SECONDS) {
         // The infill has to take long enough to make up for the tool changes, two for every layer the larger nozzle prints.
@@ -405,12 +497,16 @@ void NozzleAdvice::start(PartPlate &plate, const GCodeProcessorResult &result)
                 run->coarse_details = examine(run->coarse_objects_nozzle);
             if (!run->fine_nozzles.empty())
                 run->fine_details = examine(run->main_nozzle);
-            if (!none(run->fine_details))
-                for (double nozzle : run->fine_nozzles) {
-                    run->fine_nozzle = nozzle;
-                    if (none(examine(nozzle)))
+            // The first nozzle that prints all the details, or else the smallest one.
+            if (!none(run->fine_details)) {
+                for (double nozzle : run->fine_nozzles)
+                    if (none(examine(nozzle))) {
+                        run->fine_nozzle = nozzle;
                         break;
-                }
+                    }
+                if (run->fine_nozzle == 0.)
+                    run->fine_nozzle = *std::min_element(run->fine_nozzles.begin(), run->fine_nozzles.end());
+            }
         },
         [this]() {
             PresetBundle &bundle       = *wxGetApp().preset_bundle;
@@ -572,15 +668,12 @@ void NozzleAdvice::finish_trial()
         if (!text.empty()) {
             // Applying copies the filament and its color from the main tool, in the variant for the nozzle.
             const wxString main_tool = wxString::Format("T%d", run.main_filament);
-            if (advice.tool.needs_filament && advice.tool.needs_nozzle)
-                // TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
-                text += "\n" + format_wxstr(_L("%1% needs a %2% mm nozzle and the same filament as %3% for it."), tool, nozzle, main_tool);
+            if (advice.tool.needs_nozzle)
+                // TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
+                text += "\n" + format_wxstr(_L("No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."), nozzle);
             else if (advice.tool.needs_filament)
                 // TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
                 text += "\n" + format_wxstr(_L("%1% needs the same filament as %2% for it."), tool, main_tool);
-            else if (advice.tool.needs_nozzle)
-                // TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-                text += "\n" + format_wxstr(_L("%1% needs a %2% mm nozzle for it."), tool, nozzle);
             if (!advice.print_preset.empty())
                 // TRN %1% is the name of a process preset.
                 text += "\n" + format_wxstr(_L("The process preset changes to \"%1%\"."), from_u8(advice.print_preset));
@@ -601,12 +694,23 @@ void NozzleAdvice::finish_trial()
 
 void NozzleAdvice::accept(size_t index)
 {
-    const Advice advice = m_run->advices[index];
+    Advice       advice = m_run->advices[index];
     const int    main   = m_run->main_filament;
     reset();
 
     PresetBundle &bundle = *wxGetApp().preset_bundle;
-    const size_t  tool   = size_t(advice.tool.filament - 1);
+    // A nozzle that no tool has needs the user to say where it goes.
+    if (advice.tool.needs_nozzle) {
+        ToolForNozzleDialog dialog(m_plater, bundle, advice.proposal.nozzle_diameter, main, advice.tool.filament);
+        if (dialog.ShowModal() != wxID_OK || dialog.tool() == 0)
+            return;
+        advice.tool = make_tool(bundle, dialog.tool(), advice.proposal.nozzle_diameter, main,
+                                advice.proposal.kind != NozzleProposal::Kind::CoarseInfill);
+        advice.proposal.filament = advice.tool.filament;
+        if (advice.proposal.kind == NozzleProposal::Kind::FineDetails)
+            advice.proposal.detail_filament = advice.tool.filament;
+    }
+    const size_t tool = size_t(advice.tool.filament - 1);
     m_plater->take_snapshot("Apply nozzle proposal");
     if (advice.tool.needs_filament) {
         bundle.set_filament_preset(tool, bundle.filament_presets[main - 1]);
@@ -623,12 +727,21 @@ void NozzleAdvice::accept(size_t index)
     if (advice.tool.needs_nozzle || advice.tool.needs_filament)
         m_plater->sidebar().on_tool_nozzle_changed(tool);
 
+    // The process preset the proposal was sliced with, chosen right away, so that switching to it later does not
+    // cancel the slicing below.
+    if (!advice.print_preset.empty() && automatic_print_preset(bundle, advice.proposal.nozzle_diameter) == advice.print_preset)
+        if (Tab *print_tab = wxGetApp().get_tab(Preset::TYPE_PRINT))
+            print_tab->select_preset(advice.print_preset);
+
     advice.proposal.apply_to(m_plater->model());
     wxGetApp().obj_list()->reload_all_plates();
     m_plater->update();
-    // The preview the proposal was accepted in is empty now.
-    if (m_plater->is_preview_shown())
-        m_plater->reslice();
+    // The preview the proposal was accepted in is empty now. Sliced after the process preset that follows the nozzles
+    // is switched to, which update() has queued.
+    wxGetApp().CallAfter([plater = m_plater]() {
+        if (plater->is_preview_shown())
+            plater->reslice();
+    });
 }
 
 }} // namespace Slic3r::GUI

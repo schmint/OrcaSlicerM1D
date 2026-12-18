@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -6698,6 +6698,7 @@ msgid "Actual speed profile"
 msgstr "Profil skutečné rychlosti"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automaticky"
 
@@ -9275,6 +9276,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
+msgid "Nozzle"
+msgstr "Tryska"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: tryska %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Který nástroj dostane trysku %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Vyberte nástroj, do kterého trysku nasadíte, nebo ten, který ji už má. Dostane stejný filament jako %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Kontrola trysek: pro tuto desku se žádná jiná tryska nevyplatí."
@@ -9322,10 +9344,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Tryska %1% mm (%2%) je vytiskne čistěji."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "%1% k tomu potřebuje trysku %2% mm a stejný filament jako %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Zatím žádný nástroj nemá trysku %1% mm. Při použití vyberete nástroj, který ji dostane."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9334,16 +9356,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "%1% k tomu potřebuje stejný filament jako %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "%1% k tomu potřebuje trysku %2% mm."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Procesní předvolba se změní na „%1%“."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Tryska %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Procesní předvolba pro čáry, které tiskne tato tryska: jejich šířky a rychlosti a výška vrstvy, na kterou cílí."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automaticky (%1%)"
 
 msgid "Cut connectors"
 msgstr "Řezací spoje"
@@ -9907,10 +9938,6 @@ msgid "Not installed"
 msgstr "Nenainstalováno"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Klikněte pro změnu trysky v nastavení tiskárny"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Režim tisku"
@@ -9947,10 +9974,20 @@ msgid "Second head"
 msgstr "Druhá hlava"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Levá tryska"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Pravá tryska"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Tryska %1% mm: vrstvy %2% mm, čáry %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Vrstvy %1% mm, čáry %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -10022,9 +10059,6 @@ msgstr "Klikněte pro úpravu předvolby"
 msgid "Variant"
 msgstr "Varianta"
 
-msgid "Nozzle"
-msgstr "Tryska"
-
 # AI Translated
 msgid "Project Filaments"
 msgstr "Filamenty projektu"
@@ -10074,6 +10108,10 @@ msgstr "Míchaný filament má neplatné nebo neodpovídající komponenty. Upra
 
 msgid "Search plate, object and part."
 msgstr "Hledat desku, objekt a díl."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Klikněte pro změnu trysky tohoto nástroje"
 
 msgid "Pellets"
 msgstr "Pelety"

@@ -393,6 +393,8 @@ set(lisbslic3r_sources
     Optimize/Optimizer.hpp
     NozzleAdvisor.cpp
     NozzleAdvisor.hpp
+    NozzleProcessSettings.cpp
+    NozzleProcessSettings.hpp
     Orient.cpp
     Orient.hpp
     ParallelResolve.hpp

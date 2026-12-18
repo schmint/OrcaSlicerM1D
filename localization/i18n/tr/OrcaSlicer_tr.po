@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -6522,6 +6522,7 @@ msgid "Actual speed profile"
 msgstr "Gerçek hız profili"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Otomatik"
 
@@ -9069,6 +9070,27 @@ msgstr "%1% dk"
 msgid "%1% h %2% min"
 msgstr "%1% sa %2% dk"
 
+msgid "Nozzle"
+msgstr "Nozul"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: %2% mm nozul, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "%1% mm nozulu hangi takım alacak?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Nozulu taktığınız takımı veya nozulun zaten takılı olduğu takımı seçin. Bu takım %1% ile aynı filamenti alır."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Nozul kontrolü: bu plaka için başka hiçbir nozul daha avantajlı değil."
@@ -9116,10 +9138,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "%1% mm nozul (%2%) bunları daha temiz basar."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Bunun için %1% takımına %2% mm nozul ve %3% ile aynı filament gerekir."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Henüz hiçbir takımda %1% mm nozul yok. Uyguladığınızda bunun için takımı seçersiniz."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9128,16 +9150,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Bunun için %1% takımına %2% ile aynı filament gerekir."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Bunun için %1% takımına %2% mm nozul gerekir."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "İşlem ön ayarı “%1%” olarak değişir."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm nozul"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Bu nozulun bastığı çizgiler için işlem ön ayarı: çizgi genişlikleri ve hızları ile hedeflenen katman yüksekliği."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Otomatik (%1%)"
 
 msgid "Cut connectors"
 msgstr "Konektörleri kes"
@@ -9698,10 +9729,6 @@ msgid "Not installed"
 msgstr "Kurulu değil"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Yazıcı ayarlarında nozulu değiştirmek için tıklayın"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Baskı modu"
@@ -9738,10 +9765,20 @@ msgid "Second head"
 msgstr "İkinci kafa"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Sol nozul"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Sağ nozul"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "%1% mm nozul: katmanlar %2% mm, çizgiler %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Katmanlar %1% mm, çizgiler %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9811,9 +9848,6 @@ msgstr "Ön ayarı düzenlemek için tıklayın"
 msgid "Variant"
 msgstr "Varyant"
 
-msgid "Nozzle"
-msgstr "Nozul"
-
 msgid "Project Filaments"
 msgstr "Proje Filamentleri"
 
@@ -9862,6 +9896,10 @@ msgstr "Karışık filamentte geçersiz veya uyumsuz bileşenler var. Lütfen et
 
 msgid "Search plate, object and part."
 msgstr "Arama plakası, nesne ve parça."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Bu takımın nozulunu değiştirmek için tıklayın"
 
 msgid "Pellets"
 msgstr "Peletler"

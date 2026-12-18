@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -6653,6 +6653,7 @@ msgid "Actual speed profile"
 msgstr "Faktinis greičio profilis"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatinis"
 
@@ -9209,6 +9210,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% val. %2% min"
 
+msgid "Nozzle"
+msgstr "Purkštukas"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: %2% mm purkštukas, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Kuris įrankis gaus %1% mm purkštuką?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Pasirinkite įrankį, į kurį įstatote purkštuką, arba tą, kuriame jis jau yra. Jis gaus tą pačią giją kaip %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Purkštukų patikra: šiai plokštei joks kitas purkštukas neapsimoka."
@@ -9256,10 +9278,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "%1% mm purkštukas (%2%) jas atspausdina švariau."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Tam %1% reikia %2% mm purkštuko ir tos pačios gijos kaip %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Dar nė vienas įrankis neturi %1% mm purkštuko. Taikydami pasirinksite jam įrankį."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9268,16 +9290,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Tam %1% reikia tos pačios gijos kaip %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Tam %1% reikia %2% mm purkštuko."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Proceso profilis keičiamas į „%1%“."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm purkštukas"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Proceso profilis linijoms, kurias spausdina šis purkštukas: jų pločiai ir greičiai bei siekiamas sluoksnio aukštis."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatinis (%1%)"
 
 msgid "Cut connectors"
 msgstr "Pjūvio kaiščiai"
@@ -9839,10 +9870,6 @@ msgid "Not installed"
 msgstr "Neįdiegta"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Spustelėkite, norėdami pakeisti purkštuką spausdintuvo nustatymuose"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Spausdinimo režimas"
@@ -9879,10 +9906,20 @@ msgid "Second head"
 msgstr "Antra galvutė"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Kairysis purkštukas"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Dešinysis purkštukas"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "%1% mm purkštukas: sluoksniai %2% mm, linijos %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Sluoksniai %1% mm, linijos %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9952,9 +9989,6 @@ msgstr "Spustelėkite, norėdami redaguoti profilį"
 msgid "Variant"
 msgstr "Variantas"
 
-msgid "Nozzle"
-msgstr "Purkštukas"
-
 msgid "Project Filaments"
 msgstr "Projekto gijos"
 
@@ -10003,6 +10037,10 @@ msgstr "Mišri gija turi netinkamų arba neatitinkančių komponentų. Iš naujo
 
 msgid "Search plate, object and part."
 msgstr "Plokštės, objekto ir dalies paieška."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Spustelėkite, norėdami pakeisti šio įrankio purkštuką"
 
 msgid "Pellets"
 msgstr "Granulės"

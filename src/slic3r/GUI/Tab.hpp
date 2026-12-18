@@ -623,6 +623,7 @@ protected:
 	virtual void    on_value_change(const std::string& opt_key, const boost::any& value) override;
 
 	virtual void    notify_changed(ObjectBase * object) = 0;
+	void            reload_scene();
 
 	virtual void	reload_config() override;
 

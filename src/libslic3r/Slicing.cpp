@@ -255,8 +255,12 @@ double nozzle_layer_height(double nozzle, double profile_nozzle, double layer_he
         return layer_height * nozzle_layer_multiple(nozzle, profile_nozzle, layer_height, max_layer_height);
     if (max_layer_height <= 0.)
         max_layer_height = 0.75 * nozzle;
-    const double target = layer_height * nozzle / profile_nozzle;
-    double       best   = 0.;
+    return layer_height_fraction(layer_height, layer_height * nozzle / profile_nozzle, min_layer_height, max_layer_height);
+}
+
+double layer_height_fraction(double layer_height, double target, double min_layer_height, double max_layer_height)
+{
+    double best = 0.;
     for (int divisor = 1; layer_height / divisor >= std::max(min_layer_height, 0.01) - EPSILON; ++ divisor) {
         const double height = layer_height / divisor;
         // The thicker one of two that are as near.

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Ian A. Bassi <>\n"
 "Language-Team: \n"
@@ -6423,6 +6423,7 @@ msgid "Actual speed profile"
 msgstr "Perfil de velocidad real"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automático"
 
@@ -8939,6 +8940,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
+msgid "Nozzle"
+msgstr "Boquilla"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: boquilla de %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "¿Qué herramienta recibe la boquilla de %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Elija la herramienta en la que monta la boquilla, o la que ya la tiene. Recibe el mismo filamento que %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Comprobación de boquillas: ninguna otra boquilla compensa para esta cama."
@@ -8986,10 +9008,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Una boquilla de %1% mm (%2%) los imprime con más limpieza."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Para ello, %1% necesita una boquilla de %2% mm y el mismo filamento que %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Ninguna herramienta tiene todavía una boquilla de %1% mm. Al aplicar, elegirá la herramienta para ella."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -8998,16 +9020,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Para ello, %1% necesita el mismo filamento que %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Para ello, %1% necesita una boquilla de %2% mm."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "El perfil de proceso cambia a «%1%»."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Boquilla de %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "El perfil de proceso para las líneas que imprime esta boquilla: sus anchos de línea y velocidades, y la altura de capa a la que apunta."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automático (%1%)"
 
 msgid "Cut connectors"
 msgstr "Cortar Conectores"
@@ -9543,10 +9574,6 @@ msgid "Not installed"
 msgstr "No instalado"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Haga clic para cambiar la boquilla en los ajustes de la impresora"
-
-# AI Translated
 msgid "Print mode"
 msgstr "Modo de impresión"
 
@@ -9582,10 +9609,20 @@ msgid "Second head"
 msgstr "Segundo cabezal"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Boquilla izquierda"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Boquilla derecha"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Boquilla de %1% mm: capas de %2% mm, líneas de %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Capas de %1% mm, líneas de %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9653,9 +9690,6 @@ msgstr "Click para cambiar el ajuste inicial"
 msgid "Variant"
 msgstr "Variante"
 
-msgid "Nozzle"
-msgstr "Boquilla"
-
 msgid "Project Filaments"
 msgstr "Filamentos del proyecto"
 
@@ -9698,6 +9732,10 @@ msgstr "El filamento mixto tiene componentes no válidos o incoherentes. Vuelva 
 
 msgid "Search plate, object and part."
 msgstr "Buscar cama, objeto y parte."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Haga clic para cambiar la boquilla de esta herramienta"
 
 msgid "Pellets"
 msgstr "Pellets"

@@ -4455,6 +4455,18 @@ void PrintConfigDef::init_fff_params()
     def->mode    = comAdvanced;
     def->set_default_value(new ConfigOptionFloat(0.));
 
+    // Orca: the process presets picked for further nozzles of a tool changer, kept in the project, and their values,
+    // which PresetBundle::full_config() hands to the print. See NozzleProcessSettings.hpp.
+    def          = this->add("nozzle_process_presets", coStrings);
+    def->label   = "Process presets of the nozzles";
+    def->mode    = comDevelop;
+    def->set_default_value(new ConfigOptionStrings());
+
+    def          = this->add("nozzle_process_settings", coStrings);
+    def->label   = "Process settings of the nozzles";
+    def->mode    = comDevelop;
+    def->set_default_value(new ConfigOptionStrings());
+
     def          = this->add("precise_z_height", coBool);
     def->label   = L("Precise Z height");
     def->category = L("Quality");

@@ -510,6 +510,12 @@ public:
     // nearest to the edited one, with its layer height scaled to that nozzle. Empty if the edited preset is made for
     // that nozzle already, or if there is none that suits the edited printer.
     std::string                 print_preset_for_nozzle(double nozzle_diameter) const;
+    // Orca: the nozzle diameters of a tool changer that get a process preset of their own besides the one the edited
+    // process preset is made for, from small to large. See NozzleProcessSettings.hpp.
+    std::vector<double>         further_nozzles() const;
+    // Orca: the process preset for one of further_nozzles(): the one picked in the project if it still suits the edited
+    // printer, or else print_preset_for_nozzle().
+    std::string                 process_preset_for_nozzle(double nozzle_diameter) const;
     Preset *                    get_similar_printer_preset(std::string printer_model, std::string printer_variant);
 
     PresetCollection            prints;

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -5971,6 +5971,7 @@ msgstr ""
 msgid "Actual speed profile"
 msgstr ""
 
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr ""
 
@@ -8304,6 +8305,24 @@ msgstr ""
 msgid "%1% h %2% min"
 msgstr ""
 
+msgid "Nozzle"
+msgstr ""
+
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr ""
+
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr ""
+
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr ""
 
@@ -8342,9 +8361,9 @@ msgstr ""
 msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr ""
 
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
 msgstr ""
 
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -8352,14 +8371,21 @@ msgstr ""
 msgid "%1% needs the same filament as %2% for it."
 msgstr ""
 
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr ""
-
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
+msgstr ""
+
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr ""
+
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr ""
+
+#, boost-format
+msgid "Automatic (%1%)"
 msgstr ""
 
 msgid "Cut connectors"
@@ -8840,9 +8866,6 @@ msgstr ""
 msgid "Not installed"
 msgstr ""
 
-msgid "Click to change the nozzle in the printer settings"
-msgstr ""
-
 msgid "Print mode"
 msgstr ""
 
@@ -8870,9 +8893,17 @@ msgstr ""
 msgid "Second head"
 msgstr ""
 
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr ""
+
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr ""
+
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
 msgstr ""
 
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -8933,9 +8964,6 @@ msgstr ""
 msgid "Variant"
 msgstr ""
 
-msgid "Nozzle"
-msgstr ""
-
 msgid "Project Filaments"
 msgstr ""
 
@@ -8976,6 +9004,9 @@ msgid "Mixed filament has invalid or mismatched components. Please re-edit affec
 msgstr ""
 
 msgid "Search plate, object and part."
+msgstr ""
+
+msgid "Click to change the nozzle of this tool"
 msgstr ""
 
 msgid "Pellets"

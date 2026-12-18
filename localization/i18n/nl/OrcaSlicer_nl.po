@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -7122,6 +7122,7 @@ msgid "Actual speed profile"
 msgstr "Werkelijk snelheidsprofiel"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatisch"
 
@@ -9816,6 +9817,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% u %2% min"
 
+msgid "Nozzle"
+msgstr "Mondstuk"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: mondstuk %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Welke tool krijgt het mondstuk van %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Kies de tool waarin je het mondstuk plaatst, of de tool die het al heeft. Die krijgt hetzelfde filament als %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Mondstukcontrole: geen ander mondstuk is de moeite waard voor dit printbed."
@@ -9863,10 +9885,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Een mondstuk van %1% mm (%2%) print ze netter."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Daarvoor heeft %1% een mondstuk van %2% mm en hetzelfde filament als %3% nodig."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Nog geen tool heeft een mondstuk van %1% mm. Bij toepassen kies je de tool ervoor."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9875,16 +9897,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Daarvoor heeft %1% hetzelfde filament als %2% nodig."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Daarvoor heeft %1% een mondstuk van %2% mm nodig."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "De procesvoorinstelling wordt “%1%”."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Mondstuk %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "De procesvoorinstelling voor de lijnen die dit mondstuk print: hun lijnbreedtes en snelheden, en de laaghoogte waarop het mikt."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatisch (%1%)"
 
 # AI Translated
 msgid "Cut connectors"
@@ -10488,10 +10519,6 @@ msgid "Not installed"
 msgstr "Niet geïnstalleerd"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Klik om het mondstuk te wijzigen in de printerinstellingen"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Printmodus"
@@ -10528,10 +10555,22 @@ msgid "Second head"
 msgstr "Tweede printkop"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+# Needs human review: Rewrote a person's translation: Glossary renders nozzle as mondstuk; the existing entry keeps the English word
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Linker mondstuk"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: Glossary renders nozzle as mondstuk; the existing entry keeps the English word
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Rechter mondstuk"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Mondstuk %1% mm: lagen %2% mm, lijnen %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Lagen %1% mm, lijnen %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -10607,9 +10646,6 @@ msgstr "Klik om de instelling te veranderen"
 msgid "Variant"
 msgstr "Variant"
 
-msgid "Nozzle"
-msgstr "Mondstuk"
-
 msgid "Project Filaments"
 msgstr "Projectfilamenten"
 
@@ -10658,6 +10694,10 @@ msgstr "Het gemengde filament bevat ongeldige of niet-overeenkomende componenten
 
 msgid "Search plate, object and part."
 msgstr "Zoek plaat, object en onderdeel."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Klik om het mondstuk van deze tool te wijzigen"
 
 # AI Translated
 msgid "Pellets"

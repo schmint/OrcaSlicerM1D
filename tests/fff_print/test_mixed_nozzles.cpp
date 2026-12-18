@@ -8,6 +8,7 @@
 #include "libslic3r/GCode/ToolOrdering.hpp"
 #include "libslic3r/Layer.hpp"
 #include "libslic3r/Model.hpp"
+#include "libslic3r/NozzleProcessSettings.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/Slicing.hpp"
@@ -351,6 +352,104 @@ TEST_CASE("A profile made for a larger nozzle gives smaller nozzles a fraction o
     print.apply(model, config);
     CHECK(print.objects()[0]->config().layer_height.value == Catch::Approx(first_height));
     CHECK(print.objects()[1]->config().layer_height.value == Catch::Approx(second_height));
+}
+
+// The values of a process preset for the 0.8 mm nozzle, as PresetBundle::full_config() hands them to the print.
+static void add_coarse_nozzle_preset(DynamicPrintConfig &config, const std::string &layer_height)
+{
+    DynamicPrintConfig preset;
+    preset.set_deserialize_strict({ { "layer_height", layer_height },
+                                    { "outer_wall_speed", "120" },
+                                    { "sparse_infill_speed", "100" },
+                                    { "sparse_infill_line_width", "102.5%" } });
+    config.set_key_value("nozzle_process_settings", new ConfigOptionStrings({ NozzleProcessSettings::serialize(0.8, preset) }));
+}
+
+TEST_CASE("Each feature takes the speeds and widths of the process preset of its nozzle", "[MixedNozzles][NozzleProcess]")
+{
+    // The walls with the 0.4 mm nozzle the process preset is made for, the infill with the 0.8 mm one.
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "profile_nozzle_diameter", "0.4" }, { "outer_wall_speed", "200" }, { "sparse_infill_speed", "270" } });
+    add_coarse_nozzle_preset(config, "0.4");
+    Print print;
+    Model model;
+    init_print({ cube(20) }, print, model, config);
+    const auto region_config = [&]() -> const PrintRegionConfig & {
+        print.apply(model, config);
+        return print.objects().front()->printing_region(0).config();
+    };
+
+    SECTION("Only the features of the nozzle change")
+    {
+        const PrintRegionConfig &region = region_config();
+        CHECK(region.sparse_infill_speed.get_at(0) == Catch::Approx(100.));
+        CHECK(region.sparse_infill_line_width.value == Catch::Approx(102.5));
+        CHECK(region.outer_wall_speed.get_at(0) == Catch::Approx(200.));
+        // Infill combined over several layers aims for the layer height of the preset.
+        CHECK(region.infill_combination_max_layer_height.get_abs_value(0.8) == Catch::Approx(0.4));
+    }
+    SECTION("A value the user set on the object stays")
+    {
+        model.objects.front()->config.set_key_value("sparse_infill_speed", new ConfigOptionFloatsNullable({ 50. }));
+        CHECK(region_config().sparse_infill_speed.get_at(0) == Catch::Approx(50.));
+    }
+    SECTION("Walls printed by the coarse nozzle take its speed as well")
+    {
+        model.objects.front()->config.set("outer_wall_filament_id", 2);
+        CHECK(region_config().outer_wall_speed.get_at(0) == Catch::Approx(120.));
+    }
+    SECTION("Another preset for the nozzle changes the print")
+    {
+        region_config();
+        DynamicPrintConfig preset;
+        preset.set_deserialize_strict({ { "layer_height", "0.4" }, { "sparse_infill_speed", "80" } });
+        config.set_key_value("nozzle_process_settings", new ConfigOptionStrings({ NozzleProcessSettings::serialize(0.8, preset) }));
+        CHECK(region_config().sparse_infill_speed.get_at(0) == Catch::Approx(80.));
+        CHECK(print.apply(model, config) == PrintBase::APPLY_STATUS_UNCHANGED);
+    }
+}
+
+TEST_CASE("The layers of a nozzle aim for the layer height of its process preset", "[MixedNozzles][NozzleProcess][LayerHeight]")
+{
+    // A fine object and a coarse one, under a process preset for the 0.4 mm nozzle with 0.16 mm layers.
+    DynamicPrintConfig config = mixed_nozzle_config();
+    config.set_deserialize_strict({ { "layer_height_by_nozzle", "1" },
+                                    { "layer_height", "0.16" },
+                                    { "initial_layer_print_height", "0.2" },
+                                    { "profile_nozzle_diameter", "0.4" },
+                                    { "outer_wall_filament_id", "0" },
+                                    { "inner_wall_filament_id", "0" },
+                                    { "internal_solid_filament_id", "0" },
+                                    { "top_surface_filament_id", "0" },
+                                    { "bottom_surface_filament_id", "0" },
+                                    { "sparse_infill_filament_id", "0" } });
+    // Without a preset of its own the nozzle takes twice the layers of the 0.4 mm one, as twice its diameter.
+    const auto [preset_height, expected] = GENERATE(table<std::string, double>({ { "", 0.32 }, { "0.48", 0.48 }, { "0.4", 0.32 }, { "0.24", 0.16 } }));
+    CAPTURE(preset_height);
+    if (! preset_height.empty())
+        add_coarse_nozzle_preset(config, preset_height);
+    Print print;
+    Model model;
+    init_print({ cube(20), cube(20) }, print, model, config);
+    model.objects[0]->config.set("extruder", 1);
+    model.objects[1]->config.set("extruder", 2);
+    print.apply(model, config);
+    CHECK(print.objects()[0]->config().layer_height.value == Catch::Approx(0.16));
+    CHECK(print.objects()[1]->config().layer_height.value == Catch::Approx(expected));
+}
+
+TEST_CASE("The process preset picked for a nozzle is kept by diameter", "[NozzleProcess]")
+{
+    std::vector<std::string> entries;
+    set_nozzle_process_preset(entries, 0.8, "0.40mm Standard @Printer 0.8 nozzle");
+    set_nozzle_process_preset(entries, 0.6, "0.30mm Standard @Printer 0.6 nozzle");
+    CHECK(nozzle_process_preset(entries, 0.8) == "0.40mm Standard @Printer 0.8 nozzle");
+    // A new choice replaces the old one, and none leaves it to the automatic choice.
+    set_nozzle_process_preset(entries, 0.8, "0.48mm Standard @Printer 0.8 nozzle");
+    CHECK(nozzle_process_preset(entries, 0.8) == "0.48mm Standard @Printer 0.8 nozzle");
+    set_nozzle_process_preset(entries, 0.8, "");
+    CHECK(nozzle_process_preset(entries, 0.8).empty());
+    CHECK(entries.size() == 1);
 }
 
 TEST_CASE("The layer height of a nozzle follows the profile made for another one", "[MixedNozzles][LayerHeight]")

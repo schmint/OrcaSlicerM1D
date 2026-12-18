@@ -24,6 +24,7 @@
 #include <catch2/catch_message.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/NozzleProcessSettings.hpp"
 #include "libslic3r/IMEXHelpers.hpp"
 #include "libslic3r/ParallelResolve.hpp"
 #include "libslic3r/AppConfig.hpp"
@@ -1100,6 +1101,30 @@ TEST_CASE("A print preset for another nozzle is the one nearest to the selected 
     CHECK(bundle.print_preset_for_nozzle(0.6).empty());
     bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->values = {0.4, 0.6};
     CHECK(bundle.print_preset_for_nozzle(0.6) == "0.30mm Standard @Test 0.6 nozzle");
+
+    SECTION("The project picks the preset of a further nozzle, and the print gets its values")
+    {
+        bundle.printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter")->values = {0.4, 0.8, 0.8};
+        CHECK(bundle.further_nozzles() == std::vector<double>{0.8});
+        CHECK(bundle.process_preset_for_nozzle(0.8) == "0.40mm Strength @Test 0.8 nozzle");
+        auto *picked = bundle.project_config.option<ConfigOptionStrings>("nozzle_process_presets");
+        REQUIRE(picked != nullptr);
+        set_nozzle_process_preset(picked->values, 0.8, "0.56mm Standard @Test 0.8 nozzle");
+        CHECK(bundle.process_preset_for_nozzle(0.8) == "0.56mm Standard @Test 0.8 nozzle");
+        // A preset for another nozzle is no choice for this one.
+        set_nozzle_process_preset(picked->values, 0.8, "0.20mm Standard @Test 0.4 nozzle");
+        CHECK(bundle.process_preset_for_nozzle(0.8) == "0.40mm Strength @Test 0.8 nozzle");
+
+        set_nozzle_process_preset(picked->values, 0.8, "0.56mm Standard @Test 0.8 nozzle");
+        const NozzleProcessSettings settings = NozzleProcessSettings::from_config(bundle.full_config());
+        CHECK(settings.layer_height(0.8) == Catch::Approx(0.56));
+        CHECK(settings.layer_height(0.4) == 0.);
+    }
+    SECTION("A process preset without a nozzle of its own has no further nozzles")
+    {
+        bundle.prints.get_edited_preset().config.set("profile_nozzle_diameter", 0.);
+        CHECK(bundle.further_nozzles().empty());
+    }
 }
 
 TEST_CASE("Filament slots of a tool changer load with presets for the nozzles of their tools", "[Preset][Bundle]")

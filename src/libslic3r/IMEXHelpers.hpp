@@ -474,6 +474,9 @@ public:
 
     // Whether both tools take turns on the same carriage.
     bool  same_carriage(int tool, int other) const { return is_exchanged(tool) && is_exchanged(other); }
+    // Whether a carriage takes turns with the tool and others, which are fetched from a dock. False for all tools if
+    // every change takes the same time.
+    bool  exchanged(int tool) const { return is_exchanged(tool); }
     // Seconds for changing to `tool` while the exchanging carriage holds `mounted`, which is -1 if it holds none.
     float seconds(int tool, int mounted) const;
     // The tool the exchanging carriage holds after changing to `tool`.

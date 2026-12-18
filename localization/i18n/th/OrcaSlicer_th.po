@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -6616,6 +6616,7 @@ msgid "Actual speed profile"
 msgstr "โปรไฟล์ความเร็วจริง"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "อัตโนมัติ"
 
@@ -9132,6 +9133,27 @@ msgstr "%1% นาที"
 msgid "%1% h %2% min"
 msgstr "%1% ชม. %2% นาที"
 
+msgid "Nozzle"
+msgstr "หัวฉีด"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: หัวฉีด %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "เครื่องมือใดจะได้รับหัวฉีด %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "เลือกเครื่องมือที่คุณติดตั้งหัวฉีด หรือเครื่องมือที่มีหัวฉีดนี้อยู่แล้ว เครื่องมือนั้นจะได้รับเส้นพลาสติกเดียวกับ %1%"
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "ตรวจสอบหัวฉีด: ไม่มีหัวฉีดอื่นที่คุ้มค่าสำหรับเพลตนี้"
@@ -9179,10 +9201,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "หัวฉีด %1% mm (%2%) พิมพ์ส่วนเหล่านี้ได้เรียบร้อยกว่า"
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "สำหรับการนี้ %1% ต้องใช้หัวฉีด %2% mm และเส้นพลาสติกเดียวกับ %3%"
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "ยังไม่มีเครื่องมือใดมีหัวฉีด %1% mm เมื่อคุณนำไปใช้ คุณจะเลือกเครื่องมือสำหรับหัวฉีดนี้"
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9191,16 +9213,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "สำหรับการนี้ %1% ต้องใช้เส้นพลาสติกเดียวกับ %2%"
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "สำหรับการนี้ %1% ต้องใช้หัวฉีด %2% mm"
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "พรีเซ็ตกระบวนการจะเปลี่ยนเป็น \"%1%\""
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "หัวฉีด %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "พรีเซ็ตกระบวนการสำหรับเส้นที่หัวฉีดนี้พิมพ์: ความกว้างเส้นและความเร็ว รวมถึงความสูงเลเยอร์ที่ตั้งเป้าไว้"
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "อัตโนมัติ (%1%)"
 
 msgid "Cut connectors"
 msgstr "ตัดขั้วต่อ"
@@ -9764,10 +9795,6 @@ msgid "Not installed"
 msgstr "ไม่ได้ติดตั้ง"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "คลิกเพื่อเปลี่ยนหัวฉีดในการตั้งค่าเครื่องพิมพ์"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "โหมดการพิมพ์"
@@ -9804,10 +9831,20 @@ msgid "Second head"
 msgstr "หัวพิมพ์ที่สอง"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "หัวฉีดซ้าย"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "หัวฉีดขวา"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "หัวฉีด %1% mm: เลเยอร์ %2% mm, เส้น %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "เลเยอร์ %1% mm, เส้น %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9877,9 +9914,6 @@ msgstr "คลิกเพื่อแก้ไขค่าที่ตั้ง
 msgid "Variant"
 msgstr "รุ่นย่อย"
 
-msgid "Nozzle"
-msgstr "หัวฉีด"
-
 msgid "Project Filaments"
 msgstr "เส้นพลาสติกโครงการ"
 
@@ -9928,6 +9962,10 @@ msgstr "เส้นพลาสติกผสมมีส่วนประก
 
 msgid "Search plate, object and part."
 msgstr "ค้นหาจาน วัตถุ และชิ้นส่วน"
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "คลิกเพื่อเปลี่ยนหัวฉีดของเครื่องมือนี้"
 
 msgid "Pellets"
 msgstr "เม็ด"

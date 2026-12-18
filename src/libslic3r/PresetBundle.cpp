@@ -38,6 +38,7 @@
 
 #include "Config.hpp"
 #include "Exception.hpp"
+#include "NozzleProcessSettings.hpp"
 #include "AppConfig.hpp"
 #include "ParallelResolve.hpp"
 #include "Preset.hpp"
@@ -757,6 +758,8 @@ PresetBundle::PresetBundle()
     this->printers.select_preset(0);
 
     this->project_config.apply_only(FullPrintConfig::defaults(), s_project_options);
+    // Orca: not part of FullPrintConfig, so not among s_project_options.
+    this->project_config.set_key_value("nozzle_process_presets", new ConfigOptionStrings());
 }
 
 bool PresetBundle::resolve_preset_config(DynamicPrintConfig &config, Preset::Type type,
@@ -5616,6 +5619,33 @@ std::string PresetBundle::print_preset_for_nozzle(double nozzle_diameter) const
     return best != nullptr ? best->name : std::string();
 }
 
+std::vector<double> PresetBundle::further_nozzles() const
+{
+    std::vector<double> out;
+    const auto *profile_nozzle = prints.get_edited_preset().config.option<ConfigOptionFloat>("profile_nozzle_diameter");
+    const auto *nozzles        = printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter");
+    if (profile_nozzle == nullptr || profile_nozzle->value <= 0. || nozzles == nullptr)
+        return out;
+    for (double nozzle : nozzles->values)
+        if (nozzle > 0. && std::abs(nozzle - profile_nozzle->value) > EPSILON &&
+            std::none_of(out.begin(), out.end(), [nozzle](double known) { return std::abs(known - nozzle) < EPSILON; }))
+            out.push_back(nozzle);
+    std::sort(out.begin(), out.end());
+    return out;
+}
+
+std::string PresetBundle::process_preset_for_nozzle(double nozzle_diameter) const
+{
+    if (const auto *picked = project_config.option<ConfigOptionStrings>("nozzle_process_presets"))
+        if (const Preset *preset = prints.find_preset(nozzle_process_preset(picked->values, nozzle_diameter)); preset != nullptr && preset->is_visible) {
+            const auto *profile_nozzle = preset->config.option<ConfigOptionFloat>("profile_nozzle_diameter");
+            if (profile_nozzle != nullptr && std::abs(profile_nozzle->value - nozzle_diameter) < EPSILON &&
+                is_compatible_with_printer(prints.get_preset_with_vendor_profile(*preset), printers.get_edited_preset_with_vendor_profile()))
+                return preset->name;
+        }
+    return print_preset_for_nozzle(nozzle_diameter);
+}
+
 Preset *PresetBundle::get_similar_printer_preset(std::string printer_model, std::string printer_variant)
 {
     if (printer_model.empty())
@@ -6141,6 +6171,13 @@ DynamicPrintConfig PresetBundle::full_fff_config(bool apply_extruder, std::optio
     add_if_some_non_empty(std::move(different_settings),            "different_settings_to_system");
     add_if_some_non_empty(std::move(print_compatible_printers),     "print_compatible_printers");
     out.option<ConfigOptionStrings>("extruder_ams_count", true)->values   = save_extruder_ams_count_to_string(this->extruder_ams_counts);
+
+    // Orca: the values of the process presets of further nozzles.
+    std::vector<std::string> nozzle_settings;
+    for (double nozzle : this->further_nozzles())
+        if (const Preset *preset = this->prints.find_preset(this->process_preset_for_nozzle(nozzle)); preset != nullptr)
+            nozzle_settings.push_back(NozzleProcessSettings::serialize(nozzle, preset->config));
+    out.set_key_value("nozzle_process_settings", new ConfigOptionStrings(std::move(nozzle_settings)));
 
 	out.option<ConfigOptionEnumGeneric>("printer_technology", true)->value = ptFFF;
     return out;
@@ -6767,6 +6804,10 @@ void PresetBundle::load_config_file_config(const std::string &name_or_path, bool
         // Load the project config values. In published mode only the plate/bed geometry keys
         // cross over (the receiver must not inherit the author's filament/purge data).
         this->project_config.apply_only(config, is_published ? s_project_options_published : s_project_options);
+        if (!is_published) {
+            const auto *nozzle_presets = config.option<ConfigOptionStrings>("nozzle_process_presets");
+            this->project_config.set_key_value("nozzle_process_presets", nozzle_presets != nullptr ? nozzle_presets->clone() : new ConfigOptionStrings());
+        }
         // Older projects inherit one-element mixed defaults, regardless of their filament count.
         if (!is_published)
             resize_mixed_filament_metadata(this->project_config, num_filaments, num_filaments);

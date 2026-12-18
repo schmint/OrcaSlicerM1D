@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6645,6 +6645,7 @@ msgid "Actual speed profile"
 msgstr "Tényleges sebességprofil"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatikus"
 
@@ -9195,6 +9196,27 @@ msgstr "%1% perc"
 msgid "%1% h %2% min"
 msgstr "%1% óra %2% perc"
 
+msgid "Nozzle"
+msgstr "Fúvóka"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: %2% mm-es fúvóka, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Melyik szerszám kapja a %1% mm-es fúvókát?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Válaszd ki a szerszámot, amelybe a fúvókát beszereled, vagy amelyikben már benne van. Ugyanazt a filamentet kapja, mint %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Fúvóka-ellenőrzés: ennél a tálcánál egyik másik fúvóka sem éri meg."
@@ -9242,10 +9264,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "Egy %1% mm-es fúvóka (%2%) tisztábban nyomtatja őket."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "Ehhez a(z) %1% szerszámnak %2% mm-es fúvóka és ugyanaz a filament kell, mint a(z) %3% szerszámnak."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Még egyik szerszámnak sincs %1% mm-es fúvókája. Alkalmazáskor kiválasztod hozzá a szerszámot."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9254,16 +9276,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "Ehhez a(z) %1% szerszámnak ugyanaz a filament kell, mint a(z) %2% szerszámnak."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "Ehhez a(z) %1% szerszámnak %2% mm-es fúvóka kell."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "A folyamatbeállítás erre változik: „%1%”."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm-es fúvóka"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Az ezzel a fúvókával nyomtatott vonalak folyamatbeállítása: vonalszélességek és sebességek, valamint a megcélzott rétegmagasság."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatikus (%1%)"
 
 msgid "Cut connectors"
 msgstr "Vágási csatlakozók"
@@ -9824,10 +9855,6 @@ msgid "Not installed"
 msgstr "Nincs telepítve"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Kattints a fúvóka módosításához a nyomtatóbeállításokban"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Nyomtatási mód"
@@ -9864,10 +9891,20 @@ msgid "Second head"
 msgstr "Második fej"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Bal fúvóka"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Jobb fúvóka"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "%1% mm-es fúvóka: %2% mm-es rétegek, %3% mm-es vonalak"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "%1% mm-es rétegek, %2% mm-es vonalak"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9937,9 +9974,6 @@ msgstr "Kattints a beállítás szerkesztéséhez"
 msgid "Variant"
 msgstr "Változat"
 
-msgid "Nozzle"
-msgstr "Fúvóka"
-
 msgid "Project Filaments"
 msgstr "Projekt filamentek"
 
@@ -9988,6 +10022,10 @@ msgstr "A kevert filament érvénytelen vagy nem egyező összetevőket tartalma
 
 msgid "Search plate, object and part."
 msgstr "Tálca, objektum és tárgy keresése."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Kattints a szerszám fúvókájának módosításához"
 
 msgid "Pellets"
 msgstr "Pelletek"

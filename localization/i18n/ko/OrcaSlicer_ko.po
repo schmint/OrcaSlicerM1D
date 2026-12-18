@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2025-06-02 17:12+0900\n"
 "Last-Translator: crwusiz <crwusiz@gmail.com>\n"
 "Language-Team: \n"
@@ -6666,6 +6666,7 @@ msgid "Actual speed profile"
 msgstr "실제 속도 프로파일"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "자동"
 
@@ -9212,6 +9213,27 @@ msgstr "%1%분"
 msgid "%1% h %2% min"
 msgstr "%1%시간 %2%분"
 
+msgid "Nozzle"
+msgstr "노즐"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: %2% mm 노즐, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "%1% mm 노즐을 어느 툴에 장착합니까?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "노즐을 장착할 툴이나 이미 장착된 툴을 선택하세요. %1%와(과) 같은 필라멘트가 설정됩니다."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "노즐 확인: 이 플레이트에는 바꿀 만한 다른 노즐이 없습니다."
@@ -9259,10 +9281,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "%1% mm 노즐(%2%)로 더 깔끔하게 출력할 수 있습니다."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "이를 위해 %1%에는 %2% mm 노즐과 %3%와(과) 같은 필라멘트가 필요합니다."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "아직 %1% mm 노즐이 있는 툴이 없습니다. 적용할 때 장착할 툴을 선택합니다."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9271,16 +9293,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "이를 위해 %1%에는 %2%와(과) 같은 필라멘트가 필요합니다."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "이를 위해 %1%에는 %2% mm 노즐이 필요합니다."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "프로세스 사전 설정이 \"%1%\"(으)로 바뀝니다."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm 노즐"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "이 노즐이 출력하는 선의 프로세스 사전 설정: 선 너비와 속도, 그리고 목표 레이어 높이."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "자동(%1%)"
 
 msgid "Cut connectors"
 msgstr "잘라내기 커넥터"
@@ -9844,10 +9875,6 @@ msgid "Not installed"
 msgstr "설치되지 않음"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "클릭하여 프린터 설정에서 노즐 변경"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "출력 모드"
@@ -9884,10 +9911,20 @@ msgid "Second head"
 msgstr "두 번째 헤드"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "왼쪽 노즐"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "오른쪽 노즐"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "노즐 %1% mm: 레이어 %2% mm, 선 %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "레이어 %1% mm, 선 %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -9957,9 +9994,6 @@ msgstr "클릭하여 사전 설정 편집"
 msgid "Variant"
 msgstr "변형"
 
-msgid "Nozzle"
-msgstr "노즐"
-
 msgid "Project Filaments"
 msgstr "프로젝트 필라멘트"
 
@@ -10009,6 +10043,10 @@ msgstr "혼합 필라멘트의 구성 요소가 잘못되었거나 일치하지 
 
 msgid "Search plate, object and part."
 msgstr "플레이트, 객체 및 부품을 검색합니다."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "클릭하여 이 툴의 노즐 변경"
 
 msgid "Pellets"
 msgstr "펠릿"

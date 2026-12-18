@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -7205,6 +7205,7 @@ msgid "Actual speed profile"
 msgstr "Faktisk hastighetsprofil"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "Automatisk"
 
@@ -9915,6 +9916,27 @@ msgstr "%1% min"
 msgid "%1% h %2% min"
 msgstr "%1% h %2% min"
 
+msgid "Nozzle"
+msgstr "Nozzel"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%: nozzel %2% mm, %3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "Vilket verktyg får nozzeln på %1% mm?"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "Välj verktyget som du sätter nozzeln i, eller det som redan har den. Det får samma filament som %1%."
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "Nozzelkontroll: ingen annan nozzel lönar sig för den här plattan."
@@ -9962,10 +9984,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "En nozzel på %1% mm (%2%) skriver ut dem renare."
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "För det behöver %1% en nozzel på %2% mm och samma filament som %3%."
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "Inget verktyg har ännu en nozzel på %1% mm. När du tillämpar väljer du verktyget för den."
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9974,16 +9996,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "För det behöver %1% samma filament som %2%."
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "För det behöver %1% en nozzel på %2% mm."
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "Processförinställningen byts till ”%1%”."
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "Nozzel %1% mm"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "Processförinställningen för linjerna som den här nozzeln skriver ut: deras linjebredder och hastigheter samt lagerhöjden den siktar på."
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "Automatisk (%1%)"
 
 msgid "Cut connectors"
 msgstr "Klipp kontakter"
@@ -10586,10 +10617,6 @@ msgid "Not installed"
 msgstr "Inte installerad"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "Klicka för att ändra nozzeln i skrivarinställningarna"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "Utskriftsläge"
@@ -10626,10 +10653,20 @@ msgid "Second head"
 msgstr "Andra huvudet"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "Vänster nozzel"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "Höger nozzel"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "Nozzel %1% mm: lager %2% mm, linjer %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "Lager %1% mm, linjer %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -10705,9 +10742,6 @@ msgstr "Tryck för att redigera inställningar"
 msgid "Variant"
 msgstr "Variant"
 
-msgid "Nozzle"
-msgstr "Nozzel"
-
 # AI Translated
 msgid "Project Filaments"
 msgstr "Projektfilament"
@@ -10757,6 +10791,10 @@ msgstr "Det blandade filamentet har ogiltiga eller inkompatibla komponenter. Red
 
 msgid "Search plate, object and part."
 msgstr "Sök platta, objekt och del."
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "Klicka för att ändra det här verktygets nozzel"
 
 # AI Translated
 msgid "Pellets"

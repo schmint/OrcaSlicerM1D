@@ -10,6 +10,7 @@
 #include "BeltTransform.hpp"
 #include "FilamentMixer.hpp"
 #include "LocalesUtils.hpp"
+#include "NozzleProcessSettings.hpp"
 #include "Slicing.hpp"
 #include "libslic3r.h"
 #include "PrintConfig.hpp"
@@ -811,7 +812,8 @@ PrintObjectRegions::BoundingBox find_modifier_volume_extents(const PrintObjectRe
     return out;
 }
 
-PrintRegionConfig region_config_from_model_volume(const PrintRegionConfig &default_or_parent_region_config, const DynamicPrintConfig *layer_range_config, const ModelVolume &volume, size_t num_extruders, std::vector<int>& variant_index);
+PrintRegionConfig region_config_from_model_volume(const PrintRegionConfig &default_or_parent_region_config, const DynamicPrintConfig *layer_range_config, const ModelVolume &volume, size_t num_extruders, std::vector<int>& variant_index,
+                                                  const NozzleProcessSettings *nozzle_settings = nullptr);
 
 void print_region_ref_inc(PrintRegion &r) { ++ r.m_ref_cnt; }
 void print_region_ref_reset(PrintRegion &r) { r.m_ref_cnt = 0; }
@@ -826,7 +828,8 @@ bool verify_update_print_object_regions(
     size_t                              num_extruders,
     PrintObjectRegions                 &print_object_regions,
     const std::function<void(const PrintRegionConfig&, const PrintRegionConfig&, const t_config_option_keys&)> &callback_invalidate,
-    std::vector<int>& variant_index)
+    std::vector<int>& variant_index,
+    const NozzleProcessSettings        &nozzle_settings)
 {
     // Sort by ModelVolume ID.
     model_volumes_sort_by_id(model_volumes);
@@ -871,7 +874,7 @@ bool verify_update_print_object_regions(
                             } else if (PrintObjectRegions::BoundingBox parent_bbox = find_modifier_volume_extents(layer_range, parent_region_id); parent_bbox.intersects(*bbox))
                                 // Such parent region does not exist. If it is needed, then we need to reslice.
                                 // Only create new region for a modifier, which actually modifies config of it's parent.
-                                if (PrintRegionConfig config = region_config_from_model_volume(parent_region.region->config(), nullptr, **it_model_volume, num_extruders, variant_index);
+                                if (PrintRegionConfig config = region_config_from_model_volume(parent_region.region->config(), nullptr, **it_model_volume, num_extruders, variant_index, &nozzle_settings);
                                     config != parent_region.region->config())
                                     // This modifier newly overrides a region, which it did not before. We need to reslice.
                                     return false;
@@ -879,8 +882,8 @@ bool verify_update_print_object_regions(
                     }
                 }
                 PrintRegionConfig cfg = region.parent == -1 ?
-                    region_config_from_model_volume(default_region_config, layer_range.config, **it_model_volume, num_extruders, variant_index) :
-                    region_config_from_model_volume(layer_range.volume_regions[region.parent].region->config(), nullptr, **it_model_volume, num_extruders, variant_index);
+                    region_config_from_model_volume(default_region_config, layer_range.config, **it_model_volume, num_extruders, variant_index, &nozzle_settings) :
+                    region_config_from_model_volume(layer_range.volume_regions[region.parent].region->config(), nullptr, **it_model_volume, num_extruders, variant_index, &nozzle_settings);
                 if (cfg != region.region->config()) {
                     // Region configuration changed.
                     if (print_region_ref_cnt(*region.region) == 0) {
@@ -1059,6 +1062,7 @@ static PrintObjectRegions* generate_print_object_regions(
     const std::vector<unsigned int>             &painting_extruders,
     std::vector<int>                            &variant_index,
     const bool                                   has_painted_fuzzy_skin,
+    const NozzleProcessSettings                 &nozzle_settings,
     // Per-part gradient: slot_per_part_enabled[s-1] is true when mixed slot s has
     // filament_mixed_gradient_per_part on. Empty / all-false preserves legacy behavior.
     const std::vector<bool>                     &slot_per_part_enabled = {})
@@ -1133,7 +1137,7 @@ static PrintObjectRegions* generate_print_object_regions(
             if (! mv->is_model_part())
                 continue;
             const DynamicPrintConfig *range_cfg = layer_ranges_regions.empty() ? nullptr : layer_ranges_regions.front().config;
-            PrintRegionConfig vol_cfg = region_config_from_model_volume(default_region_config, range_cfg, *mv, num_extruders, variant_index);
+            PrintRegionConfig vol_cfg = region_config_from_model_volume(default_region_config, range_cfg, *mv, num_extruders, variant_index, &nozzle_settings);
             for (unsigned int s_1based : { (unsigned int)vol_cfg.outer_wall_filament_id.value,
                                            (unsigned int)vol_cfg.inner_wall_filament_id.value,
                                            (unsigned int)vol_cfg.sparse_infill_filament_id.value,
@@ -1175,7 +1179,7 @@ static PrintObjectRegions* generate_print_object_regions(
                 if (const PrintObjectRegions::BoundingBox *bbox = find_volume_extents(layer_range, volume); bbox) {
                     if (volume.is_model_part()) {
                         // Add a model volume, assign an existing region or generate a new one.
-                        PrintRegionConfig vol_cfg = region_config_from_model_volume(default_region_config, layer_range.config, volume, num_extruders, variant_index);
+                        PrintRegionConfig vol_cfg = region_config_from_model_volume(default_region_config, layer_range.config, volume, num_extruders, variant_index, &nozzle_settings);
                         ObjectID volume_tag = compute_volume_tag(vol_cfg, volume);
                         layer_range.volume_regions.push_back({
                             &volume, -1,
@@ -1196,7 +1200,7 @@ static PrintObjectRegions* generate_print_object_regions(
                             if (parent_volume.is_model_part() || parent_volume.is_modifier())
                                 if (PrintObjectRegions::BoundingBox parent_bbox = find_modifier_volume_extents(layer_range, parent_region_id); parent_bbox.intersects(*bbox)) {
                                     // Only create new region for a modifier, which actually modifies config of it's parent.
-                                    if (PrintRegionConfig config = region_config_from_model_volume(parent_region.region->config(), nullptr, volume, num_extruders, variant_index);
+                                    if (PrintRegionConfig config = region_config_from_model_volume(parent_region.region->config(), nullptr, volume, num_extruders, variant_index, &nozzle_settings);
                                         config != parent_region.region->config()) {
                                         added = true;
                                         layer_range.volume_regions.push_back({ &volume, parent_region_id, get_create_region(std::move(config)), bbox });
@@ -1350,12 +1354,13 @@ std::map<ObjectID, double> Print::layer_heights_by_nozzle(const Model &model, si
     if (! profile_nozzle_known)
         profile_nozzle = reference_nozzle;
     // The layers of the smallest nozzle in use, a fraction of the layer height if the profile is made for a larger one.
-    const double layer_height = m_default_object_config.layer_height.value;
-    double       base_height  = layer_height;
+    const NozzleProcessSettings nozzle_settings = NozzleProcessSettings::from_config(m_full_print_config);
+    const double                layer_height    = m_default_object_config.layer_height.value;
+    double                      base_height     = layer_height;
     for (size_t extruder = 0; extruder < m_config.nozzle_diameter.size(); ++ extruder)
         if (std::abs(m_config.nozzle_diameter.get_at(extruder) - reference_nozzle) < EPSILON) {
-            base_height = nozzle_layer_height(reference_nozzle, profile_nozzle, layer_height, m_config.min_layer_height.get_at(extruder),
-                                              m_config.max_layer_height.get_at(extruder));
+            base_height = nozzle_settings.base_layer_height(reference_nozzle, profile_nozzle, layer_height, m_config.min_layer_height.get_at(extruder),
+                                                            m_config.max_layer_height.get_at(extruder));
             break;
         }
     for (const auto &[model_object, extruders] : object_extruders) {
@@ -1365,8 +1370,8 @@ std::map<ObjectID, double> Print::layer_heights_by_nozzle(const Model &model, si
             continue;
         int multiple = std::numeric_limits<int>::max();
         for (unsigned int extruder : extruders)
-            multiple = std::min(multiple, nozzle_layer_multiple(m_config.nozzle_diameter.get_at(extruder), reference_nozzle, base_height,
-                                                                m_config.max_layer_height.get_at(extruder)));
+            multiple = std::min(multiple, nozzle_settings.layer_multiple(m_config.nozzle_diameter.get_at(extruder), reference_nozzle, base_height,
+                                                                         m_config.max_layer_height.get_at(extruder)));
         if (const double height = multiple * base_height; std::abs(height - object_config.layer_height.value) > EPSILON)
             layer_heights[model_object->id()] = height;
     }
@@ -1824,6 +1829,8 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
     const auto  *process_nozzle  = new_full_config.option<ConfigOptionFloat>("profile_nozzle_diameter");
     const double profile_nozzle  = process_nozzle != nullptr && process_nozzle->value > 0. ? process_nozzle->value :
                                    printer_variant ? string_to_double_decimal_point(printer_variant->value) : 0.;
+    // Orca: the process presets of further nozzles, see NozzleProcessSettings.hpp.
+    const NozzleProcessSettings nozzle_settings = NozzleProcessSettings::from_config(new_full_config);
     std::map<ObjectID, double> layer_heights = this->layer_heights_by_nozzle(model, num_extruders, print_variant_index, profile_nozzle);
     const bool layer_heights_changed = layer_heights != m_layer_heights_by_nozzle;
     m_layer_heights_by_nozzle = std::move(layer_heights);
@@ -2282,7 +2289,8 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
                             if ((*it)->m_shared_regions != nullptr)
                                 update_apply_status((*it)->invalidate_state_by_config_options(old_config, new_config, diff_keys));
                     },
-                    print_variant_index)) {
+                    print_variant_index,
+                    nozzle_settings)) {
                 // Per-part gradient: PrintRegionConfig alone cannot reveal a change in which slots
                 // have per-part enabled, so compare against the snapshot taken when these regions
                 // were generated and regenerate on any difference (slot toggled, per-part moved
@@ -2317,6 +2325,7 @@ Print::ApplyStatus Print::apply(const Model &model, DynamicPrintConfig new_full_
                 painting_extruders,
                 print_variant_index,
                 print_object.is_fuzzy_skin_painted(),
+                nozzle_settings,
                 slot_per_part_enabled);
         }
         for (auto it = it_print_object; it != it_print_object_end; ++it)

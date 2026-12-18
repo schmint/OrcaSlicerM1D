@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:00+0100\n"
+"POT-Creation-Date: 2026-12-18 17:48+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -6921,6 +6921,7 @@ msgid "Actual speed profile"
 msgstr "實際速度曲線"
 
 # AI Translated
+#. TRN %1% is the name of the process preset chosen without being asked.
 msgid "Automatic"
 msgstr "自動"
 
@@ -9568,6 +9569,27 @@ msgstr "%1% 分鐘"
 msgid "%1% h %2% min"
 msgstr "%1% 小時 %2% 分鐘"
 
+msgid "Nozzle"
+msgstr "噴嘴"
+
+# AI Translated
+#. TRN %1% is a tool such as T3, %2% the diameter of its nozzle in millimeters and %3% the name of its filament.
+#, boost-format
+msgid "%1%: %2% mm nozzle, %3%"
+msgstr "%1%：%2% mm 噴嘴，%3%"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "Which tool gets the %1% mm nozzle?"
+msgstr "哪個工具要安裝 %1% mm 噴嘴？"
+
+# AI Translated
+#. TRN %1% is the tool the plate prints with, such as T1.
+#, boost-format
+msgid "Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."
+msgstr "請選擇您要安裝此噴嘴的工具，或已裝有此噴嘴的工具。它會使用與 %1% 相同的線材。"
+
 # AI Translated
 msgid "Nozzle check: no other nozzle is worth it for this plate."
 msgstr "噴嘴檢查：此列印板沒有其他更划算的噴嘴。"
@@ -9615,10 +9637,10 @@ msgid "A %1% mm nozzle (%2%) prints them more cleanly."
 msgstr "%1% mm 噴嘴（%2%）能列印得更乾淨。"
 
 # AI Translated
-#. TRN %1% is a tool such as T2, %2% a nozzle diameter in millimeters and %3% the tool the plate prints with, such as T1.
+#. TRN %1% is a nozzle diameter in millimeters. Applying asks which tool the nozzle goes into.
 #, boost-format
-msgid "%1% needs a %2% mm nozzle and the same filament as %3% for it."
-msgstr "為此，%1% 需要 %2% mm 噴嘴以及與 %3% 相同的線材。"
+msgid "No tool has a %1% mm nozzle yet. When you apply, you choose the tool for it."
+msgstr "尚無工具裝有 %1% mm 噴嘴。套用時，您可為它選擇工具。"
 
 # AI Translated
 #. TRN %1% is a tool such as T2 and %2% the tool the plate prints with, such as T1.
@@ -9627,16 +9649,25 @@ msgid "%1% needs the same filament as %2% for it."
 msgstr "為此，%1% 需要與 %2% 相同的線材。"
 
 # AI Translated
-#. TRN %1% is a tool such as T2 and %2% a nozzle diameter in millimeters.
-#, boost-format
-msgid "%1% needs a %2% mm nozzle for it."
-msgstr "為此，%1% 需要 %2% mm 噴嘴。"
-
-# AI Translated
 #. TRN %1% is the name of a process preset.
 #, boost-format
 msgid "The process preset changes to \"%1%\"."
 msgstr "列印參數預設將改為「%1%」。"
+
+# AI Translated
+#. TRN %1% is a nozzle diameter in millimeters.
+#, boost-format
+msgid "%1% mm nozzle"
+msgstr "%1% mm 噴嘴"
+
+# AI Translated
+msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."
+msgstr "此噴嘴所列印線條的列印參數預設：線寬與速度，以及目標層高。"
+
+# AI Translated
+#, boost-format
+msgid "Automatic (%1%)"
+msgstr "自動（%1%）"
 
 msgid "Cut connectors"
 msgstr "切割連接件"
@@ -10208,10 +10239,6 @@ msgid "Not installed"
 msgstr "未安裝"
 
 # AI Translated
-msgid "Click to change the nozzle in the printer settings"
-msgstr "點擊以在列印裝置設定中變更噴嘴"
-
-# AI Translated
 # Needs human review: Rewrote a person's translation: Different string: print mode, not printer model
 msgid "Print mode"
 msgstr "列印模式"
@@ -10248,10 +10275,20 @@ msgid "Second head"
 msgstr "第二列印頭"
 
 # AI Translated
-#. TRN %1%: nozzle diameter, %2%: layer height, %3%: line width, all in millimeters
+msgctxt "Tool changer head"
+msgid "Left nozzle"
+msgstr "左噴嘴"
+
+# AI Translated
+msgctxt "Tool changer head"
+msgid "Right nozzle"
+msgstr "右噴嘴"
+
+# AI Translated
+#. TRN %1%: layer height, %2%: line width, both in millimeters
 #, boost-format
-msgid "%1% mm nozzle: layers %2% mm, lines %3% mm"
-msgstr "噴嘴 %1% mm：層高 %2% mm，線寬 %3% mm"
+msgid "Layers %1% mm, lines %2% mm"
+msgstr "層高 %1% mm，線寬 %2% mm"
 
 # AI Translated
 #. TRN %1%: the thickest layer the nozzle prints, in millimeters
@@ -10322,9 +10359,6 @@ msgstr "按一下以編輯預設"
 msgid "Variant"
 msgstr "變體"
 
-msgid "Nozzle"
-msgstr "噴嘴"
-
 msgid "Project Filaments"
 msgstr "專案線材"
 
@@ -10374,6 +10408,10 @@ msgstr "混合線材的成分無效或不相符。請重新編輯受影響的項
 
 msgid "Search plate, object and part."
 msgstr "搜尋列印板、物件和零件。"
+
+# AI Translated
+msgid "Click to change the nozzle of this tool"
+msgstr "點擊以變更此工具的噴嘴"
 
 msgid "Pellets"
 msgstr "顆粒"

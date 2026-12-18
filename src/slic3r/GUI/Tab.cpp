@@ -90,6 +90,8 @@
 #include "slic3r/Utils/PresetUpdater.hpp"
 #include "slic3r/plugin/PluginConfig.hpp"
 #include "slic3r/plugin/PluginManager.hpp"
+#include "GLCanvas3D.hpp"
+#include "NozzleProcessPanel.hpp"
 #include "Plater.hpp"
 #include "PartPlate.hpp"
 #include "ParamsDialog.hpp"
@@ -512,6 +514,9 @@ void Tab::create_preset_tab()
         m_main_sizer->Add(m_top_panel, 0, wxEXPAND | wxUP | wxDOWN, FromDIP(SidebarProps::ContentMarginV()));
     else
         m_top_panel->Hide();
+    // Orca: the process presets of the further nozzles of a tool changer.
+    if (m_presets_choice && m_type == Preset::TYPE_PRINT)
+        m_main_sizer->Add(new NozzleProcessPanel(this), 0, wxEXPAND);
 
     // tree
     m_tabctrl = new TabCtrl(panel, wxID_ANY, wxDefaultPosition, wxSize(20 * m_em_unit, -1),
@@ -3964,6 +3969,15 @@ void TabPrintModel::reset_model_config()
     }
     update_model_config();
     wxGetApp().mainframe->on_config_changed(m_config);
+    reload_scene();
+}
+
+// The settings of objects decide which filaments a plate prints with, and with them whether the prime tower shows.
+void TabPrintModel::reload_scene()
+{
+    if (Plater *plater = wxGetApp().plater(); plater != nullptr && m_type != Preset::TYPE_PLATE)
+        if (GLCanvas3D *canvas = plater->get_view3D_canvas3D(); canvas != nullptr)
+            canvas->reload_scene(false);
 }
 
 bool TabPrintModel::has_key(std::string const& key)
@@ -4080,6 +4094,7 @@ void TabPrintModel::on_value_change(const std::string& opt_id, const boost::any&
         notify_changed(config.first);
     }
     wxGetApp().params_panel()->notify_object_config_changed();
+    reload_scene();
 }
 
 void TabPrintModel::reload_config()

@@ -17,6 +17,7 @@
 #include "I18N.hpp"
 #include "Layer.hpp"
 #include "MutablePolygon.hpp"
+#include "NozzleProcessSettings.hpp"
 #include "PerimeterGenerator.hpp"
 #include "PrintBase.hpp"
 #include "PrintConfig.hpp"
@@ -4404,7 +4405,8 @@ static void apply_to_print_region_config(PrintRegionConfig &out, const DynamicPr
     }
 }
 
-PrintRegionConfig region_config_from_model_volume(const PrintRegionConfig &default_or_parent_region_config, const DynamicPrintConfig *layer_range_config, const ModelVolume &volume, size_t num_extruders, std::vector<int>& variant_index)
+PrintRegionConfig region_config_from_model_volume(const PrintRegionConfig &default_or_parent_region_config, const DynamicPrintConfig *layer_range_config, const ModelVolume &volume, size_t num_extruders, std::vector<int>& variant_index,
+                                                  const NozzleProcessSettings *nozzle_settings = nullptr)
 {
     PrintRegionConfig config = default_or_parent_region_config;
     FeatureFilamentOverrideMask feature_overrides;
@@ -4441,6 +4443,23 @@ PrintRegionConfig region_config_from_model_volume(const PrintRegionConfig &defau
     clamp_feature_filament_to_valid(config.internal_solid_filament_id, num_extruders);
     clamp_feature_filament_to_valid(config.top_surface_filament_id, num_extruders);
     clamp_feature_filament_to_valid(config.bottom_surface_filament_id, num_extruders);
+    // Orca: each feature takes the values of the process preset for the nozzle printing it, unless set by the user here.
+    if (nozzle_settings != nullptr && ! nozzle_settings->empty()) {
+        const ModelObject &object   = *volume.get_object();
+        const auto         user_set = [&](const std::string &key) {
+            return object.config.has(key) || volume.config.has(key) || (! volume.material_id().empty() && volume.material()->config.has(key)) ||
+                   (layer_range_config != nullptr && layer_range_config->has(key));
+        };
+        for (const auto &[filament_key, keys] : NozzleProcessSettings::feature_keys())
+            if (const DynamicPrintConfig *values = nozzle_settings->for_filament(config.option(filament_key)->getInt()); values != nullptr) {
+                DynamicPrintConfig feature;
+                for (const std::string &key : keys)
+                    if (values->has(key) && ! user_set(key))
+                        feature.set_key_value(key, values->option(key)->clone());
+                FeatureFilamentOverrideMask unused;
+                apply_to_print_region_config(config, feature, unused, variant_index);
+            }
+    }
     if (config.sparse_infill_density.value < 0.00011f)
         // Switch of infill for very low infill rates, also avoid division by zero in infill generator for these very low rates.
         // See GH issue #5910.
