@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -9659,6 +9659,10 @@ msgstr "列印參數預設將改為「%1%」。"
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "%1% mm 噴嘴"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "上方的列印參數預設，專為此噴嘴製作。其中與噴嘴無關的設定（例如牆層數與填充密度）適用於所有噴嘴。"
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

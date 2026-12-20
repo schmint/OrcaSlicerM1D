@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9355,6 +9355,10 @@ msgstr "El perfil de processament canvia a «%1%»."
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "Broquet de %1% mm"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "El perfil de processament de dalt, fet per a aquest broquet. Els seus paràmetres que no depenen del broquet, com els bucles de perímetre i la densitat de farciment, s'apliquen a tots els broquets."
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

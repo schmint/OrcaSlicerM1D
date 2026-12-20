@@ -275,11 +275,12 @@ public:
         heading->SetFont(Label::Head_14);
         sizer->Add(heading, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
         // TRN %1% is the tool the plate prints with, such as T1.
-        auto *hint = new Label(this, format_wxstr(_L("Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."),
-                                                  wxString::Format("T%d", main)),
-                               LB_AUTO_WRAP);
-        hint->SetMaxSize(wxSize(FromDIP(420), -1));
-        sizer->Add(hint, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
+        m_hint = new Label(this, format_wxstr(_L("Choose the tool you put the nozzle in, or the one it is in already. It gets the same filament as %1%."),
+                                              wxString::Format("T%d", main)));
+        // Wrapped before the dialog is fitted: a label that wraps itself only once laid out grows after the fit, which
+        // on Windows pushes the buttons out of the dialog.
+        m_hint->Wrap(FromDIP(420));
+        sizer->Add(m_hint, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
 
         m_choice = new RadioGroup(this, labels, wxVERTICAL);
         const auto proposed_it = std::find(m_tools.begin(), m_tools.end(), proposed);
@@ -302,11 +303,13 @@ public:
 protected:
     void on_dpi_changed(const wxRect &) override
     {
+        m_hint->Wrap(FromDIP(420));
         GetSizer()->SetSizeHints(this);
         Refresh();
     }
 
 private:
+    Label           *m_hint { nullptr };
     RadioGroup      *m_choice { nullptr };
     std::vector<int> m_tools;
 };
@@ -696,10 +699,9 @@ void NozzleAdvice::accept(size_t index)
 {
     Advice       advice = m_run->advices[index];
     const int    main   = m_run->main_filament;
-    reset();
 
     PresetBundle &bundle = *wxGetApp().preset_bundle;
-    // A nozzle that no tool has needs the user to say where it goes.
+    // A nozzle that no tool has needs the user to say where it goes. Canceling keeps the advice shown.
     if (advice.tool.needs_nozzle) {
         ToolForNozzleDialog dialog(m_plater, bundle, advice.proposal.nozzle_diameter, main, advice.tool.filament);
         if (dialog.ShowModal() != wxID_OK || dialog.tool() == 0)
@@ -710,6 +712,8 @@ void NozzleAdvice::accept(size_t index)
         if (advice.proposal.kind == NozzleProposal::Kind::FineDetails)
             advice.proposal.detail_filament = advice.tool.filament;
     }
+    reset();
+
     const size_t tool = size_t(advice.tool.filament - 1);
     m_plater->take_snapshot("Apply nozzle proposal");
     if (advice.tool.needs_filament) {

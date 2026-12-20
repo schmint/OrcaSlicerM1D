@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Guislain Cyril, Thomas Lété\n"
@@ -9092,6 +9092,10 @@ msgstr "Le préréglage de traitement passe à « %1% »."
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "Buse de %1% mm"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "Le préréglage de traitement ci-dessus, conçu pour cette buse. Ses réglages qui ne concernent pas la buse, comme le nombre de parois et la densité de remplissage, s’appliquent à toutes les buses."
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

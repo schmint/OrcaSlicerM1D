@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -9645,6 +9645,10 @@ msgstr "Preset process đổi thành \"%1%\"."
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "Đầu phun %1% mm"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "Preset process ở trên, được tạo cho đầu phun này. Các thiết lập không liên quan đến đầu phun, như vòng wall và mật độ infill, áp dụng cho mọi đầu phun."
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -9160,6 +9160,10 @@ msgstr "İşlem ön ayarı “%1%” olarak değişir."
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "%1% mm nozul"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "Bu nozul için hazırlanmış yukarıdaki işlem ön ayarı. Nozulla ilgili olmayan ayarları, örneğin duvar döngüleri ve dolgu yoğunluğu, tüm nozullar için geçerlidir."
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

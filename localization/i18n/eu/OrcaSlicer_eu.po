@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -9097,6 +9097,10 @@ msgstr "Prozesuaren aurrezarpena «%1%» bihurtzen da."
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "%1% mm-ko pita"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "Goiko prozesuaren aurrezarpena, pita honetarako egina. Pitari dagozkion ez diren ezarpenak, hala nola hormako begiztak eta betegarriaren dentsitatea, pita guztiei aplikatzen zaizkie."
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

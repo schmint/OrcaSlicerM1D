@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -9223,6 +9223,10 @@ msgstr "พรีเซ็ตกระบวนการจะเปลี่ย
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "หัวฉีด %1% mm"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "พรีเซ็ตกระบวนการด้านบน ซึ่งสร้างมาสำหรับหัวฉีดนี้ การตั้งค่าที่ไม่เกี่ยวกับหัวฉีด เช่น จำนวนรอบผนังและความหนาแน่นของไส้ใน จะใช้กับหัวฉีดทั้งหมด"
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

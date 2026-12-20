@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:48+0100\n"
+"POT-Creation-Date: 2026-12-20 21:28+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -9300,6 +9300,10 @@ msgstr "Proceso profilis keičiamas į „%1%“."
 #, boost-format
 msgid "%1% mm nozzle"
 msgstr "%1% mm purkštukas"
+
+# AI Translated
+msgid "The process preset above, which is made for this nozzle. Its settings that are not about the nozzle, such as wall loops and infill density, apply to all nozzles."
+msgstr "Proceso profilis viršuje, sukurtas šiam purkštukui. Jo nustatymai, nesusiję su purkštuku, pavyzdžiui, sienelės kontūrai ir užpildo tankis, taikomi visiems purkštukams."
 
 # AI Translated
 msgid "The process preset for the features this nozzle prints: their line widths and speeds, and the layer height it aims for."

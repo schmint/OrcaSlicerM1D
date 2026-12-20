@@ -15,8 +15,9 @@ class wxFlexGridSizer;
 namespace Slic3r { namespace GUI {
 
 // Orca: below the process preset of a tool changer whose tools carry nozzles of their own, one row for each nozzle
-// diameter: how it prints, and for the nozzles the process preset is not made for the process preset of their own,
-// which the project keeps (see libslic3r/NozzleProcessSettings.hpp). There is one, in the process tab.
+// diameter: its process preset next to it, and how it prints. The nozzle the process preset is made for shows that
+// preset, and choosing there switches it. The other nozzles show the process preset of their own, which the project
+// keeps (see libslic3r/NozzleProcessSettings.hpp). There is one, in the process tab.
 class NozzleProcessPanel : public wxPanel
 {
 public:
@@ -30,16 +31,20 @@ public:
     void msw_rescale();
 
 private:
+    // Which process preset a nozzle prints with.
+    enum class Source { None, Main, Own };
+
     struct Row
     {
         double                   nozzle { 0. };
+        Source                   source { Source::None };
         Label                   *title { nullptr };
-        ComboBox                *preset { nullptr }; // for the nozzles the process preset is not made for
+        ComboBox                *preset { nullptr }; // unless the source is None
         Label                   *summary { nullptr };
-        std::vector<std::string> names; // of the presets in the combo after the automatic choice
+        std::vector<std::string> names; // of the presets in the combo, for Own after the automatic choice
     };
 
-    void rebuild(const std::vector<double> &nozzles, const std::vector<double> &further);
+    void rebuild(const std::vector<double> &nozzles, const std::vector<Source> &sources);
     void fill_presets(Row &row);
     void on_preset_selected(double nozzle, int selection);
 
