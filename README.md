@@ -1,47 +1,66 @@
+# OrcaSlicer M1D
+
+An unofficial build of [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) 2.5.4 for the **Sovol M1D** tool changer. Each toolhead can have its own nozzle size, and one print can use several of them: for example 0.4 mm for the walls, 0.8 mm for the infill and 0.2 mm for fine details.
+
 > [!WARNING]
-> **Beta – untested on real hardware.** This build has not been used for a single print yet. Check every plate in the G-code preview, watch the first layers and stay near the printer. Use at your own risk.
+> **Beta – untested on real hardware.** No print has been made with this build yet. Check every plate in the G-code preview, watch the first layers and stay near the printer. Use at your own risk.
 >
-> Unofficial community build of OrcaSlicer 2.5.4 for the **Sovol M1D**. Not affiliated with OrcaSlicer or Sovol.
-
-## New in beta 2
-
-- **A process preset for each nozzle.** Below the process preset, every nozzle size in use has its own row with its preset right next to it. Line widths, speeds and layer height come from the nozzle's preset; wall loops, infill density and the other settings from the main preset.
-- **Choose the toolhead for a new nozzle.** When you apply a nozzle suggestion and no tool has that nozzle yet, a dialog asks which toolhead gets it. A tool that already has the nozzle is used without asking.
-- **Filaments by head**, like in Sovol Slicer: left nozzle (T1) and right nozzle (T2–T7). Click the nozzle size next to a filament to change it.
-- Fixed: after applying the infill suggestion and deleting its modifiers, the prime tower was still printed.
-
-## What it adds
-
-- **A nozzle size per toolhead** (0.2 / 0.4 / 0.6 / 0.8 mm) for the seven tools of the M1D, and **different nozzles in one print** – for example walls with 0.4 mm and infill with 0.8 mm.
-- **Layer heights that suit each nozzle.** Objects printed only with a large nozzle get thicker layers; infill printed by a larger nozzle than the outer wall is combined over several layers.
-- **Process presets for 0.6 and 0.8 mm nozzles** appear as soon as such a nozzle is set. When everything is printed with a larger nozzle, the matching Sovol preset is selected automatically (only if the selected preset is an unchanged system preset; otherwise you get a hint).
-- **Nozzle suggestions after slicing:** a hint when a larger nozzle would save time, or when a small nozzle would print fine details such as lettering better. Nothing changes unless you click *Apply*.
-- **M1D print modes** Normal, Copy and Mirror in the sidebar.
-- **Print time estimate** that tells switching between the two carriages apart from fetching a tool from the dock (the times are estimates).
-- All new texts in every OrcaSlicer language (machine translated).
+> Not affiliated with OrcaSlicer or Sovol.
 
 ## Download
 
-Windows only for now. Download **`…_Windows_x64_portable.zip`** (or `arm64` for Windows on ARM), unzip it anywhere and start `orca-slicer.exe`.
+**[Releases](https://github.com/schmint/OrcaSlicerM1D/releases)**: Windows only for now.
 
-The zip contains an empty `data_dir` folder: this beta keeps its settings there and does **not** touch an installed OrcaSlicer. Keep the folder when you update.
+1. Download `OrcaSlicer_…_Windows_x64_portable.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and start `orca-slicer.exe`.
+
+The zip contains an empty `data_dir` folder. The build keeps its settings there and does not touch an installed OrcaSlicer. Keep the folder when you update.
+
+## Features
+
+- **A nozzle size per toolhead** (0.2 / 0.4 / 0.6 / 0.8 mm) for the seven tools of the M1D.
+- **Different nozzles in one print.** The walls, the infill and other features can each be printed by another tool.
+- **Filaments by head**, like in Sovol Slicer: the left nozzle (T1) and the right nozzle (T2–T7).
+- **A process preset for each nozzle.** The nozzle's preset sets the line widths, speeds and layer height. Wall loops, infill density and the other settings come from the main process preset.
+- **Layer heights that suit each nozzle.** Objects printed only with a large nozzle get thicker layers. Infill printed by a larger nozzle than the outer wall is combined over several layers.
+- **Process presets for 0.6 and 0.8 mm nozzles**, picked automatically when everything is printed with the larger nozzle.
+- **Nozzle suggestions after slicing:** a hint when a larger nozzle would save time, or when a smaller one would print fine details better. Nothing changes unless you click *Apply*. If no tool has that nozzle yet, you choose the toolhead for it.
+- **M1D print modes** Normal, Copy and Mirror.
+- **Print time estimates** that tell switching between the two carriages apart from fetching a tool from the dock.
+- All new texts in every OrcaSlicer language (machine translated).
+
+## Quick start
+
+1. Select the **Sovol M1D** printer.
+2. Set the nozzle of each toolhead: click the nozzle size next to its filament, for example *0.4 mm*.
+3. Choose the tool for the walls, infill and other features under *Multimaterial → Filament for Features*, or slice and use the nozzle suggestions.
+4. Below the process preset, each nozzle size has its own row. Check the preset next to each nozzle.
+5. Slice, then check the G-code preview before printing.
 
 ## Feedback
 
-Please report problems and results of test prints in the Issues of this repository – with the 3MF project, the G-code and a short description.
+Please report problems and the results of test prints in the [Issues](https://github.com/schmint/OrcaSlicerM1D/issues). Include the 3MF project, the G-code and a short description.
 
-## Credits
+## Source code
 
-Idea, testing and maintenance: schmint. The code was written with Claude, an AI by Anthropic – one more reason to review it and test carefully. Based on [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) (AGPL-3.0) and Sovol's M1D profiles.
+The M1D code is on the branch [`release/m1d-2.5.4`](https://github.com/schmint/OrcaSlicerM1D/tree/release/m1d-2.5.4), based on OrcaSlicer v2.5.4. GitHub Actions builds every change on it, and test versions appear as draft releases. `main` follows the upstream OrcaSlicer repository apart from this README.
+
+## Credits and license
+
+Idea, testing and maintenance: [schmint](https://github.com/schmint). The code was written with Claude, an AI by Anthropic, which is one more reason to review it and test carefully.
+
+Based on [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) and Sovol's M1D profiles. Licensed under the GNU Affero General Public License v3.0, like OrcaSlicer: see [LICENSE.txt](LICENSE.txt).
 
 ---
 
-## Deutsch (Kurzfassung)
+## Deutsch
 
-**Beta – noch nicht auf echter Hardware getestet.** Jeden Druck in der G-Code-Vorschau prüfen, die ersten Schichten beobachten und in der Nähe des Druckers bleiben. Nutzung auf eigene Gefahr. Inoffizielle Version von OrcaSlicer 2.5.4 für den Sovol M1D, nicht von OrcaSlicer oder Sovol.
+Inoffizielle Version von OrcaSlicer 2.5.4 für den **Sovol M1D**. Jeder Druckkopf kann eine eigene Düsengröße haben, und ein Druck kann mehrere davon nutzen, zum Beispiel 0,4 mm für die Wände, 0,8 mm für die Füllung und 0,2 mm für feine Details. Nicht von OrcaSlicer oder Sovol.
 
-Neu in Beta 2: Prozessprofil je Düse (direkt neben der Düse), Abfrage des Toolheads für eine neue Düse, Filamente nach linker und rechter Düse getrennt, Prime Tower nach dem Löschen der Modifier behoben.
+**Beta – noch nicht auf echter Hardware getestet.** Jeden Druck in der G-Code-Vorschau prüfen, die ersten Schichten beobachten und in der Nähe des Druckers bleiben. Nutzung auf eigene Gefahr.
 
-Insgesamt: Düsengröße je Toolhead und verschiedene Düsen in einem Druck, passende Schichthöhen je Düse, Prozessprofile für 0,6- und 0,8-mm-Düsen mit automatischer Auswahl, Düsen-Vorschläge nach dem Slicen (nur Hinweise), M1D-Druckmodi Normal/Kopie/Spiegelung, getrennte Zeiten für Schlitten- und Werkzeugwechsel.
+**Download:** unter [Releases](https://github.com/schmint/OrcaSlicerM1D/releases) die Datei `…_Windows_x64_portable.zip` herunterladen, entpacken und `orca-slicer.exe` starten. Die Einstellungen bleiben im Ordner `data_dir` und berühren ein installiertes OrcaSlicer nicht.
 
-Download: `…_Windows_x64_portable.zip` entpacken und `orca-slicer.exe` starten. Die Einstellungen bleiben im Ordner `data_dir` und berühren ein installiertes OrcaSlicer nicht.
+**Funktionen:** Düsengröße je Druckkopf und verschiedene Düsen in einem Druck; Filamente nach linker und rechter Düse getrennt; ein Prozessprofil je Düse; passende Schichthöhen je Düse; Düsen-Vorschläge nach dem Slicen (nur Hinweise, nichts ändert sich ohne *Anwenden*); M1D-Druckmodi Normal, Kopieren und Spiegeln; getrennte Zeiten für Schlitten- und Werkzeugwechsel.
+
+**Rückmeldungen** bitte in den [Issues](https://github.com/schmint/OrcaSlicerM1D/issues), mit 3MF-Projekt, G-Code und kurzer Beschreibung.
